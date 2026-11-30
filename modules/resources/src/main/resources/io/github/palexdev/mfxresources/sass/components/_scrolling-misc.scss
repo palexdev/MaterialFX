@@ -43,7 +43,7 @@
 }
 
 @mixin MaterialCells() {
-  .cell {
+  .vfx-cell {
     > .label {
       @include LabelLarge();
       -fx-graphic-text-gap : 8px;
