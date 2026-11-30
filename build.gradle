@@ -55,7 +55,9 @@ subprojects {
         testImplementation("io.github.palexdev:scenicview:$scenicView") {
             exclude group: "org.openjfx"
         }
-        testImplementation "one.jpro.platform.jpms:cssfx:$cssfx"
+        testImplementation ("one.jpro.platform.jpms:cssfx:$cssfx") {
+            exclude group: "org.openjfx"
+        }
     }
 
     javafx {
