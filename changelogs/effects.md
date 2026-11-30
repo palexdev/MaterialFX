@@ -1,3 +1,15 @@
+## 25.2.0 - 30/11/2026 - 300cf31b
+
+### Removed
+
+- [`6d4a9e76`](https://github.com/palexdev/MaterialFX/commit/6d4a9e76) Deprecate TransitionPane for removal
+
+### Refactoring
+
+- [`918c1e2c`](https://github.com/palexdev/MaterialFX/commit/918c1e2c) MFXSurface: improve shadow handling
+
+
+
 ## 24.2.1 - 07-09-2025 - eb8aea6d
 
 ### Refactoring

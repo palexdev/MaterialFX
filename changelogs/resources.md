@@ -1,3 +1,28 @@
+## 25.3.0 - 30/11/2026 - 300cf31b
+
+### Features
+
+- [`18e9e749`](https://github.com/palexdev/MaterialFX/commit/18e9e749) MFXButtonsGroup: expand the pressed button in standard groups
+- [`717d2f45`](https://github.com/palexdev/MaterialFX/commit/717d2f45) Implement progress indicators!
+
+### Refactoring
+
+- [`56ec0f37`](https://github.com/palexdev/MaterialFX/commit/56ec0f37) Scrolling misc: use the .vfx-cell style class
+- [`c8aef4c5`](https://github.com/palexdev/MaterialFX/commit/c8aef4c5) Move the connected group selected shapes out of the motion stylesheet
+
+### Style
+
+- [`645c970a`](https://github.com/palexdev/MaterialFX/commit/645c970a) Update compiled CSS
+- [`b32c1ac5`](https://github.com/palexdev/MaterialFX/commit/b32c1ac5) Update presets
+- [`554be796`](https://github.com/palexdev/MaterialFX/commit/554be796) Update compiled CSS
+- [`ff263469`](https://github.com/palexdev/MaterialFX/commit/ff263469) Replace maps with functions/mixins
+
+### Misc
+
+- [`dff621c6`](https://github.com/palexdev/MaterialFX/commit/dff621c6) Always run compileSass
+
+
+
 ## 25.2.0 - 09/08/2026 - d871e30a
 
 ### Features

@@ -1,3 +1,14 @@
+## Project - 300cf31b
+
+- 30/11/2026 [`a4667cdb`](https://github.com/palexdev/MaterialFX/commit/a4667cdb) Remove the DevScripts submodule: scripts
+- 30/11/2026 [`25cf6d89`](https://github.com/palexdev/MaterialFX/commit/25cf6d89) Release with the DevScripts native binaries
+- 30/11/2026 [`fbf0457a`](https://github.com/palexdev/MaterialFX/commit/fbf0457a) Update TODO.md
+- 30/11/2026 [`d5987437`](https://github.com/palexdev/MaterialFX/commit/d5987437) Upgrade Shadow plugin to 9.4.1
+- 30/11/2026 [`09e99e1b`](https://github.com/palexdev/MaterialFX/commit/09e99e1b) Exclude OpenJFX from the cssfx test dependency
+- 30/11/2026 [`279abdf4`](https://github.com/palexdev/MaterialFX/commit/279abdf4) Ignore docs folder
+
+
+
 ## Project - c94a9824
 
 - 01/10/2026 [`e6218b5e`](https://github.com/palexdev/MaterialFX/commit/e6218b5e) Upgrade VirtualizedFX to v25.4.1

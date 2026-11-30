@@ -1,3 +1,32 @@
+## 25.1.0-EA5 - 30/11/2026 - 300cf31b
+
+### Features
+
+- [`18e9e749`](https://github.com/palexdev/MaterialFX/commit/18e9e749) MFXButtonsGroup: expand the pressed button in standard groups
+- [`97ef5c09`](https://github.com/palexdev/MaterialFX/commit/97ef5c09) MFXProgressIndicator: add setIndeterminate()
+- [`3cd5826b`](https://github.com/palexdev/MaterialFX/commit/3cd5826b) Rework the behavior and skin lifecycle, every registration now stays on its registrant
+- [`717d2f45`](https://github.com/palexdev/MaterialFX/commit/717d2f45) Implement progress indicators!
+- [`fcc38254`](https://github.com/palexdev/MaterialFX/commit/fcc38254) MFXSurface: handle opacity entirely from CSS
+
+### Bug Fixes
+
+- [`baa89540`](https://github.com/palexdev/MaterialFX/commit/baa89540) Progress indicators: fix pixel snapping
+
+### Refactoring
+
+- [`1aadd87a`](https://github.com/palexdev/MaterialFX/commit/1aadd87a) MFXRadioButton: prevent deselecting a grouped radio by clicking it
+- [`5d724881`](https://github.com/palexdev/MaterialFX/commit/5d724881) MFXCheckbox: clicking no longer cycles to indeterminate
+- [`d3f03579`](https://github.com/palexdev/MaterialFX/commit/d3f03579) FABs: default to tonal primary, FAB menu entry is tonal while closed
+- [`67c9c235`](https://github.com/palexdev/MaterialFX/commit/67c9c235) Use filled as the default style for buttons and split buttons
+- [`bd9fa341`](https://github.com/palexdev/MaterialFX/commit/bd9fa341) Progress indicator skins: register listeners in install()
+- [`18bf200e`](https://github.com/palexdev/MaterialFX/commit/18bf200e) MFXSwitchSkin: add missing dispose method
+
+### Documentation
+
+- [`23f9b154`](https://github.com/palexdev/MaterialFX/commit/23f9b154) Document MFXSwitch and MFXSwitchSkin
+
+
+
 ## 25.1.0-EA4 - 09/08/2026 - d871e30a
 
 ### Features

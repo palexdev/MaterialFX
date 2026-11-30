@@ -1,3 +1,11 @@
+## 25.11.2 - 30/11/2026 - 300cf31b
+
+### Refactoring
+
+- [`9bb4993e`](https://github.com/palexdev/MaterialFX/commit/9bb4993e) MFXMenu: focus depends on how the menu was opened
+
+
+
 ## 25.11.1 - 14/10/2026 - b5c2a91c
 
 ### Refactoring
