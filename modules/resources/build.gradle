@@ -44,6 +44,7 @@ compileSass {
     sourceDir = project.file("src/main/resources/" + baseDir)
     outputDir = project.file("src/main/resources/" + baseDir)
     sourceMap = none
+    outputs.upToDateWhen {false}
 }
 
 processResources {
