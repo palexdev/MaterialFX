@@ -117,15 +117,7 @@
 
 .mfx-buttons-group.standard > .mfx-button,
 .mfx-buttons-group.standard > .mfx-icon-button {
-  -fx-scale-x: 1;
-  -fx-scale-y: 1;
-  transition: -fx-background-color 150ms cubic-bezier(.31, .94, .34, 1),-fx-background-radius 350ms cubic-bezier(.27, 1.06, .18, 1),-fx-border-radius 350ms cubic-bezier(.27, 1.06, .18, 1),-fx-scale-x 350ms cubic-bezier(.27, 1.06, .18, 1),-fx-scale-y 350ms cubic-bezier(.27, 1.06, .18, 1)
-}
-
-.mfx-buttons-group.standard > .mfx-button:pressed:hover,
-.mfx-buttons-group.standard > .mfx-icon-button:pressed:hover {
-  -fx-scale-x: 1.025;
-  -fx-scale-y: 1.025
+  transition: -fx-background-color 150ms cubic-bezier(.31, .94, .34, 1),-fx-background-radius 350ms cubic-bezier(.27, 1.06, .18, 1),-fx-border-radius 350ms cubic-bezier(.27, 1.06, .18, 1)
 }
 
 .mfx-buttons-group.connected > .mfx-button,
@@ -136,61 +128,6 @@
 .mfx-buttons-group.connected > .mfx-button > .surface,
 .mfx-buttons-group.connected > .mfx-icon-button > .surface {
   transition: -fx-opacity .2s linear,-fx-background-color 150ms cubic-bezier(.31, .94, .34, 1),-fx-background-radius 350ms cubic-bezier(.42, 1.67, .21, .9)
-}
-
-.mfx-buttons-group.connected > .mfx-button.xs:selected,
-.mfx-buttons-group.connected > .mfx-icon-button.xs:selected {
-  -fx-background-radius: 16px;
-  -fx-border-radius: 32px
-}
-
-.mfx-buttons-group.connected > .mfx-button.xs:selected > .surface,
-.mfx-buttons-group.connected > .mfx-icon-button.xs:selected > .surface {
-  -fx-background-radius: 32px
-}
-
-.mfx-buttons-group.connected > .mfx-button.s:selected,
-.mfx-buttons-group.connected > .mfx-icon-button.s:selected {
-  -fx-background-radius: 20px;
-  -fx-border-radius: 40px
-}
-
-.mfx-buttons-group.connected > .mfx-button.s:selected > .surface,
-.mfx-buttons-group.connected > .mfx-icon-button.s:selected > .surface {
-  -fx-background-radius: 40px
-}
-
-.mfx-buttons-group.connected > .mfx-button.m:selected,
-.mfx-buttons-group.connected > .mfx-icon-button.m:selected {
-  -fx-background-radius: 28px;
-  -fx-border-radius: 56px
-}
-
-.mfx-buttons-group.connected > .mfx-button.m:selected > .surface,
-.mfx-buttons-group.connected > .mfx-icon-button.m:selected > .surface {
-  -fx-background-radius: 56px
-}
-
-.mfx-buttons-group.connected > .mfx-button.l:selected,
-.mfx-buttons-group.connected > .mfx-icon-button.l:selected {
-  -fx-background-radius: 48px;
-  -fx-border-radius: 96px
-}
-
-.mfx-buttons-group.connected > .mfx-button.l:selected > .surface,
-.mfx-buttons-group.connected > .mfx-icon-button.l:selected > .surface {
-  -fx-background-radius: 96px
-}
-
-.mfx-buttons-group.connected > .mfx-button.xl:selected,
-.mfx-buttons-group.connected > .mfx-icon-button.xl:selected {
-  -fx-background-radius: 68px;
-  -fx-border-radius: 136px
-}
-
-.mfx-buttons-group.connected > .mfx-button.xl:selected > .surface,
-.mfx-buttons-group.connected > .mfx-icon-button.xl:selected > .surface {
-  -fx-background-radius: 136px
 }
 
 .mfx-buttons-group.connected > .mfx-button.xs.rounded:pressed:hover,
