@@ -101,19 +101,10 @@
   .mfx-buttons-group.standard {
     > .mfx-button,
     > .mfx-icon-button {
-      -fx-scale-x         : 1.0;
-      -fx-scale-y         : 1.0;
       transition :
         motion.transition(-fx-background-color, motion.standard-fast-effects()),
         motion.transition(-fx-background-radius, motion.standard-fast-spatial()),
-        motion.transition(-fx-border-radius, motion.standard-fast-spatial()),
-        motion.transition(-fx-scale-x, motion.standard-fast-spatial()),
-        motion.transition(-fx-scale-y, motion.standard-fast-spatial());
-
-      &:pressed:hover {
-        -fx-scale-x : 1.025;
-        -fx-scale-y : 1.025;
-      }
+        motion.transition(-fx-border-radius, motion.standard-fast-spatial());
     }
   }
 

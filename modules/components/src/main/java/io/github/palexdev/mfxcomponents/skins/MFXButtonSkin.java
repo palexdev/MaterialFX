@@ -132,7 +132,9 @@ public class MFXButtonSkin extends MFXLabeledSkin {
     protected void layoutChildren(double x, double y, double w, double h) {
         MFXButtonBase button = getControl();
         Pos align = button.getAlignment();
-        layoutInArea(label, x, y, w, h, 0.0, align.getHpos(), align.getVpos());
+        double lw = Math.max(w, Math.min(LayoutUtils.snappedBoundWidth(label), w + snappedLeftInset() + snappedRightInset()));
+        double lx = x + (w - lw) / 2.0;
+        layoutInArea(label, lx, y, lw, h, 0.0, align.getHpos(), align.getVpos());
         surface.resizeRelocate(0, 0, button.getWidth(), button.getHeight());
         rg.resizeRelocate(0, 0, button.getWidth(), button.getHeight());
     }
