@@ -125,9 +125,9 @@ public abstract class MFXProgressIndicatorSkin extends MFXSkinBase<MFXProgressIn
     // Methods
     //================================================================================
 
-    /// Registers every listener the skin needs. Subclasses are expected to call this at the very end of their
-    /// constructor, as it immediately reacts to the current progress.
-    protected void initialize() {
+    /// Registers every listener the skin needs.
+    @Override
+    public void install() {
         MFXProgressIndicator indicator = getSkinnable();
         InvalidationListener redraw = o -> {
             // The value must be read here, or the property stays invalid and never notifies again
@@ -227,6 +227,7 @@ public abstract class MFXProgressIndicatorSkin extends MFXSkinBase<MFXProgressIn
 
     protected void onVariantChanged(Class<?> variant) {
         MFXProgressIndicator control = getSkinnable();
+        if (control == null) return;
         if (variant == WaveVariant.class) {
             if (isPlaying(amplitudeAnim)) amplitudeAnim.stop();
             amplitudeTarget = control.isIndeterminate() ? 1.0 : rampTarget(control.getProgress());

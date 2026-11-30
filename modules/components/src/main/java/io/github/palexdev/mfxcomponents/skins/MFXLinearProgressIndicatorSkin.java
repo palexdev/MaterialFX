@@ -66,14 +66,19 @@ public class MFXLinearProgressIndicatorSkin extends MFXProgressIndicatorSkin {
         stopIndicator.setManaged(false);
         stopIndicator.getStyleClass().setAll("stop-indicator");
         getChildren().add(stopIndicator);
-
-        initialize();
-        listen(observe(control::requestLayout, control.showStopIndicatorProperty()));
     }
 
     //================================================================================
     // Overridden Methods
     //================================================================================
+
+    @Override
+    public void install() {
+        super.install();
+        MFXProgressIndicator indicator = getSkinnable();
+        listen(observe(indicator::requestLayout, indicator.showStopIndicatorProperty()));
+    }
+
     @Override
     protected void layoutChildren(double x, double y, double w, double h) {
         MFXProgressIndicator control = getSkinnable();

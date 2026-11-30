@@ -63,7 +63,6 @@ public class MFXCircularProgressIndicatorSkin extends MFXProgressIndicatorSkin {
     //================================================================================
     public MFXCircularProgressIndicatorSkin(MFXProgressIndicator control) {
         super(control);
-        initialize();
     }
 
     //================================================================================
