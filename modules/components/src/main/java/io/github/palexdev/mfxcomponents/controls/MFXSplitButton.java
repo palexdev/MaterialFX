@@ -62,7 +62,7 @@ import static io.github.palexdev.mfxcore.controls.MFXStyleable.styleClasses;
 ///
 /// **Note:** [ButtonVariants.ShapeVariant] is not supported at all, as the two halves must keep the split shape, which
 /// is why [#setShape(ButtonVariants.ShapeVariant)] throws an [UnsupportedOperationException]. [StyleVariant#TEXT] is not
-/// supported either, but rather than failing it silently falls back to [StyleVariant#ELEVATED].
+/// supported either, but rather than failing it silently falls back to [StyleVariant#FILLED].
 ///
 /// The menu opened by the trailing half is a [MFXMenu]. Its entries are specified by the [#getMenuItems()] list, or more
 /// conveniently by [#addMenuItems(MFXMenuItem...)] and [#addMenuItems(MenuBuilder...)], while everything else about it
@@ -101,9 +101,9 @@ public class MFXSplitButton extends MFXButton {
     // Config
     //================================================================================
 
-    /// [StyleVariant#TEXT] is not supported and will fall back to [StyleVariant#ELEVATED].
+    /// [StyleVariant#TEXT] is not supported and will fall back to [StyleVariant#FILLED].
     public MFXSplitButton setStyle(StyleVariant style) {
-        if (style == StyleVariant.TEXT) style = StyleVariant.ELEVATED;
+        if (style == StyleVariant.TEXT) style = StyleVariant.FILLED;
         return (MFXSplitButton) super.setStyle(style);
     }
 
@@ -114,11 +114,11 @@ public class MFXSplitButton extends MFXButton {
     }
 
     /// Applies the default variants to the button:
-    /// - [StyleVariant#ELEVATED]
+    /// - [StyleVariant#FILLED]
     /// - [SizeVariant#S]
     @Override
     public MFXSplitButton defaultVariants() {
-        variantsHandler.setVariants(StyleVariant.ELEVATED, SizeVariant.S);
+        variantsHandler.setVariants(StyleVariant.FILLED, SizeVariant.S);
         return this;
     }
 

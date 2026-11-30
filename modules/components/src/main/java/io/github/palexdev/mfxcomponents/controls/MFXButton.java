@@ -51,6 +51,7 @@ import static io.github.palexdev.mfxcore.controls.MFXStyleable.styleClasses;
 ///
 /// If you want the toggleable variant, use [MFXToggleButton].
 // TODO add support for emphasized text through Variants
+// TODO add support for leading and trailing icons
 public class MFXButton extends MFXButtonBase implements WithVariants {
     //================================================================================
     // Properties
@@ -99,12 +100,12 @@ public class MFXButton extends MFXButtonBase implements WithVariants {
     }
 
     /// Applies the default variants to the button:
-    /// - [StyleVariant#ELEVATED]
+    /// - [StyleVariant#FILLED]
     /// - [SizeVariant#S]
     /// - [ShapeVariant#ROUNDED]
     @Override
     public MFXButton defaultVariants() {
-        variantsHandler.setVariants(StyleVariant.ELEVATED, SizeVariant.S, ShapeVariant.ROUNDED);
+        variantsHandler.setVariants(StyleVariant.FILLED, SizeVariant.S, ShapeVariant.ROUNDED);
         return this;
     }
 
@@ -175,12 +176,12 @@ public class MFXButton extends MFXButtonBase implements WithVariants {
         }
 
         /// Applies the default variants to the button:
-        /// - [StyleVariant#ELEVATED]
+        /// - [StyleVariant#FILLED]
         /// - [SizeVariant#S]
         /// - [ShapeVariant#ROUNDED]
         @Override
         public MFXToggleButton defaultVariants() {
-            variantsHandler.setVariants(StyleVariant.ELEVATED, SizeVariant.S, ShapeVariant.ROUNDED);
+            variantsHandler.setVariants(StyleVariant.FILLED, SizeVariant.S, ShapeVariant.ROUNDED);
             return this;
         }
 
