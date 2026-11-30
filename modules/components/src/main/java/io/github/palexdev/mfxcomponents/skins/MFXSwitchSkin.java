@@ -45,6 +45,26 @@ import static io.github.palexdev.mfxcore.observables.When.onInvalidated;
 import static io.github.palexdev.mfxcore.utils.fx.InsetsUtils.uniform;
 import static java.util.Optional.ofNullable;
 
+/// Default skin implementation for all [MFXSwitches][MFXSwitch]. Extends [MFXLabeledSkin].
+///
+/// The layout is delegated almost entirely to the label:
+/// - the label shows the component's text
+/// - the `track`, which is the node showing the selection state, is set as the label's graphic, see [#buildLabelNode()]
+///
+/// The advantage of this approach is that properties such as [MFXLabeled#contentDisplayProperty()] and
+/// [MFXLabeled#graphicTextGapProperty()] are supported out of the box, no extra code needed to position the text
+/// relative to the `track`.
+///
+/// The `track` is a [Pane] with the '.track' style class, which keeps its only child, the `box`, at its left edge.
+/// The `box` is a [StackPane] with the '.box' style class, holding four nodes:
+/// - a [MFXSurface] to show the various interaction states with the component
+/// - a [MFXRippleGenerator] for the ripple effect, clipped to a circle
+/// - the `handle`, a [Region] with the '.handle' style class
+/// - a [MFXIconWrapper] for the optional icon, which is set from CSS through the `-mfx-icon` property
+///
+/// The skin does not move the handle. The `box` is translated by CSS through `-fx-translate-x` according to the
+/// `:selected` state, so that the movement can be animated with transitions. When the icon wrapper holds a non-blank
+/// icon, the `:with-icon` pseudo-class is set on the `box`, so that the handle can be sized accordingly from CSS.
 public class MFXSwitchSkin extends MFXLabeledSkin {
 
     //================================================================================
@@ -131,6 +151,9 @@ public class MFXSwitchSkin extends MFXLabeledSkin {
         );
     }
 
+    /// {@inheritDoc}
+    ///
+    /// Overridden to unbind the graphic property and set the `track` as the label's graphic.
     @Override
     protected BoundLabel buildLabelNode() {
         BoundLabel bl = super.buildLabelNode();

@@ -28,6 +28,15 @@ import javafx.scene.Node;
 
 import static io.github.palexdev.mfxcore.controls.MFXStyleable.styleClasses;
 
+/// Custom implementation of a switch which extends [MFXToggle] and has its own skin [MFXSwitchSkin].<br >
+/// The default style class of this component is: '.mfx-switch'.
+///
+/// Like [MFXRadioButton], a switch is either on or off, so this class adds nothing on top of the API already offered by
+/// [MFXToggle]: the on state is simply the [#selectedProperty()].
+///
+/// The handle can optionally show an icon. It is specified entirely from CSS, through the `-mfx-icon` property of the
+/// `.mfx-icon-wrapper` node, so that a different icon can be used for each state with the `:selected` pseudo-class.
+/// See [MFXSwitchSkin].
 public class MFXSwitch extends MFXToggle {
 
     //================================================================================
