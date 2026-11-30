@@ -127,57 +127,6 @@
       }
     }
 
-    // Selected: full pill on every corner (round and square alike).
-    > .mfx-button.xs:selected,
-    > .mfx-icon-button.xs:selected {
-      -fx-background-radius : 16px;
-      -fx-border-radius     : 32px;
-
-      > .surface {
-        -fx-background-radius : 32px;
-      }
-    }
-
-    > .mfx-button.s:selected,
-    > .mfx-icon-button.s:selected {
-      -fx-background-radius : 20px;
-      -fx-border-radius     : 40px;
-
-      > .surface {
-        -fx-background-radius : 40px;
-      }
-    }
-
-    > .mfx-button.m:selected,
-    > .mfx-icon-button.m:selected {
-      -fx-background-radius : 28px;
-      -fx-border-radius     : 56px;
-
-      > .surface {
-        -fx-background-radius : 56px;
-      }
-    }
-
-    > .mfx-button.l:selected,
-    > .mfx-icon-button.l:selected {
-      -fx-background-radius : 48px;
-      -fx-border-radius     : 96px;
-
-      > .surface {
-        -fx-background-radius : 96px;
-      }
-    }
-
-    > .mfx-button.xl:selected,
-    > .mfx-icon-button.xl:selected {
-      -fx-background-radius : 68px;
-      -fx-border-radius     : 136px;
-
-      > .surface {
-        -fx-background-radius : 136px;
-      }
-    }
-
     // Pressed - round variant: inner corner squares down, pill outer edge kept.
 
     // XS - outer 16, pressed inner 4
