@@ -88,7 +88,8 @@ public class MFXLinearProgressIndicatorSkin extends MFXProgressIndicatorSkin {
         double inset = Math.max(capExtension(track), capExtension(indicator));
         double start = x + inset;
         double length = w - inset * 2;
-        double centerY = snapPositionY(y + h / 2.0);
+        double thickness = thickness();
+        double centerY = snapPositionY(y + (h - thickness) / 2.0) + thickness / 2.0;
 
         stopIndicator.setVisible(!control.isIndeterminate() && control.isShowStopIndicator());
         layoutStopIndicator(x, w, centerY);
@@ -204,10 +205,8 @@ public class MFXLinearProgressIndicatorSkin extends MFXProgressIndicatorSkin {
         double size = min(STOP_INDICATOR_SIZE, thickness);
         double space = min((thickness - size) / 2.0, STOP_INDICATOR_MAX_SPACE);
         stopIndicator.resizeRelocate(
-            snapPositionX(x + w - size - space),
-            snapPositionY(centerY - size / 2.0),
-            snapSizeX(size),
-            snapSizeY(size)
+            x + w - size - space, centerY - size / 2.0,
+            size, size
         );
     }
 

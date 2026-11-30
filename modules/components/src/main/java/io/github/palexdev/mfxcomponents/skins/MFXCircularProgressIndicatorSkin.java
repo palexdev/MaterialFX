@@ -75,8 +75,8 @@ public class MFXCircularProgressIndicatorSkin extends MFXProgressIndicatorSkin {
         indicatorElements.clear();
 
         double thickness = thickness();
-        double centerX = snapPositionX(x + w / 2.0);
-        double centerY = snapPositionY(y + h / 2.0);
+        double centerX = x + w / 2.0;
+        double centerY = y + h / 2.0;
         double radius = (min(w, h) - thickness) / 2.0;
         if (radius <= 0) {
             applyElements();
