@@ -151,19 +151,19 @@ public class MFXFabMenuSkin extends MFXSkinBase<MFXFabMenu> {
 
     /// Responsible for updating the FABs [StyleVariant] when it's changed by [MFXFabMenu#setStyle(StyleVariant)].
     ///
-    /// The 'entry' gets the currently applied variant. The other FABs get the corresponding tonal variant instead.
+    /// The other FABs always get the tonal counterpart of the currently applied variant. The 'entry' gets the tonal
+    /// variant too while the menu is closed, and the applied one while it's open, so that it becomes the close button.
     protected void updateStyle() {
         MFXFabMenu menu = getSkinnable();
         StyleVariant variant = menu.getAppliedVariant(StyleVariant.class);
-        entry.setStyle(variant);
-
-        variant = switch (variant) {
+        StyleVariant tonal = switch (variant) {
             case PRIMARY -> StyleVariant.TONAL_PRIMARY;
             case SECONDARY -> StyleVariant.TONAL_SECONDARY;
             case TERTIARY -> StyleVariant.TONAL_TERTIARY;
             default -> throw new IllegalStateException("Unexpected variant for buttons: " + variant);
         };
-        for (MFXFab f : menu.getButtons()) f.setStyle(variant);
+        entry.setStyle(menu.isOpen() ? variant : tonal);
+        for (MFXFab f : menu.getButtons()) f.setStyle(tonal);
     }
 
     /// Responsible for animating the menu when opening/closing.
@@ -218,7 +218,7 @@ public class MFXFabMenuSkin extends MFXSkinBase<MFXFabMenu> {
     /// - [MFXFabMenu#openProperty()] to call [#animateOpenClose()]
     /// - [MFXFabMenu#focusedProperty()] and [MFXFabMenu#focusWithinProperty()] to close the menu if focus is lost
     /// - [MFXFabMenu#getButtons()] to call [#updateChildren()]
-    /// - [MFXFabMenu#getAppliedVariants()] to call [#updateStyle()]
+    /// - [MFXFabMenu#getAppliedVariants()] and [MFXFabMenu#openProperty()] to call [#updateStyle()]
     /// - [MFXFabMenu#sceneProperty()] to move the handler that closes the menu when the mouse is pressed outside of it
     /// onto the new scene
     @Override
@@ -236,7 +236,7 @@ public class MFXFabMenuSkin extends MFXSkinBase<MFXFabMenu> {
                 .invalidating(menu.focusWithinProperty()),
             observe(menu::requestLayout, menu.scalePivotProperty()),
             observe(this::updateChildren, menu.getButtons()).executeNow(),
-            observe(this::updateStyle, menu.getAppliedVariants()),
+            observe(this::updateStyle, menu.getAppliedVariants(), menu.openProperty()),
             // Close if mouse pressed outside
             onInvalidated(menu.sceneProperty())
                 .condition(Objects::nonNull)

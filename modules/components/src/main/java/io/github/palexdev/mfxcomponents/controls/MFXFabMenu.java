@@ -64,8 +64,9 @@ import static io.github.palexdev.mfxcore.controls.MFXStyleable.styleClasses;
 /// - [StyleVariant#SECONDARY]
 /// - [StyleVariant#TERTIARY]
 ///
-/// Those are applied on the 'entry' FAB. The tonal variants are restricted by [#setStyle(StyleVariant)] and are reserved
-/// for the other FABs in the menu. (the mechanism is handled by the default skin!)
+/// Those are applied on the 'entry' FAB while the menu is open. The tonal variants are restricted by
+/// [#setStyle(StyleVariant)] and are reserved for the other FABs in the menu, and for the 'entry' while the menu is
+/// closed. (the mechanism is handled by the default skin!)
 ///
 /// The 'menu' can be shown at the four corners, specified by the [#menuCornerProperty()].
 ///
@@ -113,8 +114,10 @@ public class MFXFabMenu extends MFXControl implements WithVariants {
         return this;
     }
 
+    // TODO we should have the SizeVariant for the entry at least
+
     /// Applies the default variants to the menu and its buttons:
-    /// - [StyleVariant#PRIMARY] (will be TONAL_PRIMARY for the buttons)
+    /// - [StyleVariant#PRIMARY] (TONAL_PRIMARY for the buttons, and for the entry while closed)
     @Override
     public MFXFabMenu defaultVariants() {
         variantsHandler.setVariant(StyleVariant.PRIMARY);

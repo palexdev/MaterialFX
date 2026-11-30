@@ -121,11 +121,11 @@ public class MFXFab extends MFXButtonBase implements WithVariants {
     }
 
     /// Applies the default variants to the fab:
-    /// - [StyleVariant#PRIMARY]
+    /// - [StyleVariant#TONAL_PRIMARY]
     /// - [SizeVariant#S]
     @Override
     public MFXFab defaultVariants() {
-        variantsHandler.setVariants(StyleVariant.PRIMARY, SizeVariant.S);
+        variantsHandler.setVariants(StyleVariant.TONAL_PRIMARY, SizeVariant.S);
         return this;
     }
 
