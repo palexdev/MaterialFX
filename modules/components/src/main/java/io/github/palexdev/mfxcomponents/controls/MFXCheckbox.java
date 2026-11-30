@@ -29,7 +29,6 @@ import io.github.palexdev.mfxcore.base.properties.styleable.StyleableBooleanProp
 import io.github.palexdev.mfxcore.controls.MFXSkinBase;
 import io.github.palexdev.mfxcore.selection.Selectable;
 import io.github.palexdev.mfxcore.selection.SelectionGroup;
-import io.github.palexdev.mfxcore.utils.EnumUtils;
 import io.github.palexdev.mfxcore.utils.fx.PseudoClasses;
 import io.github.palexdev.mfxcore.utils.fx.StyleUtils;
 import javafx.beans.property.ObjectProperty;
@@ -114,18 +113,13 @@ public class MFXCheckbox extends MFXToggle {
     // Overridden Methods
     //================================================================================
 
-    /// From the current state, sets the next constant in [TriState]. If [#allowIndeterminateProperty()] is `false`, then
-    /// [TriState#INDETERMINATE] is ignored and the next valid constant is set instead.<br >
+    /// Switches between [TriState#SELECTED] and [TriState#UNSELECTED]. From [TriState#INDETERMINATE] the next state is
+    /// [TriState#SELECTED]. The indeterminate state can only be set from code, see [#setState(TriState)].<br >
     /// Does nothing if the state is bound or the checkbox is disabled.
     @Override
     public void toggle() {
         if (isDisabled() || state.isBound()) return;
-        TriState oldState = getState();
-        TriState newState = EnumUtils.next(TriState.class, oldState);
-        if (newState == TriState.INDETERMINATE && !isAllowIndeterminate())
-            newState = EnumUtils.next(TriState.class, newState);
-        setState(newState);
-
+        setState(getState() == TriState.SELECTED ? TriState.UNSELECTED : TriState.SELECTED);
     }
 
     @Override
