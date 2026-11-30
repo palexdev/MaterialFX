@@ -93,8 +93,6 @@ public class MFXProgressIndicator extends MFXControl implements WithVariants {
     };
 
     private final DoubleProperty progress = new PropUtils.DoublePropertyBuilder()
-        .bean(this)
-        .name("progress")
         .mapper(v -> v < 0 ? INDETERMINATE : clamp(v, 0.0, 1.0))
         .onInvalidated(v -> indeterminate.set(v < 0))
         .build();
@@ -138,6 +136,7 @@ public class MFXProgressIndicator extends MFXControl implements WithVariants {
         return this;
     }
 
+    /// Convenience method to set the wave variant to [WaveVariant#WAVY] or [WaveVariant#FLAT].
     public MFXProgressIndicator setWavy(boolean wavy) {
         return setWave(wavy ? WaveVariant.WAVY : WaveVariant.FLAT);
     }
@@ -297,5 +296,10 @@ public class MFXProgressIndicator extends MFXControl implements WithVariants {
     /// negative [#progressProperty()]. Kept in sync with the `:indeterminate` pseudo class.
     public ReadOnlyBooleanProperty indeterminateProperty() {
         return indeterminate.getReadOnlyProperty();
+    }
+
+    /// Convenience method to set the progress to a negative value, which means the indicator is in an indeterminate state.
+    public void setIndeterminate() {
+        setProgress(INDETERMINATE);
     }
 }
