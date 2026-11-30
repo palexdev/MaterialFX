@@ -45,6 +45,7 @@ import javafx.collections.ObservableSet;
 import javafx.css.CssMetaData;
 import javafx.css.PseudoClass;
 import javafx.css.Styleable;
+import javafx.event.Event;
 import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -126,7 +127,13 @@ public class MFXMenu implements MFXPopup<Node>, MFXStyleable {
         protected void doShow(Node owner, double x, double y) {
             MFXMenu.tracker.set(MFXMenu.this);
             super.doShow(owner, x, y);
-            getContent().requestFocusTraversal(TraversalDirection.NEXT); // move focus onto menu content
+
+            if (openEvent instanceof KeyEvent) {
+                getContent().requestFocusTraversal(TraversalDirection.NEXT);
+            } else if (isRootMenu()) {
+                getContent().requestFocus();
+            }
+            openEvent = null;
         }
 
         @Override
@@ -166,6 +173,7 @@ public class MFXMenu implements MFXPopup<Node>, MFXStyleable {
 
     private WhenEvent<?> mTrigger;
     private WhenEvent<?> kTrigger;
+    private Event openEvent;
 
     private final ReadOnlyDoubleWrapper textColumnWidth = new ReadOnlyDoubleWrapper(Region.USE_COMPUTED_SIZE) {
         @Override
@@ -226,6 +234,7 @@ public class MFXMenu implements MFXPopup<Node>, MFXStyleable {
             .handle(e -> {
                 if (anchorBasedPositioning) {
                     if (!isShowing()) {
+                        this.openEvent = e;
                         peer.show(owner, placement);
                     } else {
                         hide();
@@ -248,6 +257,7 @@ public class MFXMenu implements MFXPopup<Node>, MFXStyleable {
                 .condition(e -> e.getCode() == KeyCode.ENTER || e.getCode() == KeyCode.SPACE)
                 .handle(e -> {
                     if (!isShowing()) {
+                        this.openEvent = e;
                         peer.show(owner, placement);
                     } else {
                         hide();
