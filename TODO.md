@@ -26,6 +26,7 @@
 
 - ✅ Button Groups
   - [x] Variants: standard and connected
+  - [x] Press interaction (standard): the pressed button expands, its neighbors shrink
   - [x] CSS
 
 - ✅ FABs
@@ -68,6 +69,42 @@
   - [x] Animation
   - [x] Focus ring
   - [x] CSS
+
+### ✅ Components - Progress
+
+- ✅ Progress Indicators
+  - [x] Shapes: linear and circular
+  - [x] Determinate and indeterminate modes
+  - [x] Variants: flat and wavy
+  - [x] Preset thickness: s, m, l
+  - [x] Stop indicator (linear)
+  - [x] Animations
+  - [x] CSS
+
+### ⬜ Components - Text Inputs
+
+- ⬜ Text Fields
+  - [ ] Variants: filled, outlined
+  - [ ] Label, placeholder and icons
+  - [ ] Validation and error state
+  - [ ] CSS
+
+- ⬜ Search
+  - [ ] Search bar
+  - [ ] CSS
+
+### ⬜ Components - Navigation
+
+- ⬜ Navigation Rail
+  - [ ] Items, active indicator, FAB slot
+  - [ ] Keyboard navigation
+  - [ ] CSS
+
+- ⬜ Tabs
+  - [ ] Variants: primary, secondary
+  - [ ] Active indicator and animations
+  - [ ] Keyboard navigation
+  - [ ] CSS
 
 #### Misc
 
