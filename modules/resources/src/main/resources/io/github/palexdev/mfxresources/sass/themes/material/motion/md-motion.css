@@ -551,3 +551,11 @@
 .mfx-split-button > .mfx-button.trailing > .label > .mfx-font-icon {
   transition: -fx-rotate 350ms cubic-bezier(.27, 1.06, .18, 1)
 }
+
+.mfx-text-field > .outline {
+  transition: -fx-border-color 150ms cubic-bezier(.31, .94, .34, 1),-fx-border-width 350ms cubic-bezier(.27, 1.06, .18, 1)
+}
+
+.mfx-text-field > .floating-text {
+  transition: -fx-fill 150ms cubic-bezier(.31, .94, .34, 1)
+}

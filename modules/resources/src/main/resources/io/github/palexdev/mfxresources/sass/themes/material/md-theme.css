@@ -2148,3 +2148,148 @@
 .mfx-switch:disabled:selected > .label > .track > .box > .mfx-icon-wrapper > .mfx-font-icon {
   -mfx-color: -md-sys-color-on-surface
 }
+
+.mfx-text-field {
+  -fx-padding: 8px 16px 8px 16px;
+  -fx-min-width: 280px;
+  -fx-min-height: 52px;
+  -mfx-icon-gap: 12px;
+  -mfx-floating-text-size: 12px
+}
+
+.mfx-text-field > .input {
+  -fx-font-family: "MontSerrat Medium";
+  -fx-font-size: 16px;
+  -fx-line-spacing: 24px;
+  -fx-background-color: transparent;
+  -fx-background-insets: 0px;
+  -fx-padding: 0px;
+  -fx-text-fill: -md-sys-color-on-surface;
+  -fx-highlight-fill: -md-sys-color-primary;
+  -fx-highlight-text-fill: -md-sys-color-on-primary;
+  -fx-prompt-text-fill: -md-sys-color-outline
+}
+
+.mfx-text-field > .floating-text {
+  -fx-fill: -md-sys-color-on-surface-variant
+}
+
+.mfx-text-field > .supporting-text {
+  -fx-font-family: "MontSerrat Medium";
+  -fx-font-size: 12px;
+  -fx-line-spacing: 16px;
+  -fx-text-fill: -md-sys-color-on-surface-variant;
+  -fx-padding: 4px 0px 0px 0px
+}
+
+.mfx-text-field > .mfx-font-icon {
+  -mfx-size: 24px;
+  -mfx-color: -md-sys-color-on-surface-variant
+}
+
+.mfx-text-field > .password-toggle {
+  -mfx-size: 24px;
+  -fx-cursor: hand
+}
+
+.mfx-text-field > .password-toggle > .mfx-font-icon {
+  -mfx-size: 24px;
+  -mfx-color: -md-sys-color-on-surface-variant
+}
+
+.mfx-text-field:focus-within > .floating-text {
+  -fx-fill: -md-sys-color-primary
+}
+
+.mfx-text-field:disabled > .input {
+  -fx-text-fill: -md-sys-color-on-surface;
+  -fx-opacity: 38%
+}
+
+.mfx-text-field:disabled > .floating-text {
+  -fx-fill: -md-sys-color-on-surface;
+  -fx-opacity: 38%
+}
+
+.mfx-text-field:disabled > .supporting-text {
+  -fx-text-fill: -md-sys-color-on-surface;
+  -fx-opacity: 38%
+}
+
+.mfx-text-field:disabled > .mfx-font-icon,
+.mfx-text-field:disabled > .password-toggle > .mfx-font-icon {
+  -mfx-color: -md-sys-color-on-surface;
+  -fx-opacity: 38%
+}
+
+.mfx-text-field.filled > .surface {
+  -fx-background-color: -md-sys-color-on-surface;
+  -fx-background-radius: 4px 4px 0px 0px
+}
+
+.mfx-text-field.filled > .outline {
+  -fx-background-color: -md-sys-color-surface-container-highest;
+  -fx-background-radius: 4px 4px 0px 0px;
+  -fx-border-color: transparent transparent -md-sys-color-on-surface-variant transparent;
+  -fx-border-width: 0px 0px 1px 0px
+}
+
+.mfx-text-field.filled:focus-within > .surface,
+.mfx-text-field.filled:pressed:hover > .surface {
+  -fx-opacity: 0
+}
+
+.mfx-text-field.filled:hover > .surface {
+  -fx-opacity: 8%
+}
+
+.mfx-text-field.filled:hover > .outline {
+  -fx-border-color: transparent transparent -md-sys-color-on-surface transparent
+}
+
+.mfx-text-field.filled:focus-within > .outline {
+  -fx-border-color: transparent transparent -md-sys-color-primary transparent;
+  -fx-border-width: 0px 0px 2px 0px
+}
+
+.mfx-text-field.filled:disabled > .surface {
+  -fx-opacity: 4%
+}
+
+.mfx-text-field.filled:disabled > .outline {
+  -fx-background-color: transparent;
+  -fx-border-color: transparent transparent -md-sys-color-on-surface transparent;
+  -fx-opacity: 38%
+}
+
+.mfx-text-field.outlined > .surface {
+  visibility: hidden
+}
+
+.mfx-text-field.outlined > .outline {
+  -fx-border-color: -md-sys-color-outline;
+  -fx-border-width: 1px;
+  -fx-border-radius: 4px
+}
+
+.mfx-text-field.outlined:hover > .outline {
+  -fx-border-color: -md-sys-color-on-surface
+}
+
+.mfx-text-field.outlined:hover > .floating-text {
+  -fx-fill: -md-sys-color-on-surface
+}
+
+.mfx-text-field.outlined:focus-within > .outline {
+  -fx-border-color: -md-sys-color-primary;
+  -fx-border-width: 2px
+}
+
+.mfx-text-field.outlined:focus-within > .floating-text {
+  -fx-fill: -md-sys-color-primary
+}
+
+.mfx-text-field.outlined:disabled > .outline {
+  -fx-border-color: -md-sys-color-on-surface;
+  -fx-opacity: 12%
+}

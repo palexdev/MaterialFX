@@ -24,6 +24,14 @@
   @return 38%;
 }
 
+@function disabled-outline() {
+  @return 12%;
+}
+
+@function disabled-field-container() {
+  @return 4%;
+}
+
 @function hover() {
   @return 8%;
 }

@@ -562,3 +562,17 @@
     }
   }
 }
+
+@mixin MaterialTextFieldsMotion() {
+  .mfx-text-field {
+    > .outline {
+      transition :
+        motion.transition(-fx-border-color, motion.standard-fast-effects()),
+        motion.transition(-fx-border-width, motion.standard-fast-spatial());
+    }
+
+    > .floating-text {
+      transition : motion.transition(-fx-fill, motion.standard-fast-effects());
+    }
+  }
+}

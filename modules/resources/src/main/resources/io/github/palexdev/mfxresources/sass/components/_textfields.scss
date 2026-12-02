@@ -1,0 +1,172 @@
+/*
+ * Copyright (C) 2026 Parisi Alessandro - alessandro.parisi406@gmail.com
+ * This file is part of MaterialFX (https://github.com/palexdev/MaterialFX)
+ *
+ * MaterialFX is free software: you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public License
+ * as published by the Free Software Foundation; either version 3 of the License,
+ * or (at your option) any later version.
+ *
+ * MaterialFX is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public License
+ * along with MaterialFX. If not, see <http://www.gnu.org/licenses/>.
+ */
+
+@use '../base/typography' as *;
+@use '../base/shapes' as shapes;
+@use '../base/states' as states;
+
+@mixin MaterialTextFields() {
+  .mfx-text-field {
+    -fx-padding              : 8px 16px 8px 16px;
+    -fx-min-width            : 280px;
+    -fx-min-height           : 52px;
+    -mfx-icon-gap            : 12px;
+    -mfx-floating-text-size  : 12px;
+
+    > .input {
+      @include font($font-size: 16px, $font-weight: 'Medium', $line-height: 24px);
+      -fx-background-color    : transparent;
+      -fx-background-insets   : 0px;
+      -fx-padding             : 0px;
+      -fx-text-fill           : -md-sys-color-on-surface;
+      -fx-highlight-fill      : -md-sys-color-primary;
+      -fx-highlight-text-fill : -md-sys-color-on-primary;
+      -fx-prompt-text-fill    : -md-sys-color-outline;
+    }
+
+    > .floating-text {
+      -fx-fill : -md-sys-color-on-surface-variant;
+    }
+
+    > .supporting-text {
+      @include font($font-size: 12px, $font-weight: 'Medium', $line-height: 16px);
+      -fx-text-fill : -md-sys-color-on-surface-variant;
+      -fx-padding   : 4px 0px 0px 0px;
+    }
+
+    > .mfx-font-icon {
+      -mfx-size  : 24px;
+      -mfx-color : -md-sys-color-on-surface-variant;
+    }
+
+    > .password-toggle {
+      -mfx-size  : 24px;
+      -fx-cursor : hand;
+
+      > .mfx-font-icon {
+        -mfx-size  : 24px;
+        -mfx-color : -md-sys-color-on-surface-variant;
+      }
+    }
+
+    &:focus-within > .floating-text {
+      -fx-fill : -md-sys-color-primary;
+    }
+
+    &:disabled {
+      > .input {
+        -fx-text-fill : -md-sys-color-on-surface;
+        -fx-opacity   : states.disabled-text();
+      }
+
+      > .floating-text {
+        -fx-fill    : -md-sys-color-on-surface;
+        -fx-opacity : states.disabled-text();
+      }
+
+      > .supporting-text {
+        -fx-text-fill : -md-sys-color-on-surface;
+        -fx-opacity   : states.disabled-text();
+      }
+
+      > .mfx-font-icon,
+      > .password-toggle > .mfx-font-icon {
+        -mfx-color  : -md-sys-color-on-surface;
+        -fx-opacity : states.disabled-text();
+      }
+    }
+  }
+
+  .mfx-text-field.filled {
+    > .surface {
+      -fx-background-color  : -md-sys-color-on-surface;
+      -fx-background-radius : shapes.extra-small() shapes.extra-small() shapes.none() shapes.none();
+    }
+
+    > .outline {
+      -fx-background-color  : -md-sys-color-surface-container-highest;
+      -fx-background-radius : shapes.extra-small() shapes.extra-small() shapes.none() shapes.none();
+      -fx-border-color      : transparent transparent -md-sys-color-on-surface-variant transparent;
+      -fx-border-width      : 0px 0px 1px 0px;
+    }
+
+    &:focus-within > .surface,
+    &:pressed:hover > .surface {
+      -fx-opacity : 0.0;
+    }
+
+    &:hover > .surface {
+      -fx-opacity : states.hover();
+    }
+
+    &:hover > .outline {
+      -fx-border-color : transparent transparent -md-sys-color-on-surface transparent;
+    }
+
+    &:focus-within > .outline {
+      -fx-border-color : transparent transparent -md-sys-color-primary transparent;
+      -fx-border-width : 0px 0px 2px 0px;
+    }
+
+    &:disabled {
+      > .surface {
+        -fx-opacity : states.disabled-field-container();
+      }
+
+      > .outline {
+        -fx-background-color : transparent;
+        -fx-border-color     : transparent transparent -md-sys-color-on-surface transparent;
+        -fx-opacity      : states.disabled-text();
+      }
+    }
+  }
+
+  .mfx-text-field.outlined {
+    > .surface {
+      visibility : hidden;
+    }
+
+    > .outline {
+      -fx-border-color  : -md-sys-color-outline;
+      -fx-border-width  : 1px;
+      -fx-border-radius : shapes.extra-small();
+    }
+
+    &:hover > .outline {
+      -fx-border-color : -md-sys-color-on-surface;
+    }
+
+    &:hover > .floating-text {
+      -fx-fill : -md-sys-color-on-surface;
+    }
+
+    &:focus-within > .outline {
+      -fx-border-color : -md-sys-color-primary;
+      -fx-border-width : 2px;
+    }
+
+    &:focus-within > .floating-text {
+      -fx-fill : -md-sys-color-primary;
+    }
+
+    &:disabled > .outline {
+      -fx-border-color : -md-sys-color-on-surface;
+      -fx-opacity      : states.disabled-outline();
+    }
+  }
+}

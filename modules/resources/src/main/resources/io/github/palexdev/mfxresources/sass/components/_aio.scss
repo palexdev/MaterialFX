@@ -29,6 +29,7 @@
 @use 'scrolling-misc' as *;
 @use 'splitbuttons' as *;
 @use 'switches' as *;
+@use 'textfields' as *;
 
 @mixin MaterialComponents() {
   @include Surfaces();
@@ -45,4 +46,5 @@
   @include MaterialRadioButtons();
   @include MaterialSplitButtons();
   @include MaterialSwitches();
+  @include MaterialTextFields();
 }
