@@ -168,6 +168,8 @@ public class MFXMenu implements MFXPopup<Node>, MFXStyleable {
     private MouseButton triggerButton;
     private boolean filterMouseEvents;
     private boolean enableKeyTrigger;
+    private boolean installShortcuts;
+    private boolean shortcutsInstalled;
     private MenuConfig config;
     private final ObservableList<MFXMenuItem> items;
 
@@ -272,7 +274,10 @@ public class MFXMenu implements MFXPopup<Node>, MFXStyleable {
             peer.setContent(new MFXMenuContent(this));
 
         // install key shortcuts
-        ShortcutManager.installFor(this);
+        if (installShortcuts) {
+            ShortcutManager.installFor(this);
+            shortcutsInstalled = true;
+        }
     }
 
     public void uninstall() {
@@ -286,7 +291,10 @@ public class MFXMenu implements MFXPopup<Node>, MFXStyleable {
             kTrigger = null;
         }
         setContent(null);
-        ShortcutManager.uninstallFor(this);
+        if (shortcutsInstalled) {
+            ShortcutManager.uninstallFor(this);
+            shortcutsInstalled = false;
+        }
         owner = null;
     }
 
@@ -586,8 +594,10 @@ public class MFXMenu implements MFXPopup<Node>, MFXStyleable {
     /// position is computed by [MFXPopupBase#computePosition(Object, Placement)]. Otherwise, it uses the mouse coordinates
     /// from the event that triggered the menu. Example: context menus (like the ones for text fields) use the mouse
     /// coordinates, while menus from toolbars are anchored to a button.
-    /// - The `animationProvider` parameter allows you to set the animation for both `root` menus and all the submenus
-    /// in the cascade. This is needed because submenus are built internally by [MFXMenuItems][MFXMenuItem] (check default skin).
+    /// - The `installShortcuts` flag determines whether the items' shortcuts are registered with the [ShortcutManager]
+    /// when the menu is installed. When `false`, the items still show their shortcuts, but the keys are left to whoever
+    /// else handles them. Example: the context menu of a text field, whose inner field already handles Ctrl+X/C/V/A.
+    /// The flag is read on install, changing it afterwards has no effect until the menu is installed again.
     public record MenuConfig(
         boolean anchorBasedPositioning,
         Placement placement,
@@ -595,6 +605,7 @@ public class MFXMenu implements MFXPopup<Node>, MFXStyleable {
         MouseButton triggerButton,
         boolean filterMouseEvents,
         boolean enableKeyTrigger,
+        boolean installShortcuts,
         Node styleableParent
     ) implements Config<MFXMenu> {
         public static final MenuConfig DEFAULT = builder().build();
@@ -607,6 +618,7 @@ public class MFXMenu implements MFXPopup<Node>, MFXStyleable {
             menu.triggerButton = triggerButton;
             menu.filterMouseEvents = filterMouseEvents;
             menu.enableKeyTrigger = enableKeyTrigger;
+            menu.installShortcuts = installShortcuts;
             menu.peer.setStyleableParent(styleableParent);
             menu.config = this;
         }
@@ -623,6 +635,7 @@ public class MFXMenu implements MFXPopup<Node>, MFXStyleable {
                 .triggerButton(config.triggerButton)
                 .filterMouseEvents(config.filterMouseEvents)
                 .enableKeyTrigger(config.enableKeyTrigger)
+                .installShortcuts(config.installShortcuts)
                 .styleableParent(config.styleableParent);
         }
 
@@ -633,6 +646,7 @@ public class MFXMenu implements MFXPopup<Node>, MFXStyleable {
             private MouseButton triggerButton = MouseButton.SECONDARY;
             private boolean filterMouseEvents = false;
             private boolean enableKeyTrigger = false;
+            private boolean installShortcuts = true;
             private Node styleableParent;
 
             public Builder anchorBasedPositioning(boolean anchorBasedPositioning) {
@@ -665,6 +679,11 @@ public class MFXMenu implements MFXPopup<Node>, MFXStyleable {
                 return this;
             }
 
+            public Builder installShortcuts(boolean installShortcuts) {
+                this.installShortcuts = installShortcuts;
+                return this;
+            }
+
             public Builder styleableParent(Node styleableParent) {
                 this.styleableParent = styleableParent;
                 return this;
@@ -678,6 +697,7 @@ public class MFXMenu implements MFXPopup<Node>, MFXStyleable {
                     triggerButton,
                     filterMouseEvents,
                     enableKeyTrigger,
+                    installShortcuts,
                     styleableParent
                 );
             }
