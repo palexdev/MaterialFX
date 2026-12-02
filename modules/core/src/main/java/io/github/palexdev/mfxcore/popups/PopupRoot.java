@@ -21,23 +21,29 @@ package io.github.palexdev.mfxcore.popups;
 import java.util.*;
 
 import io.github.palexdev.mfxcore.controls.ThemeEngine;
+import io.github.palexdev.mfxcore.controls.ThemeEngineBase;
+import io.github.palexdev.mfxcore.observables.When;
 import io.github.palexdev.mfxcore.utils.fx.CSSFragment;
 import io.github.palexdev.mfxcore.utils.fx.PseudoClasses;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
+import javafx.collections.ObservableList;
 import javafx.css.Styleable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.PopupControl;
 import javafx.scene.layout.StackPane;
+import javafx.stage.Window;
+
+import static io.github.palexdev.mfxcore.observables.When.onInvalidated;
 
 /// This is the pane used as the root of every [MFXPopup], wrapping the content.
 ///
 /// ### Styling
 ///
 /// Every popup (dialogs, popovers, tooltips, etc.) is a separate window from the main stage. JavaFX uses CSS to style
-/// the application, applying the rules by traversing the scenegraph three. Because a popup is a separate window, it
+/// the application, applying the rules by traversing the scenegraph tree. Because a popup is a separate window, it
 /// is detached from the scenegraph on which you added your stylesheets, therefore, it won't get styled.<br >
 /// The global useragent stylesheet is an exception as it is applied to every window.
 ///
@@ -58,9 +64,20 @@ import javafx.scene.layout.StackPane;
 /// // The stylesheet will be applied to the popup too and the above example CSS will work
 /// ```
 /// Such functionality, which I deem crucial, is backported for my [popups][MFXPopup] hierarchy too, but:
-/// 1) It's more dynamic/versatile. The `styleable parent` can be changed at any time through a property which will also
-/// automatically update the style when needed.
+/// 1) The `styleable parent` is a property and can be changed at any time. The stylesheets are collected once, as soon
+/// as the `styleable parent` is in a scene, and again every time it changes. Stylesheets added or removed later along
+/// the path are not picked up automatically, call [#updateStylesheets()] for that.
 /// 2) The API is only partly private and can be easily overridden
+///
+/// ### Theme Mode
+///
+/// The ':dark' pseudo-class is activated on this root according to the [ThemeEngine#activeThemeModeProperty()] of the
+/// theme engine, looked up once with [ServiceLoader]. The root follows the mode only while the popup is showing,
+/// so that the engine doesn't keep closed popups in memory. When the popup is shown again, it catches up with
+/// any change that happened in the meantime.
+///
+/// If no engine is found, for example because the app runs on the classpath where `provides` directives are ignored,
+/// a basic [ThemeEngineBase] is used instead, which follows the system color scheme.
 ///
 /// #### Additional Notes:
 /// - On every popup there is a small default "embedded" stylesheet to reset some uglies from JavaFX, see [#RESET_CSS].
@@ -75,31 +92,48 @@ public class PopupRoot extends StackPane {
         }
         """).toDataUri();
 
-    private static final ThemeEngine themeEngine = ServiceLoader.load(ThemeEngine.class)
-        .findFirst()
-        .orElse(null);
+    private static final ThemeEngine themeEngine;
 
     //================================================================================
     // Properties
     //================================================================================
+
     private final ObjectProperty<Node> styleableParent = new SimpleObjectProperty<>() {
         @Override
         protected void invalidated() {
-            updateStylesheets();
+            if (ownerSceneListener != null) ownerSceneListener.dispose();
+            Node node = get();
+            if (node != null) {
+                ownerSceneListener = onInvalidated(node.sceneProperty())
+                    .condition(Objects::nonNull)
+                    .then(_ -> updateStylesheets())
+                    .oneShot(true)
+                    .executeNow()
+                    .listen();
+            }
         }
     };
+    private When<?> ownerSceneListener;
 
     //================================================================================
     // Constructors
     //================================================================================
 
-    public PopupRoot() {
-        if (themeEngine != null) {
-            themeEngine.themeModeProperty().subscribe(_ -> {
-                ThemeEngine.ThemeMode mode = themeEngine.resolveThemeMode();
-                PseudoClasses.setOn(this, "dark", mode == ThemeEngine.ThemeMode.DARK);
+    static {
+        //@formatter:off
+        themeEngine = ServiceLoader.load(ThemeEngine.class)
+            .findFirst()
+            .orElseGet(() -> new ThemeEngineBase() {
+                @Override protected void onThemeModeChanged(boolean animate) {}
+                @Override public ObservableList<Stylesheet> stylesheets() {return null;}
             });
-        }
+        //@formatter:on
+    }
+
+    public PopupRoot() {
+        themeEngine.activeThemeModeProperty()
+            .when(sceneProperty().flatMap(Scene::windowProperty).flatMap(Window::showingProperty))
+            .subscribe(mode -> PseudoClasses.setOn(this, "dark", mode == ThemeEngine.ThemeMode.DARK));
         updateStylesheets();
     }
 

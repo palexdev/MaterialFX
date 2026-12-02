@@ -53,7 +53,7 @@ public class MenuBuilder {
     //================================================================================
 
     /// A special builder which constructs a special empty [MFXMenuItem], not focusable, without skin and behavior
-    /// and with style class set to `.separator`.
+    /// and with style class set to `.menu-separator`.
     public static MenuBuilder separator() {
         return new MenuBuilder() {
             @Override
