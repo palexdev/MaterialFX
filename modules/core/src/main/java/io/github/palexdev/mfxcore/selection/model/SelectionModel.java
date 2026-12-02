@@ -149,6 +149,7 @@ public class SelectionModel<T> implements ISelectionModel<T> {
         );
     }
 
+    @Override
     public ObservableList<T> getItems() {
         return FXCollections.unmodifiableObservableList(items);
     }

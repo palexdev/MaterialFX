@@ -25,6 +25,8 @@ import java.util.function.Function;
 import io.github.palexdev.mfxcore.base.beans.range.IntegerRange;
 import javafx.beans.property.MapProperty;
 import javafx.beans.property.SimpleMapProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 
@@ -71,6 +73,11 @@ public final class NoOpSelectionModel<T> implements ISelectionModel<T> {
 
     @Override
     public void clearSelection() {}
+
+    @Override
+    public ObservableList<T> getItems() {
+        return FXCollections.emptyObservableList();
+    }
 
     @Override
     public void deselectIndex(int index) {}

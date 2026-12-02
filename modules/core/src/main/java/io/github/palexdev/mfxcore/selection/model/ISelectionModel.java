@@ -24,6 +24,7 @@ import java.util.function.Function;
 
 import io.github.palexdev.mfxcore.base.beans.range.IntegerRange;
 import javafx.beans.property.MapProperty;
+import javafx.collections.ObservableList;
 import javafx.collections.ObservableMap;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
@@ -70,7 +71,7 @@ public interface ISelectionModel<T> {
 
     /// Convenience method to select the last item in the list, delegates to [#selectIndex(int)].<br >
     default void selectLast() {
-        selectIndex(size() - 1);
+        selectIndex(getItems().size() - 1);
     }
 
     /// Selects the element associated with the given index if present.
@@ -109,6 +110,9 @@ public interface ISelectionModel<T> {
 
     /// Replaces the selection with the given elements.
     void replaceSelection(T... items);
+
+    /// @return the list of items the selection refers to
+    ObservableList<T> getItems();
 
     /// @return the [ObservableMap] keeping track of the selected entries
     MapProperty<Integer, T> selection();
