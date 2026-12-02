@@ -19,6 +19,7 @@
 package io.github.palexdev.mfxeffects.beans;
 
 import io.github.palexdev.mfxeffects.beans.base.OffsetBase;
+import io.github.palexdev.mfxeffects.utils.NumberUtils;
 
 public class Offset extends OffsetBase {
     public static final Offset ZERO = new Offset(0, 0);
@@ -47,13 +48,9 @@ public class Offset extends OffsetBase {
             if (a == null) {
                 return b.mul(t);
             } else {
-                return new Offset(lerpDouble(a.dx, b.dx, t), lerpDouble(a.dy, b.dy, t));
+                return new Offset(NumberUtils.lerp(a.dx, b.dx, t), NumberUtils.lerp(a.dy, b.dy, t));
             }
         }
-    }
-
-    private static double lerpDouble(double a, double b, double t) {
-        return a * (1.0 - t) + b * t;
     }
 
     public double getDistance() {

@@ -51,6 +51,10 @@ public class NumberUtils {
         return Math.max(min, Math.min(max, val));
     }
 
+    public static double lerp(double a, double b, double t) {
+        return a * (1.0 - t) + b * t;
+    }
+
     /// Given a certain value, finds the closest value in the given numbers list.
     public static double closestValueTo(double val, List<Double> list) {
         if (list.isEmpty()) {

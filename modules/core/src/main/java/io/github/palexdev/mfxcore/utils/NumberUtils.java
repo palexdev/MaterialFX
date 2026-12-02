@@ -51,6 +51,10 @@ public class NumberUtils {
         return Math.max(min, Math.min(max, val));
     }
 
+    public static double lerp(double a, double b, double t) {
+        return a * (1.0 - t) + b * t;
+    }
+
     private static double mapImpl(double value,
                                   double fromMin, double fromMax,
                                   double toMin, double toMax,
