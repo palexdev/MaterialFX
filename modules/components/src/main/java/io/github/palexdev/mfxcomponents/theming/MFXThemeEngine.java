@@ -25,6 +25,7 @@ import io.github.palexdev.mcu.MaterialTheme;
 import io.github.palexdev.mcu.enums.ExportFormat;
 import io.github.palexdev.mfxcore.collections.WeakHashSet;
 import io.github.palexdev.mfxcore.controls.ThemeEngine;
+import io.github.palexdev.mfxcore.controls.ThemeEngineBase;
 import io.github.palexdev.mfxcore.utils.fx.CSSFragment;
 import io.github.palexdev.mfxcore.utils.fx.NodeUtils;
 import io.github.palexdev.mfxcore.utils.fx.PseudoClasses;
@@ -35,8 +36,6 @@ import io.github.palexdev.mfxeffects.animations.motion.M3Motion.MotionPreset;
 import io.github.palexdev.mfxresources.MFXResources;
 import javafx.application.ColorScheme;
 import javafx.application.Platform;
-import javafx.beans.property.ObjectProperty;
-import javafx.beans.property.SimpleObjectProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.geometry.Rectangle2D;
@@ -89,13 +88,14 @@ import static java.util.function.Function.identity;
 ///
 /// #### Theme Mode
 ///
-/// The [#themeModeProperty()] is not applied by adding or removing stylesheets. Rather, the ':dark' pseudo state is
+/// The [#activeThemeModeProperty()] is not applied by adding or removing stylesheets. Rather, the ':dark' pseudo state is
 /// de-/activated on the root of every registered scene, as the themes define both variants. Stages are also informed
 /// through [HeaderBar#setSystemColorScheme(Stage, ColorScheme)], so that the window decorations follow along.
 ///
-/// [ThemeMode#SYSTEM] is honored by listening to [Platform#getPreferences()], which means switching the OS to dark mode
-/// is enough for the app to switch too. Mode changes can also be animated, see [#animateApply(boolean)].
-public class MFXThemeEngine implements ThemeEngine {
+/// A [ThemeMode#SYSTEM] preference follows [Platform#getPreferences()] (see [ThemeEngineBase]), which means switching
+/// the OS to dark mode is enough for the app to switch too. Mode changes can also be animated with a cross-fade, see
+/// [#setAnimateModeChange(boolean)]. The very first apply, when the primary stage is shown, is never animated.
+public class MFXThemeEngine extends ThemeEngineBase {
 
     //================================================================================
     // Properties
@@ -115,26 +115,13 @@ public class MFXThemeEngine implements ThemeEngine {
     private Stage primary;
     private final Set<Scene> scenes = new WeakHashSet<>();
     private final ObservableList<Stylesheet> stylesheets = FXCollections.observableArrayList();
-    private final ObjectProperty<ThemeMode> mode = new SimpleObjectProperty<>(ThemeMode.SYSTEM) {
-        @Override
-        protected void invalidated() {
-            applyMode(animateApply);
-        }
-    };
-
     private Stylesheet appliedColor;
-    private boolean animateApply = false;
 
     //================================================================================
     // Constructors
     //================================================================================
 
-    private MFXThemeEngine() {
-        onInvalidated(Platform.getPreferences().colorSchemeProperty())
-            .condition(_ -> getThemeMode() == ThemeMode.SYSTEM)
-            .then(_ -> applyMode(animateApply))
-            .listen();
-    }
+    private MFXThemeEngine() {super();}
 
     //================================================================================
     // Methods
@@ -156,7 +143,7 @@ public class MFXThemeEngine implements ThemeEngine {
         registerScene(scene);
         onInvalidated(primaryStage.showingProperty())
             .condition(identity())
-            .then(_ -> applyMode(false))
+            .then(_ -> onThemeModeChanged(false))
             .oneShot(true)
             .executeNow()
             .listen();
@@ -178,13 +165,14 @@ public class MFXThemeEngine implements ThemeEngine {
         }
     }
 
-    /// Propagates the [#resolveThemeMode()] to every registered scene, by de-/activating the ':dark' pseudo state on
-    /// their root and by setting the system color scheme on their [Stage], if any.
+    /// Propagates the [#activeThemeModeProperty()] to every registered scene, by de-/activating the ':dark' pseudo state
+    /// on their root and by setting the system color scheme on their [Stage], if any.
     ///
-    /// When `animated` is `true`, the whole thing is wrapped in a cross-fade animation, see [#animate(Runnable)].
-    private void applyMode(boolean animated) {
-        if (!animated) {
-            ThemeMode mode = resolveThemeMode();
+    /// When `animate` is `true`, the whole thing is wrapped in a cross-fade animation, see [#animate(Runnable)].
+    @Override
+    protected void onThemeModeChanged(boolean animate) {
+        if (!animate) {
+            ThemeMode mode = getActiveThemeMode();
             boolean isDark = mode == ThemeMode.DARK;
             for (Scene scene : scenes) {
                 if (scene.getWindow() instanceof Stage s) {
@@ -196,7 +184,7 @@ public class MFXThemeEngine implements ThemeEngine {
             }
             return;
         }
-        animate(() -> applyMode(false));
+        animate(() -> onThemeModeChanged(false));
     }
 
     /// Runs the given callback behind a cross-fade.
@@ -242,7 +230,7 @@ public class MFXThemeEngine implements ThemeEngine {
         // Apply current
         Parent root = scene.getRoot();
         if (root != null) {
-            ThemeMode m = resolveThemeMode();
+            ThemeMode m = getActiveThemeMode();
             PseudoClasses.setOn(root, "dark", m == ThemeMode.DARK);
         }
         scene.getStylesheets().setAll(stylesheets.stream()
@@ -367,12 +355,9 @@ public class MFXThemeEngine implements ThemeEngine {
         return setColor(color);
     }
 
-    /// Specifies whether changes to the [#themeModeProperty()] should be animated with a cross-fade. Disabled by
-    /// default.
-    ///
-    /// Note that the very first apply, the one triggered by [#init(Stage, boolean)], is never animated.
-    public MFXThemeEngine animateApply(boolean animate) {
-        this.animateApply = animate;
+    @Override
+    public MFXThemeEngine setAnimateModeChange(boolean animateModeChange) {
+        super.setAnimateModeChange(animateModeChange);
         return this;
     }
 
@@ -382,10 +367,6 @@ public class MFXThemeEngine implements ThemeEngine {
     @Override
     public ObservableList<Stylesheet> stylesheets() {
         return FXCollections.unmodifiableObservableList(stylesheets);
-    }
-
-    public ObjectProperty<ThemeMode> themeModeProperty() {
-        return mode;
     }
 
     /* Utility */

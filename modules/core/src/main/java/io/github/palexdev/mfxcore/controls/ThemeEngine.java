@@ -19,10 +19,11 @@
 package io.github.palexdev.mfxcore.controls;
 
 import java.net.URL;
+import java.util.ServiceLoader;
 
 import io.github.palexdev.mfxcore.utils.fx.CSSFragment;
-import javafx.application.Platform;
 import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.ReadOnlyObjectProperty;
 import javafx.collections.ObservableList;
 
 /// Public API to manage an application's theme: the CSS sources to apply (see [Stylesheet]) and whether
@@ -34,50 +35,56 @@ import javafx.collections.ObservableList;
 /// ##### Theme Mode
 /// [ThemeMode] has three values, but only two of them are ever "real". [ThemeMode#SYSTEM] means _follow the OS_, so it
 /// has to be resolved to either [ThemeMode#LIGHT] or [ThemeMode#DARK] before it's of any use. This is why there are two
-/// getters rather than one:
-/// 1) [#getThemeMode()] returns the raw value, `SYSTEM` included. Use it to know what was _requested_
-/// 2) [#resolveThemeMode()] returns the effective value, never `SYSTEM`. Use it to know what the UI should actually
-///    look like right now
+/// properties rather than one:
+/// 1) [#preferredThemeModeProperty()] holds the user's choice, `SYSTEM` included. This is the one to set, to bind
+///    settings controls to, or to save in the app's preferences
+/// 2) [#activeThemeModeProperty()] holds the mode the UI is actually rendered in, never `SYSTEM`. It's read-only, and
+///    it's the one to listen to when something has to follow the theme
+///
+/// A single property would not be enough because JavaFX properties notify their listeners only when their value
+/// changes. With the preference set to `SYSTEM`, switching the OS from light to dark leaves the preference untouched,
+/// so nobody would hear about it. The active mode does change, and its listeners are notified.
 ///
 /// ##### Service
 /// Engines are consumed as a service: this module declares `uses ThemeEngine`, so that anything in here can get hold of
-/// one through [java.util.ServiceLoader] without depending on whoever implements it.
+/// one through [ServiceLoader] without depending on whoever implements it.
 ///
 /// Implementors are responsible for registering themselves with a `provides ThemeEngine with ...` directive in their own
-/// `module-info`. Since engines tend to be singletons, and [java.util.ServiceLoader] cannot instantiate those, the
+/// `module-info`. Since engines tend to be singletons, and [ServiceLoader] cannot instantiate those, the
 /// registered class is typically a small provider exposing a `public static ThemeEngine provider()` method.
+///
+/// `provides` directives are honored only on the module path. Apps running on the classpath won't find the engine this way.
 public interface ThemeEngine {
 
     /// @return the [Stylesheets][Stylesheet] currently managed by the engine. Implementations are free to manage this
     /// list however they like (for example, return an unmodifiable list)
     ObservableList<Stylesheet> stylesheets();
 
-    /// @return the effective [ThemeMode]. [ThemeMode#SYSTEM] is resolved from [Platform#getPreferences()] to either
-    /// [ThemeMode#LIGHT] or [ThemeMode#DARK].
-    default ThemeMode resolveThemeMode() {
-        ThemeMode mode = getThemeMode();
-        return mode == ThemeMode.SYSTEM ?
-            ThemeMode.valueOf(Platform.getPreferences().getColorScheme().name()) :
-            mode;
+    default ThemeMode getPreferredThemeMode() {
+        return preferredThemeModeProperty().get();
     }
 
-    default ThemeMode getThemeMode() {
-        return themeModeProperty().get();
+    /// Specifies the [ThemeMode] chosen by the user, [ThemeMode#SYSTEM] included.<br >
+    /// Implementations are expected to keep the [#activeThemeModeProperty()] in sync with it.
+    ObjectProperty<ThemeMode> preferredThemeModeProperty();
+
+    default void setPreferredThemeMode(ThemeMode mode) {
+        preferredThemeModeProperty().set(mode);
     }
 
-    /// Specifies the requested [ThemeMode].<br >
-    /// Beware that this may hold [ThemeMode#SYSTEM], which is not a mode the UI can be rendered in, see
-    /// [#resolveThemeMode()].
-    ObjectProperty<ThemeMode> themeModeProperty();
-
-    default void setThemeMode(ThemeMode mode) {
-        themeModeProperty().set(mode);
+    default ThemeMode getActiveThemeMode() {
+        return activeThemeModeProperty().get();
     }
 
-    /// Flips the mode between [ThemeMode#LIGHT] and [ThemeMode#DARK].
+    /// Specifies the [ThemeMode] the UI is actually rendered in, either [ThemeMode#LIGHT] or [ThemeMode#DARK].<br >
+    /// It changes when the [#preferredThemeModeProperty()] changes and, while the preference is [ThemeMode#SYSTEM],
+    /// when the OS switches between light and dark.
+    ReadOnlyObjectProperty<ThemeMode> activeThemeModeProperty();
+
+    /// Flips the mode between [ThemeMode#LIGHT] and [ThemeMode#DARK], by setting the preferred mode to the opposite of
+    /// the active one. A [ThemeMode#SYSTEM] preference is replaced in the process.
     default void switchThemeMode() {
-        ThemeMode mode = resolveThemeMode();
-        setThemeMode(mode == ThemeMode.LIGHT ? ThemeMode.DARK : ThemeMode.LIGHT);
+        setPreferredThemeMode(getActiveThemeMode() == ThemeMode.LIGHT ? ThemeMode.DARK : ThemeMode.LIGHT);
     }
 
     //================================================================================
