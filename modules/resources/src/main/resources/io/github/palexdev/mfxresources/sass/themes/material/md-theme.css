@@ -50,9 +50,49 @@
 .vfx-scroll-pane {
   -vfx-auto-hide-bars: true;
   -vfx-clip-border-radius: 16px;
-  -vfx-layout-mode: COMPACT;
-  -vfx-min-bars-opacity: 0.2;
   -vfx-smooth-scroll: true
+}
+
+.vfx-scroll-pane > .vfx-scroll-bar {
+  -background: transparent;
+  -thumb: -md-sys-color-outline;
+  -thumb-hop: -md-sys-color-outline
+}
+
+.vfx-scroll-pane > .vfx-scroll-bar:vertical {
+  -fx-pref-width: 8px;
+  -fx-padding: 0px
+}
+
+.vfx-scroll-pane > .vfx-scroll-bar:vertical > .thumb {
+  -fx-pref-height: 24px
+}
+
+.vfx-scroll-pane > .vfx-scroll-bar:horizontal {
+  -fx-pref-height: 8px;
+  -fx-padding: 0px
+}
+
+.vfx-scroll-pane > .vfx-scroll-bar:horizontal > .thumb {
+  -fx-pref-width: 24px
+}
+
+.vfx-scroll-pane > .vfx-scroll-bar > .thumb,
+.vfx-scroll-pane > .vfx-scroll-bar > .track {
+  -fx-background-radius: 4px
+}
+
+.vfx-scroll-pane > .vfx-scroll-bar > .thumb {
+  -fx-opacity: 0.7;
+  transition-property: -fx-opacity
+}
+
+.vfx-scroll-pane > .vfx-scroll-bar > .thumb:hover {
+  -fx-opacity: 0.8
+}
+
+.vfx-scroll-pane > .vfx-scroll-bar > .thumb:pressed {
+  -fx-opacity: 0.95
 }
 
 .vfx-list {
@@ -1859,6 +1899,77 @@
 
 .mfx-radio-button:disabled > .label > .box > .outer > .inner {
   -fx-background-color: -md-sys-color-on-surface-variant
+}
+
+.mfx-search-bar {
+  -fx-background-color: -md-sys-color-surface-container-high;
+  -fx-background-radius: 999px;
+  -fx-padding: 0px 16px 0px 16px;
+  -fx-min-width: 360px;
+  -fx-min-height: 52px;
+  -mfx-icon-gap: 16px
+}
+
+.mfx-search-bar > .surface {
+  -fx-background-color: -md-sys-color-on-surface;
+  -fx-background-radius: 999px;
+  -fx-opacity: 0
+}
+
+.mfx-search-bar > .input {
+  -fx-font-family: "MontSerrat Medium";
+  -fx-font-size: 16px;
+  -fx-line-spacing: 24px;
+  -fx-background-color: transparent;
+  -fx-background-insets: 0px;
+  -fx-padding: 0px;
+  -fx-text-fill: -md-sys-color-on-surface;
+  -fx-highlight-fill: -md-sys-color-primary;
+  -fx-highlight-text-fill: -md-sys-color-on-primary;
+  -fx-prompt-text-fill: -md-sys-color-outline
+}
+
+.mfx-search-bar > .mfx-font-icon {
+  -mfx-size: 24px;
+  -mfx-color: -md-sys-color-on-surface
+}
+
+.mfx-search-bar > .mfx-font-icon:last-child {
+  -mfx-color: -md-sys-color-on-surface-variant
+}
+
+.mfx-search-bar > .clear-icon {
+  -mfx-size: 24px;
+  -fx-cursor: hand
+}
+
+.mfx-search-bar > .clear-icon > .mfx-font-icon {
+  -mfx-size: 24px;
+  -mfx-color: -md-sys-color-on-surface-variant
+}
+
+.mfx-search-bar:hover > .surface {
+  -fx-opacity: 8%
+}
+
+.mfx-search-bar:pressed > .surface {
+  -fx-opacity: 10%
+}
+
+.mfx-search-bar:disabled > .surface {
+  -fx-opacity: 4%
+}
+
+.mfx-search-bar:disabled > .clear-icon > .mfx-font-icon,
+.mfx-search-bar:disabled > .input,
+.mfx-search-bar:disabled > .mfx-font-icon {
+  -fx-opacity: 38%
+}
+
+.mfx-search-bar .mfx-popover {
+  -fx-background-color: -md-sys-color-surface-container-high;
+  -fx-background-radius: 12px;
+  -fx-effect: dropshadow(gaussian,rgba(0,0,0,0.2),8,0.16,0,3)
 }
 
 .mfx-split-button > .mfx-button.leading.xs {

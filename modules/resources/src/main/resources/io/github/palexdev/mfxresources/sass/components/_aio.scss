@@ -27,6 +27,7 @@
 @use 'progress-indicators' as *;
 @use 'radiobuttons' as *;
 @use 'scrolling-misc' as *;
+@use 'searchbars' as *;
 @use 'splitbuttons' as *;
 @use 'switches' as *;
 @use 'textfields' as *;
@@ -44,6 +45,7 @@
   @include MaterialPopups();
   @include MaterialProgressIndicators();
   @include MaterialRadioButtons();
+  @include MaterialSearchBars();
   @include MaterialSplitButtons();
   @include MaterialSwitches();
   @include MaterialTextFields();

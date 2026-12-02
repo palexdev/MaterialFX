@@ -1,0 +1,94 @@
+/*
+ * Copyright (C) 2026 Parisi Alessandro - alessandro.parisi406@gmail.com
+ * This file is part of MaterialFX (https://github.com/palexdev/MaterialFX)
+ *
+ * MaterialFX is free software: you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public License
+ * as published by the Free Software Foundation; either version 3 of the License,
+ * or (at your option) any later version.
+ *
+ * MaterialFX is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public License
+ * along with MaterialFX. If not, see <http://www.gnu.org/licenses/>.
+ */
+
+@use '../base/typography' as *;
+@use '../base/shapes' as shapes;
+@use '../base/states' as states;
+
+@mixin MaterialSearchBars() {
+  .mfx-search-bar {
+    -fx-background-color  : -md-sys-color-surface-container-high;
+    -fx-background-radius : shapes.full();
+    -fx-padding           : 0px 16px 0px 16px;
+    -fx-min-width         : 360px;
+    -fx-min-height        : 52px;
+    -mfx-icon-gap         : 16px;
+
+    > .surface {
+      -fx-background-color  : -md-sys-color-on-surface;
+      -fx-background-radius : shapes.full();
+      -fx-opacity           : 0.0;
+    }
+
+    > .input {
+      @include font($font-size: 16px, $font-weight: 'Medium', $line-height: 24px);
+      -fx-background-color    : transparent;
+      -fx-background-insets   : 0px;
+      -fx-padding             : 0px;
+      -fx-text-fill           : -md-sys-color-on-surface;
+      -fx-highlight-fill      : -md-sys-color-primary;
+      -fx-highlight-text-fill : -md-sys-color-on-primary;
+      -fx-prompt-text-fill    : -md-sys-color-outline;
+    }
+
+    > .mfx-font-icon {
+      -mfx-size  : 24px;
+      -mfx-color : -md-sys-color-on-surface;
+    }
+
+    > .mfx-font-icon:last-child {
+      -mfx-color : -md-sys-color-on-surface-variant;
+    }
+
+    > .clear-icon {
+      -mfx-size  : 24px;
+      -fx-cursor : hand;
+
+      > .mfx-font-icon {
+        -mfx-size  : 24px;
+        -mfx-color : -md-sys-color-on-surface-variant;
+      }
+    }
+
+    &:hover > .surface {
+      -fx-opacity : states.hover();
+    }
+
+    &:pressed > .surface {
+      -fx-opacity : states.pressed();
+    }
+
+    &:disabled {
+      > .surface {
+        -fx-opacity : states.disabled-field-container();
+      }
+
+      > .input,
+      > .mfx-font-icon,
+      > .clear-icon > .mfx-font-icon {
+        -fx-opacity : states.disabled-text();
+      }
+    }
+
+    .mfx-popover {
+      -fx-background-color  : -md-sys-color-surface-container-high;
+      -fx-background-radius : shapes.medium();
+      -fx-effect            : dropshadow(gaussian, rgba(0, 0, 0, 0.2), 8, 0.16, 0, 3);
+    }
+  }
+}

@@ -21,6 +21,7 @@
 
 @mixin MaterialScrolling() {
   @include ScrollPanes();
+  @include MaterialScrollBars();
   @include MaterialLists();
   @include MaterialCells();
 }
@@ -29,9 +30,51 @@
   .vfx-scroll-pane {
     -vfx-auto-hide-bars     : true;
     -vfx-clip-border-radius : shapes.large();
-    -vfx-layout-mode        : COMPACT;
-    -vfx-min-bars-opacity   : 0.2;
     -vfx-smooth-scroll      : true;
+  }
+}
+
+@mixin MaterialScrollBars() {
+  .vfx-scroll-pane > .vfx-scroll-bar {
+    -background : transparent;
+    -thumb      : -md-sys-color-outline;
+    -thumb-hop  : -md-sys-color-outline;
+
+    &:vertical {
+      -fx-pref-width : 8px;
+      -fx-padding    : 0px;
+
+      > .thumb {
+        -fx-pref-height : 24px;
+      }
+    }
+
+    &:horizontal {
+      -fx-pref-height : 8px;
+      -fx-padding     : 0px;
+
+      > .thumb {
+        -fx-pref-width : 24px;
+      }
+    }
+
+    > .track,
+    > .thumb {
+      -fx-background-radius : 4px;
+    }
+
+    > .thumb {
+      -fx-opacity         : 0.7;
+      transition-property : -fx-opacity;
+    }
+
+    > .thumb:hover {
+      -fx-opacity : 0.8;
+    }
+
+    > .thumb:pressed {
+      -fx-opacity : 0.95;
+    }
   }
 }
 
