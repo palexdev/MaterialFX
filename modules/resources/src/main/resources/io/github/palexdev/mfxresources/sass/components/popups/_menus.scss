@@ -25,96 +25,127 @@
 // And also because the MD3 menu compared to many other apps kinda sucks (e.g. VSCode, IntelliJ)
 @mixin MaterialMenus() {
   .mfx-menu {
-    -fx-background-color  : -md-sys-color-surface-container;
-    -fx-background-radius : shapes.small();
+    -fx-background-color  : -md-sys-color-surface-container-low;
+    -fx-background-radius : shapes.large();
+    -fx-padding           : 4px;
     -fx-effect            : dropshadow(gaussian, rgba(0, 0, 0, 0.2), 8, 0.16, 0, 3);
-    -fx-min-width : 160px;
+    -fx-min-width         : 112px;
     -fx-max-width         : 280px;
 
     > .menu-content {
-      > .separator {
-        /*
-         * The reason for this value is that the recommended gap between the separator and other items is 8px.
-         * The separator itself is a line of width 1px, so 8+8+1. I don't know if there's a better way to do this.
-         */
+      -mfx-spacing : 0px;
+
+      > .menu-separator {
         -fx-background-color  : -md-sys-color-outline-variant;
-        -fx-background-insets : 8px 0px 8px 0px;
-        -fx-pref-height       : 17.0;
+        -fx-background-insets : 2px 12px 2px 12px;
+        -fx-padding           : 2px 0px 3px 0px;
       }
 
-      > .menu-entry {
-        -fx-min-height : 40px; /* For non-virtualized menus */
-        -fx-padding    : 0px 12px 0px 12px;
+      > .mfx-menu-item {
+        @include LabelLarge();
+        -fx-text-fill  : -md-sys-color-on-surface;
+        -fx-min-height : 32px;
+        -fx-padding    : 0px 8px 0px 12px;
 
-        /* For non-virtualized menus */
         > .pseudo-surface {
-          -fx-background-color : -md-sys-color-on-surface;
-          -fx-opacity          : 0.0;
+          visibility            : visible;
+          -fx-background-color  : -md-sys-color-on-surface;
+          -fx-background-radius : shapes.extra-small();
+          -fx-opacity           : 0.0;
         }
 
         > .mfx-ripple-generator {
           -mfx-ripple-color : -md-sys-color-on-surface;
         }
 
-        > .label {
+        > .icon {
+          -fx-padding : 0px 8px 0px 0px;
+
+          > .mfx-font-icon {
+            -mfx-color : -md-sys-color-on-surface-variant;
+            -mfx-size  : 16px;
+          }
+        }
+
+        > .trailing {
           @include LabelLarge();
-          -fx-graphic-text-gap : 8px;
-          -fx-text-fill        : -md-sys-color-on-surface;
+          -fx-text-fill : -md-sys-color-on-surface-variant;
+
+          > .svg-icon {
+            -fx-background-color : -md-sys-color-on-surface-variant;
+          }
         }
 
-        > .label > .mfx-font-icon {
-          -mfx-color : -md-sys-color-on-surface;
-          -mfx-size  : 16px;
-        }
-
-        > .label.trailing.sub > .mfx-font-icon {
-          -mfx-icon : "fas-angle-right";
-        }
-
-        /* For non-virtualized menus */
-        > .label.trailing.sub > .svg-icon {
-          -fx-background-color : -md-sys-color-on-surface;
-          -fx-pref-width       : 8px;
-          -fx-max-height       : 12px;
+        .mark {
+          -fx-background-color : -md-sys-color-on-surface-variant;
         }
 
         &:first-child > .pseudo-surface {
-          -fx-background-radius : shapes.small() shapes.small() 0px 0px;
+          -fx-background-radius : shapes.medium() shapes.medium() shapes.extra-small() shapes.extra-small();
         }
 
         &:last-child > .pseudo-surface {
-          -fx-background-radius : 0px 0px shapes.small() shapes.small();
+          -fx-background-radius : shapes.extra-small() shapes.extra-small() shapes.medium() shapes.medium();
         }
 
         &:only-child > .pseudo-surface {
-          -fx-background-radius : shapes.small();
+          -fx-background-radius : shapes.extra-small();
         }
 
-        &:hover {
-          > .pseudo-surface {
-            -fx-opacity : states.hover();
-          }
+        &:hover > .pseudo-surface {
+          -fx-opacity : states.hover();
         }
 
-        &:focused {
-          > .pseudo-surface {
-            -fx-opacity : states.focused();
-          }
+        &:focused > .pseudo-surface {
+          -fx-opacity : states.focused();
         }
 
-        &:pressed,
+        &:armed > .pseudo-surface,
+        &:pressed > .pseudo-surface {
+          -fx-opacity : states.pressed();
+        }
+
+        &:focus-visible {
+          -fx-border-color  : -md-sys-color-secondary;
+          -fx-border-width  : 3px;
+          -fx-border-radius : shapes.extra-small();
+        }
+
         &:selected {
+          -fx-background-color  : -md-sys-color-tertiary-container;
+          -fx-background-radius : shapes.medium();
+          -fx-text-fill         : -md-sys-color-on-tertiary-container;
+
           > .pseudo-surface {
-            -fx-opacity : states.pressed();
+            -fx-background-color  : -md-sys-color-on-tertiary-container;
+            -fx-background-radius : shapes.medium();
+          }
+
+          > .icon > .mfx-font-icon {
+            -mfx-color : -md-sys-color-on-tertiary-container;
+          }
+
+          > .trailing {
+            -fx-text-fill : -md-sys-color-on-tertiary-container;
+
+            > .svg-icon {
+              -fx-background-color : -md-sys-color-on-tertiary-container;
+            }
+          }
+
+          .mark {
+            -fx-background-color : -md-sys-color-on-tertiary-container;
           }
         }
 
         &:disabled {
           > .pseudo-surface {
-            -fx-opacity : states.disabled();
+            -fx-opacity : 0.0;
           }
 
-          > .label {
+          > .leading,
+          > .trailing,
+          > .icon {
             -fx-opacity : states.disabled-text();
           }
         }
