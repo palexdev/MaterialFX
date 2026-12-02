@@ -52,24 +52,23 @@ public class ScrollUtils {
         }
     }
 
+    private static final double GESTURE_PIXELS_PER_STEP = 10;
+
     private ScrollUtils() {
     }
 
     /// Determines if the given ScrollEvent comes from a trackpad.
     ///
-    /// Although this method works in most cases, it is not very accurate.
-    /// Since in JavaFX there's no way to tell if a ScrollEvent comes from a trackpad or a mouse
-    /// we use this trick: I noticed that a mouse scroll has a delta of 32 (don't know if it changes depending on the device or OS)
-    /// and trackpad scrolls have a way smaller delta. So depending on the scroll direction we check if the delta is lesser than 10
-    /// (trackpad event) or greater(mouse event).
+    /// JavaFX doesn't say which device produced a scroll, but some platforms deliver trackpad scrolls as touch gestures.
+    /// Such events have touch points, or are the inertia that follows them, and unlike the ones of a touch screen they
+    /// are not direct. Only macOS does this. Windows and Linux deliver touchpad scrolls like mouse wheel scrolls, so there
+    /// this method returns `false`.
     ///
-    /// @see ScrollEvent#getDeltaX()
-    /// @see ScrollEvent#getDeltaY()
-    public static boolean isTrackPad(ScrollEvent event, ScrollDirection scrollDirection) {
-        return switch (scrollDirection) {
-            case UP, DOWN -> Math.abs(event.getDeltaY()) < 10;
-            case LEFT, RIGHT -> Math.abs(event.getDeltaX()) < 10;
-        };
+    /// @see ScrollEvent#getTouchCount()
+    /// @see ScrollEvent#isInertia()
+    /// @see ScrollEvent#isDirect()
+    public static boolean isTrackPad(ScrollEvent event) {
+        return isGesture(event) && !event.isDirect();
     }
 
     /// Determines the scroll direction of the given ScrollEvent.
@@ -133,12 +132,13 @@ public class ScrollUtils {
         final EventHandler<ScrollEvent> scrollHandler = event -> {
             if (event.getEventType() == ScrollEvent.SCROLL) {
                 scrollDirection.set(determineScrollDirection(event));
-                if (isTrackPad(event, scrollDirection.get())) {
+                boolean gesture = isGesture(event);
+                if (gesture) {
                     atomicSpeed.set(speed / trackPadAdjustment);
                 } else {
                     atomicSpeed.set(speed);
                 }
-                derivatives[0] += scrollDirection.get().intDirection * atomicSpeed.get();
+                derivatives[0] += scrollDirection.get().intDirection * atomicSpeed.get() * scrollSteps(event, scrollDirection.get(), gesture);
                 if (timeline.getStatus() == Status.STOPPED) {
                     timeline.play();
                 }
@@ -190,6 +190,18 @@ public class ScrollUtils {
             }
         }));
         timeline.setCycleCount(Animation.INDEFINITE);
+    }
+
+    private static boolean isGesture(ScrollEvent event) {
+        return event.getTouchCount() > 0 || event.isInertia();
+    }
+
+    private static double scrollSteps(ScrollEvent event, ScrollDirection direction, boolean gesture) {
+        boolean vertical = direction == ScrollDirection.UP || direction == ScrollDirection.DOWN;
+        double delta = Math.abs(vertical ? event.getDeltaY() : event.getDeltaX());
+        if (gesture) return delta / GESTURE_PIXELS_PER_STEP;
+        double multiplier = vertical ? event.getMultiplierY() : event.getMultiplierX();
+        return (multiplier > 0) ? delta / multiplier : 1;
     }
 
     /// Adds a fade in and out effect to the given scroll pane's scroll bars, calls [#animateScrollBars(ScrollPane,double)]
