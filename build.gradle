@@ -18,7 +18,7 @@
 
 plugins {
     id 'java-library'
-    id 'org.openjfx.javafxplugin' version "$jfxPlugin" apply false
+    id 'io.github.palexdev.librefx' version "$librefxPlugin" apply false // TODO replace hard coded version
     id 'org.beryx.jlink' version "$jlink" apply false
     id 'com.vanniktech.maven.publish' version "$mavenPublishPlugin" apply false
 }
@@ -29,7 +29,7 @@ ext {
 
 subprojects {
     apply plugin: "java-library"
-    apply plugin: "org.openjfx.javafxplugin"
+    apply plugin: "io.github.palexdev.librefx"
     apply plugin: "com.vanniktech.maven.publish"
 
     // Remove vanniktech nonsense
@@ -61,7 +61,7 @@ subprojects {
     }
 
     javafx {
-        version = "$jfx"
+        version = "$librefx"
         modules = ["javafx.controls", "javafx.fxml"]
         configurations = ['compileOnly', 'testImplementation']
     }
