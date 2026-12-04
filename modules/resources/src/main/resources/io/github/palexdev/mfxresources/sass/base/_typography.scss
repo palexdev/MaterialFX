@@ -17,11 +17,14 @@
  */
 
 $font-family : 'MontSerrat' !default;
+$font-height-ratio : 1.219 !default;
 
 @mixin font($font-family: $font-family, $font-size: 12px, $font-weight: 'Medium', $line-height: 0px) {
-  -fx-font-family  : $font-family + ' ' + $font-weight;
-  -fx-font-size    : $font-size;
-  -fx-line-spacing : $line-height;
+  -fx-font-family : $font-family + ' ' + $font-weight;
+  -fx-font-size   : $font-size;
+  @if $line-height > 0px {
+    -fx-line-spacing : $line-height - $font-size * $font-height-ratio;
+  }
 }
 
 /* Standard */
@@ -59,7 +62,7 @@ $font-family : 'MontSerrat' !default;
 }
 
 @mixin TitleSmall($font-family: $font-family) {
-  @include font($font-family, 14px, 'Regular', 20px);
+  @include font($font-family, 14px, 'Medium', 20px);
 }
 
 @mixin BodyLarge($font-family: $font-family) {
@@ -117,11 +120,11 @@ $font-family : 'MontSerrat' !default;
 }
 
 @mixin EmphasizedTitleMedium($font-family: $font-family) {
-  @include font($font-family, 16px, 'SemiBold', 24px);
+  @include font($font-family, 16px, 'Bold', 24px);
 }
 
 @mixin EmphasizedTitleSmall($font-family: $font-family) {
-  @include font($font-family, 14px, 'SemiBold', 20px);
+  @include font($font-family, 14px, 'Bold', 20px);
 }
 
 @mixin EmphasizedBodyLarge($font-family: $font-family) {
@@ -137,13 +140,13 @@ $font-family : 'MontSerrat' !default;
 }
 
 @mixin EmphasizedLabelLarge($font-family: $font-family) {
-  @include font($font-family, 14px, 'SemiBold', 20px);
+  @include font($font-family, 14px, 'Bold', 20px);
 }
 
 @mixin EmphasizedLabelMedium($font-family: $font-family) {
-  @include font($font-family, 12px, 'SemiBold', 16px);
+  @include font($font-family, 12px, 'Bold', 16px);
 }
 
 @mixin EmphasizedLabelSmall($font-family: $font-family) {
-  @include font($font-family, 11px, 'SemiBold', 16px);
+  @include font($font-family, 11px, 'Bold', 16px);
 }

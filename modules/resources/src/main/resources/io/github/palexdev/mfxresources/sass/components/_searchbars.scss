@@ -36,7 +36,7 @@
     }
 
     > .input {
-      @include font($font-size: 16px, $font-weight: 'Medium', $line-height: 24px);
+      @include BodyLarge();
       -fx-background-color    : transparent;
       -fx-background-insets   : 0px;
       -fx-padding             : 0px;

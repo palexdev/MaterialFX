@@ -103,7 +103,7 @@
 .vfx-cell > .label {
   -fx-font-family: "MontSerrat Medium";
   -fx-font-size: 14px;
-  -fx-line-spacing: 20px;
+  -fx-line-spacing: 2.934px;
   -fx-graphic-text-gap: 8px;
   -fx-padding: 0px 8px 0px 8px;
   -fx-text-fill: -md-sys-color-on-surface
@@ -168,7 +168,7 @@
 .mfx-button.xs {
   -fx-font-family: "MontSerrat Medium";
   -fx-font-size: 14px;
-  -fx-line-spacing: 20px;
+  -fx-line-spacing: 2.934px;
   -fx-background-radius: 16px;
   -fx-border-radius: 32px;
   -fx-min-height: 32px;
@@ -187,7 +187,7 @@
 .mfx-button.s {
   -fx-font-family: "MontSerrat Medium";
   -fx-font-size: 14px;
-  -fx-line-spacing: 20px;
+  -fx-line-spacing: 2.934px;
   -fx-background-radius: 20px;
   -fx-border-radius: 40px;
   -fx-min-height: 40px;
@@ -206,7 +206,7 @@
 .mfx-button.m {
   -fx-font-family: "MontSerrat Medium";
   -fx-font-size: 16px;
-  -fx-line-spacing: 24px;
+  -fx-line-spacing: 4.496px;
   -fx-background-radius: 28px;
   -fx-border-radius: 56px;
   -fx-min-height: 56px;
@@ -225,7 +225,7 @@
 .mfx-button.l {
   -fx-font-family: "MontSerrat Regular";
   -fx-font-size: 24px;
-  -fx-line-spacing: 32px;
+  -fx-line-spacing: 2.744px;
   -fx-background-radius: 48px;
   -fx-border-radius: 96px;
   -fx-min-height: 96px;
@@ -244,7 +244,7 @@
 .mfx-button.xl {
   -fx-font-family: "MontSerrat Regular";
   -fx-font-size: 32px;
-  -fx-line-spacing: 40px;
+  -fx-line-spacing: 0.992px;
   -fx-background-radius: 68px;
   -fx-border-radius: 136px;
   -fx-min-height: 136px;
@@ -931,7 +931,7 @@
 .mfx-checkbox {
   -fx-font-family: "MontSerrat Medium";
   -fx-font-size: 14px;
-  -fx-line-spacing: 20px;
+  -fx-line-spacing: 2.934px;
   -fx-text-fill: -md-sys-color-on-surface;
   -fx-graphic-text-gap: 4px
 }
@@ -1040,7 +1040,7 @@
 .mfx-fab.xs {
   -fx-font-family: "MontSerrat Medium";
   -fx-font-size: 14px;
-  -fx-line-spacing: 20px;
+  -fx-line-spacing: 2.934px;
   -fx-background-radius: 12px;
   -fx-border-radius: 12px;
   -fx-padding: 0px 12px 0px 12px;
@@ -1062,7 +1062,7 @@
 .mfx-fab.s {
   -fx-font-family: "MontSerrat Medium";
   -fx-font-size: 16px;
-  -fx-line-spacing: 24px;
+  -fx-line-spacing: 4.496px;
   -fx-background-radius: 16px;
   -fx-border-radius: 16px;
   -fx-padding: 0px 16px 0px 16px;
@@ -1084,7 +1084,7 @@
 .mfx-fab.m {
   -fx-font-family: "MontSerrat Regular";
   -fx-font-size: 22px;
-  -fx-line-spacing: 28px;
+  -fx-line-spacing: 1.182px;
   -fx-background-radius: 20px;
   -fx-border-radius: 20px;
   -fx-padding: 0px 26px 0px 26px;
@@ -1106,7 +1106,7 @@
 .mfx-fab.l {
   -fx-font-family: "MontSerrat Regular";
   -fx-font-size: 24px;
-  -fx-line-spacing: 32px;
+  -fx-line-spacing: 2.744px;
   -fx-background-radius: 28px;
   -fx-border-radius: 28px;
   -fx-padding: 0px 28px 0px 28px;
@@ -1654,6 +1654,144 @@
   -mfx-ripple-color: -md-sys-color-on-secondary
 }
 
+.mfx-nav-rail {
+  -fx-background-color: -md-sys-color-surface;
+  -fx-padding: 44px 0px 0px 0px;
+  -fx-min-width: 96px;
+  -mfx-spacing: 4px;
+  -mfx-header-gap: 40px
+}
+
+.mfx-nav-rail > .header {
+  -fx-alignment: center-left;
+  -fx-padding: 0px 0px 0px 28px
+}
+
+.mfx-nav-rail.modal:expanded {
+  -fx-background-color: -md-sys-color-surface-container;
+  -fx-background-radius: 0px 16px 16px 0px;
+  -fx-effect: dropshadow(gaussian,rgba(0,0,0,0.2),8,0.16,0,3)
+}
+
+.mfx-nav-rail.narrow {
+  -fx-min-width: 80px
+}
+
+.mfx-nav-rail.narrow > .header {
+  -fx-padding: 0px 0px 0px 20px
+}
+
+.mfx-nav-rail.narrow > .mfx-nav-rail-item {
+  -fx-padding: 6px 12px 6px 12px
+}
+
+.mfx-nav-rail.narrow > .mfx-nav-rail-item:expanded {
+  -fx-padding: 0px 12px 0px 12px
+}
+
+.mfx-nav-rail-item {
+  -fx-font-family: "MontSerrat Medium";
+  -fx-font-size: 12px;
+  -fx-line-spacing: 1.372px;
+  -fx-padding: 6px 20px 6px 20px;
+  -fx-graphic-text-gap: 4px;
+  -fx-text-fill: -md-sys-color-on-surface-variant
+}
+
+.mfx-nav-rail-item:hover > .surface {
+  -fx-opacity: 8%
+}
+
+.mfx-nav-rail-item:pressed:hover > .surface {
+  -fx-opacity: 10%
+}
+
+.mfx-nav-rail-item:focus-within > .surface,
+.mfx-nav-rail-item:focused > .surface {
+  -fx-opacity: 10%
+}
+
+.mfx-nav-rail-item > .indicator {
+  -fx-background-color: -md-sys-color-secondary-container;
+  -fx-background-radius: 999px;
+  -fx-pref-width: 56px;
+  -fx-pref-height: 32px;
+  -fx-scale-x: 0;
+  -fx-opacity: 0;
+  transition: -fx-scale-x .5s cubic-bezier(.38, 1.21, .22, 1),-fx-opacity .2s cubic-bezier(.34, .8, .34, 1)
+}
+
+.mfx-nav-rail-item > .surface {
+  -fx-background-color: -md-sys-color-on-surface;
+  -fx-background-radius: 999px
+}
+
+.mfx-nav-rail-item > .surface-ripple {
+  -mfx-ripple-color: -md-sys-color-on-surface
+}
+
+.mfx-nav-rail-item > .mfx-font-icon {
+  -mfx-size: 24px;
+  -mfx-color: -md-sys-color-on-surface-variant;
+  -fx-text-motion: animated
+}
+
+.mfx-nav-rail-item:focus-visible,
+.mfx-nav-rail-item:hover,
+.mfx-nav-rail-item:pressed {
+  -fx-text-fill: -md-sys-color-on-surface
+}
+
+.mfx-nav-rail-item:focus-visible > .mfx-font-icon,
+.mfx-nav-rail-item:hover > .mfx-font-icon,
+.mfx-nav-rail-item:pressed > .mfx-font-icon {
+  -mfx-color: -md-sys-color-on-surface
+}
+
+.mfx-nav-rail-item:selected {
+  -fx-text-fill: -md-sys-color-on-surface
+}
+
+.mfx-nav-rail-item:selected > .indicator {
+  -fx-scale-x: 1;
+  -fx-opacity: 1
+}
+
+.mfx-nav-rail-item:selected > .mfx-font-icon {
+  -mfx-color: -md-sys-color-on-secondary-container
+}
+
+.mfx-nav-rail-item:focus-visible > .indicator {
+  -fx-border-color: -md-sys-color-secondary;
+  -fx-border-insets: -2px -4px;
+  -fx-border-width: 3px;
+  -fx-border-radius: 999px;
+  -fx-background-color: transparent;
+  -fx-scale-x: 1;
+  -fx-opacity: 1
+}
+
+.mfx-nav-rail-item:focus-visible:selected > .indicator {
+  -fx-background-color: -md-sys-color-secondary-container
+}
+
+.mfx-nav-rail-item:expanded {
+  -fx-font-family: "MontSerrat Medium";
+  -fx-font-size: 14px;
+  -fx-line-spacing: 2.934px;
+  -fx-padding: 0px 20px 0px 20px;
+  -fx-graphic-text-gap: 8px
+}
+
+.mfx-nav-rail-item:expanded > .indicator {
+  -fx-pref-height: 56px;
+  -fx-padding: 0px 16px 0px 16px
+}
+
+.mfx-nav-rail-item:disabled {
+  -fx-opacity: 38%
+}
+
 .mfx-menu {
   -fx-background-color: -md-sys-color-surface-container-low;
   -fx-background-radius: 16px;
@@ -1676,7 +1814,7 @@
 .mfx-menu > .menu-content > .mfx-menu-item {
   -fx-font-family: "MontSerrat Medium";
   -fx-font-size: 14px;
-  -fx-line-spacing: 20px;
+  -fx-line-spacing: 2.934px;
   -fx-text-fill: -md-sys-color-on-surface;
   -fx-min-height: 32px;
   -fx-padding: 0px 8px 0px 12px
@@ -1705,7 +1843,7 @@
 .mfx-menu > .menu-content > .mfx-menu-item > .trailing {
   -fx-font-family: "MontSerrat Medium";
   -fx-font-size: 14px;
-  -fx-line-spacing: 20px;
+  -fx-line-spacing: 2.934px;
   -fx-text-fill: -md-sys-color-on-surface-variant
 }
 
@@ -1814,7 +1952,7 @@
 .mfx-radio-button {
   -fx-font-family: "MontSerrat Medium";
   -fx-font-size: 14px;
-  -fx-line-spacing: 20px;
+  -fx-line-spacing: 2.934px;
   -fx-text-fill: -md-sys-color-on-surface;
   -fx-graphic-text-gap: 4px
 }
@@ -1917,9 +2055,9 @@
 }
 
 .mfx-search-bar > .input {
-  -fx-font-family: "MontSerrat Medium";
+  -fx-font-family: "MontSerrat Regular";
   -fx-font-size: 16px;
-  -fx-line-spacing: 24px;
+  -fx-line-spacing: 4.496px;
   -fx-background-color: transparent;
   -fx-background-insets: 0px;
   -fx-padding: 0px;
@@ -2104,7 +2242,7 @@
 .mfx-switch {
   -fx-font-family: "MontSerrat Medium";
   -fx-font-size: 14px;
-  -fx-line-spacing: 20px;
+  -fx-line-spacing: 2.934px;
   -fx-text-fill: -md-sys-color-on-surface;
   -fx-graphic-text-gap: 4px
 }
@@ -2265,13 +2403,13 @@
   -fx-min-width: 280px;
   -fx-min-height: 52px;
   -mfx-icon-gap: 12px;
-  -mfx-floating-text-size: 12px
+  -mfx-floating-text-size: 14px
 }
 
 .mfx-text-field > .input {
-  -fx-font-family: "MontSerrat Medium";
+  -fx-font-family: "MontSerrat Regular";
   -fx-font-size: 16px;
-  -fx-line-spacing: 24px;
+  -fx-line-spacing: 4.496px;
   -fx-background-color: transparent;
   -fx-background-insets: 0px;
   -fx-padding: 0px;
@@ -2282,13 +2420,14 @@
 }
 
 .mfx-text-field > .floating-text {
-  -fx-fill: -md-sys-color-on-surface-variant
+  -fx-fill: -md-sys-color-on-surface-variant;
+  -fx-text-motion: animated
 }
 
 .mfx-text-field > .supporting-text {
-  -fx-font-family: "MontSerrat Medium";
+  -fx-font-family: "MontSerrat Regular";
   -fx-font-size: 12px;
-  -fx-line-spacing: 16px;
+  -fx-line-spacing: 1.372px;
   -fx-text-fill: -md-sys-color-on-surface-variant;
   -fx-padding: 4px 0px 0px 0px
 }

@@ -1,0 +1,143 @@
+/*
+ * Copyright (C) 2026 Parisi Alessandro - alessandro.parisi406@gmail.com
+ * This file is part of MaterialFX (https://github.com/palexdev/MaterialFX)
+ *
+ * MaterialFX is free software: you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public License
+ * as published by the Free Software Foundation; either version 3 of the License,
+ * or (at your option) any later version.
+ *
+ * MaterialFX is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public License
+ * along with MaterialFX. If not, see <http://www.gnu.org/licenses/>.
+ */
+
+@use '../base/typography' as *;
+@use '../base/shapes' as shapes;
+@use '../base/motion' as motion;
+@use '../base/states' as states;
+@use 'layers' as *;
+
+@mixin MaterialNavigationRails() {
+  .mfx-nav-rail {
+    -fx-background-color : -md-sys-color-surface;
+    -fx-padding          : 44px 0px 0px 0px;
+    -fx-min-width        : 96px;
+    -mfx-spacing         : 4px;
+    -mfx-header-gap      : 40px;
+
+    > .header {
+      -fx-alignment : center-left;
+      -fx-padding   : 0px 0px 0px 28px;
+    }
+
+    &.modal:expanded {
+      -fx-background-color  : -md-sys-color-surface-container;
+      -fx-background-radius : 0px shapes.large() shapes.large() 0px;
+      -fx-effect            : dropshadow(gaussian, rgba(0, 0, 0, 0.2), 8, 0.16, 0, 3);
+    }
+
+    &.narrow {
+      -fx-min-width : 80px;
+
+      > .header {
+        -fx-padding : 0px 0px 0px 20px;
+      }
+
+      > .mfx-nav-rail-item {
+        -fx-padding : 6px 12px 6px 12px;
+
+        &:expanded {
+          -fx-padding : 0px 12px 0px 12px;
+        }
+      }
+    }
+  }
+
+  .mfx-nav-rail-item {
+    @include LabelMedium();
+    @include SurfaceAt('> .surface');
+    -fx-padding          : 6px 20px 6px 20px;
+    -fx-graphic-text-gap : 4px;
+    -fx-text-fill        : -md-sys-color-on-surface-variant;
+
+    > .indicator {
+      -fx-background-color  : -md-sys-color-secondary-container;
+      -fx-background-radius : 999px;
+      -fx-pref-width        : 56px;
+      -fx-pref-height       : 32px;
+      -fx-scale-x           : 0.0;
+      -fx-opacity           : 0.0;
+      transition            :
+        motion.transition(-fx-scale-x, motion.expressive-default-spatial()),
+        motion.transition(-fx-opacity, motion.expressive-default-effects());
+    }
+
+    > .surface {
+      -fx-background-color  : -md-sys-color-on-surface;
+      -fx-background-radius : 999px;
+    }
+
+    > .surface-ripple {
+      -mfx-ripple-color : -md-sys-color-on-surface;
+    }
+
+    > .mfx-font-icon {
+      -mfx-size       : 24px;
+      -mfx-color      : -md-sys-color-on-surface-variant;
+      -fx-text-motion : animated;
+    }
+
+    &:hover, &:focus-visible, &:pressed {
+      -fx-text-fill : -md-sys-color-on-surface;
+
+      > .mfx-font-icon {
+        -mfx-color : -md-sys-color-on-surface;
+      }
+    }
+
+    &:selected {
+      -fx-text-fill : -md-sys-color-on-surface;
+
+      > .indicator {
+        -fx-scale-x : 1.0;
+        -fx-opacity : 1.0;
+      }
+
+      > .mfx-font-icon {
+        -mfx-color : -md-sys-color-on-secondary-container;
+      }
+    }
+
+    &:focus-visible > .indicator {
+      @include FocusRing($insets: -2px -4px, $at-root : false);
+      -fx-border-radius    : 999px;
+      -fx-background-color : transparent;
+      -fx-scale-x          : 1.0;
+      -fx-opacity          : 1.0;
+    }
+
+    &:focus-visible:selected > .indicator {
+      -fx-background-color : -md-sys-color-secondary-container;
+    }
+
+    &:expanded {
+      @include LabelLarge();
+      -fx-padding          : 0px 20px 0px 20px;
+      -fx-graphic-text-gap : 8px;
+
+      > .indicator {
+        -fx-pref-height : 56px;
+        -fx-padding     : 0px 16px 0px 16px;
+      }
+    }
+
+    &:disabled {
+      -fx-opacity : states.disabled-text();
+    }
+  }
+}

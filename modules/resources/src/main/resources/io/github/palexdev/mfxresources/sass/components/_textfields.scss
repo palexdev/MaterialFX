@@ -22,14 +22,14 @@
 
 @mixin MaterialTextFields() {
   .mfx-text-field {
-    -fx-padding              : 8px 16px 8px 16px;
-    -fx-min-width            : 280px;
-    -fx-min-height           : 52px;
-    -mfx-icon-gap            : 12px;
-    -mfx-floating-text-size  : 12px;
+    -fx-padding             : 8px 16px 8px 16px;
+    -fx-min-width           : 280px;
+    -fx-min-height          : 52px;
+    -mfx-icon-gap           : 12px;
+    -mfx-floating-text-size : 14px;
 
     > .input {
-      @include font($font-size: 16px, $font-weight: 'Medium', $line-height: 24px);
+      @include BodyLarge();
       -fx-background-color    : transparent;
       -fx-background-insets   : 0px;
       -fx-padding             : 0px;
@@ -40,11 +40,12 @@
     }
 
     > .floating-text {
-      -fx-fill : -md-sys-color-on-surface-variant;
+      -fx-fill        : -md-sys-color-on-surface-variant;
+      -fx-text-motion : animated;
     }
 
     > .supporting-text {
-      @include font($font-size: 12px, $font-weight: 'Medium', $line-height: 16px);
+      @include BodySmall();
       -fx-text-fill : -md-sys-color-on-surface-variant;
       -fx-padding   : 4px 0px 0px 0px;
     }
@@ -131,7 +132,7 @@
       > .outline {
         -fx-background-color : transparent;
         -fx-border-color     : transparent transparent -md-sys-color-on-surface transparent;
-        -fx-opacity      : states.disabled-text();
+        -fx-opacity          : states.disabled-text();
       }
     }
   }
