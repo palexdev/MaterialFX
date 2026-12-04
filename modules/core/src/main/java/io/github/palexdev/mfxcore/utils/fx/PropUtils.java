@@ -146,6 +146,10 @@ public class PropUtils {
         return new LongPropertyBuilder();
     }
 
+    public static BooleanPropertyBuilder booleanProperty() {
+        return new BooleanPropertyBuilder();
+    }
+
     public static StringPropertyBuilder stringProperty() {
         return new StringPropertyBuilder();
     }
@@ -433,6 +437,52 @@ public class PropUtils {
                 public void applyStyle(StyleOrigin origin, Number newValue) {
                     if (applyStyle != null) newValue = applyStyle.apply(origin, newValue.longValue());
                     super.applyStyle(origin, newValue);
+                }
+            };
+        }
+    }
+
+    public static class BooleanPropertyBuilder {
+        private final PropertyConfig<Boolean> config = new PropertyConfig<>();
+
+        public BooleanPropertyBuilder name(String name) {
+            config.name = name;
+            return this;
+        }
+
+        public BooleanPropertyBuilder bean(Object bean) {
+            config.bean = bean;
+            return this;
+        }
+
+        public BooleanPropertyBuilder initialValue(boolean initialValue) {
+            config.initialValue = initialValue;
+            return this;
+        }
+
+        public BooleanPropertyBuilder onInvalidated(Consumer<Boolean> onInvalidated) {
+            config.onInvalidated = onInvalidated;
+            return this;
+        }
+
+        public BooleanProperty build() {
+            return new SimpleBooleanProperty(config.bean, config.name, config.initialValue) {
+                @Override
+                protected void invalidated() {
+                    if (config.onInvalidated != null) config.onInvalidated.accept(get());
+                }
+            };
+        }
+
+        public ExtendedProperty<Boolean> extended(boolean defaultValue) {
+            return ExtendedProperty.wrap(build(), defaultValue);
+        }
+
+        public StyleableBooleanProperty asStyleable(CssMetaData<? extends Styleable, Boolean> metaData) {
+            return new StyleableBooleanProperty(metaData, config.bean, config.name, config.initialValue) {
+                @Override
+                protected void invalidated() {
+                    if (config.onInvalidated != null) config.onInvalidated.accept(get());
                 }
             };
         }
