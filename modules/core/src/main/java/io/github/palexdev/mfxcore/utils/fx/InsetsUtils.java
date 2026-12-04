@@ -38,6 +38,10 @@ public class InsetsUtils {
         return new InsetsBuilder();
     }
 
+    public static InsetsBuilder insets(Insets insets) {
+        return new InsetsBuilder(insets);
+    }
+
     public static InsetsBuilder uniform(double all) {
         return new InsetsBuilder(new Insets(all, all, all, all));
     }
