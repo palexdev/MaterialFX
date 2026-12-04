@@ -81,6 +81,7 @@ public class MFXBackdrop extends Region {
         };
         pane.layoutBoundsProperty().addListener(layoutHandler);
         pane.needsLayoutProperty().addListener(layoutHandler);
+        layoutHandler.invalidated(null);
         pane.getChildren().add(this);
         this.owner = pane;
     }
