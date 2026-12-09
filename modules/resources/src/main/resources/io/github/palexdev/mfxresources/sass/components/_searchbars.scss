@@ -93,6 +93,14 @@
       -fx-background-color  : -md-sys-color-surface-container-high;
       -fx-background-radius : shapes.medium();
       -fx-effect            : dropshadow(gaussian, rgba(0, 0, 0, 0.2), 8, 0.16, 0, 3);
+
+      .vfx-scroll-pane {
+        -fx-padding : 0px;
+      }
+
+      .vfx-list {
+        -fx-background-color : transparent;
+      }
     }
   }
 }
