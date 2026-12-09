@@ -64,6 +64,10 @@
   - [x] Focus ring
   - [x] CSS
 
+- 🟥 Chips
+
+- 🟥 Sliders
+
 - 🟨 Toggle Switches
   - [ ] Validation
   - [x] Animation
@@ -81,35 +85,88 @@
   - [x] Animations
   - [x] CSS
 
-### ⬜ Components - Text Inputs
+- 🟥 Loading Indicator
 
-- ⬜ Text Fields
-  - [ ] Variants: filled, outlined
-  - [ ] Label, placeholder and icons
+### 🟨 Components - Text Inputs
+
+- 🟨 Text Fields
+  - [x] Variants: filled, outlined
+  - [x] Label, placeholder and icons
+  - [x] Password field
   - [ ] Validation and error state
-  - [ ] CSS
+  - [x] CSS
 
-- ⬜ Search
-  - [ ] Search bar
-  - [ ] CSS
+- ✅ Search
+  - [x] Search bar
+  - [x] Narrow variant
+  - [x] Optional results popup
+  - [x] CSS
+
+### ⬜ Components - Pickers
+
+- 🟥 Date Pickers
+
+- 🟥 Time Pickers
 
 ### ⬜ Components - Navigation
 
-- ⬜ Navigation Rail
-  - [ ] Items, active indicator, FAB slot
-  - [ ] Keyboard navigation
-  - [ ] CSS
+- 🟨 Navigation Rail
+  - [x] Items, active indicator, header slot
+  - [x] Collapsed and expanded, animated
+  - [x] Keyboard navigation
+  - [x] CSS
+  - [x] Modal variant
+  - [ ] Badges
+  - [x] Narrow (80px) variant
+  - [x] Focus ring
 
-- ⬜ Tabs
-  - [ ] Variants: primary, secondary
-  - [ ] Active indicator and animations
-  - [ ] Keyboard navigation
-  - [ ] CSS
+- 🟥 Navigation Bar
+
+- 🟥 Tabs
+
+- 🟥 Top App Bar
+
+- 🟥 Toolbars
+
+### ⬜ Components - Containment
+
+- 🟥 Cards
+
+- 🟥 Carousel
+
+- 🟥 Dividers
+
+- 🟥 Lists
+
+- 🟥 Bottom Sheets
+
+- 🟥 Side Sheets
+
+### ⬜ Components - Communication
+
+- 🟥 Badges
+
+- 🟥 Dialogs
+
+- 🟨 Menus
+  - [x] Items, check items, submenus, separators
+  - [x] Keyboard navigation
+  - [x] Shortcuts
+  - [x] Context menus
+  - [ ] Groups
+  - [x] CSS
+
+- 🟥 Snackbar
+
+- 🟨 Tooltips
+  - [x] Popup and behavior
+  - [ ] Plain tooltip
+  - [ ] Rich tooltip
 
 #### Misc
 
 - [x] Popups facade over JavaFX complicated mess
-  - [ ] Lightweight dialogs
+  - [ ] Lightweight dialogs (?)
 - [x] Theme API
 - [x] Variants API
 - [x] Spring motions
