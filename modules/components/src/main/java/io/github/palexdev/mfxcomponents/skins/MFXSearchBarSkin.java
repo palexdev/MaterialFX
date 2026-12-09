@@ -19,6 +19,7 @@
 package io.github.palexdev.mfxcomponents.skins;
 
 import java.util.List;
+import java.util.Objects;
 
 import io.github.palexdev.mfxcomponents.controls.MFXSearchBar;
 import io.github.palexdev.mfxcomponents.controls.MFXSurface;
@@ -67,6 +68,10 @@ import static io.github.palexdev.mfxcore.utils.fx.AnchorHandlers.Placement.place
 /// popup's focus traversal, which consumes them. For this reason the content is expected not to be focus traversable:
 /// the popup's scene then has no focus owner, and every key comes back to the bar. Escape hides the popup and is
 /// consumed, so that it doesn't reach the bar too.
+///
+/// Enter shows the popup again after Escape or a click outside hid it. When the text differs from the query, the
+/// search triggered by Enter changes the query, which already updates the popup. So the skin calls [#updatePopup()]
+/// itself only when the two are equal, and the search would change nothing.
 public class MFXSearchBarSkin extends MFXSkinBase<MFXSearchBar> {
 
     //================================================================================
@@ -105,8 +110,9 @@ public class MFXSearchBarSkin extends MFXSkinBase<MFXSearchBar> {
     /// and then shows it if the bar's window is showing, the bar is focused and the query is not empty, or hides it if
     /// any of these is false.
     ///
-    /// It runs only when the content, the focus, the query or the bar's width change. So, after a click outside hides
-    /// the popup, it stays hidden until the next one of these changes.
+    /// It runs when the content, the focus, the query or the bar's width change, and on Enter while the popup is hidden
+    /// (see the class docs). So, after Escape or a click outside hides the popup, it stays hidden until Enter or the next
+    /// one of these changes.
     protected void updatePopup() {
         MFXSearchBar bar = getSkinnable();
         Node content = bar.getPopupContent();
@@ -178,7 +184,12 @@ public class MFXSearchBarSkin extends MFXSkinBase<MFXSearchBar> {
                         e.consume();
                     }
                 })
-                .asFilter()
+                .asFilter(),
+            intercept(bar, KeyEvent.KEY_PRESSED)
+                .condition(e -> e.getCode() == KeyCode.ENTER &&
+                                popup != null && !popup.isShowing() &&
+                                Objects.equals(bar.getText(), bar.getQuery())
+                ).handle(_ -> updatePopup())
         );
     }
 
