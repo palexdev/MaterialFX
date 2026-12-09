@@ -164,6 +164,10 @@ public class MFXTooltip implements MFXPopup<Node>, MFXStyleable {
                 .handle(_ -> hideDelayed())
                 .asFilter()
                 .register(),
+            WhenEvent.intercept(owner, MouseEvent.MOUSE_PRESSED)
+                .handle(_ -> hide())
+                .asFilter()
+                .register(),
             When.onInvalidated(owner.hoverProperty())
                 .condition(h -> isShowing() && (!h && !owner.isFocused()))
                 .then(_ -> hideDelayed())
