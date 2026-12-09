@@ -207,6 +207,11 @@ public class MFXSearchBar extends MFXControl {
     //================================================================================
 
     @Override
+    public void requestFocus() {
+        delegate.requestFocus();
+    }
+
+    @Override
     public Supplier<MFXSkinBase<? extends Node>> defaultSkinFactory() {
         return () -> new MFXSearchBarSkin(this);
     }

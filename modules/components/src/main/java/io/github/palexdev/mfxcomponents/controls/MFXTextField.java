@@ -230,6 +230,11 @@ public class MFXTextField extends MFXControl implements WithVariants {
     //================================================================================
 
     @Override
+    public void requestFocus() {
+        delegate.requestFocus();
+    }
+
+    @Override
     public Supplier<MFXSkinBase<? extends Node>> defaultSkinFactory() {
         return () -> new MFXTextFieldSkin(this);
     }
