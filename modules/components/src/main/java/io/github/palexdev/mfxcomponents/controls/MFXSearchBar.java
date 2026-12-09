@@ -24,6 +24,7 @@ import java.util.function.Supplier;
 import io.github.palexdev.mfxcomponents.behaviors.MFXSearchBarBehavior;
 import io.github.palexdev.mfxcomponents.skins.MFXSearchBarSkin;
 import io.github.palexdev.mfxcore.base.properties.NodeProperty;
+import io.github.palexdev.mfxcore.base.properties.styleable.StyleableBooleanProperty;
 import io.github.palexdev.mfxcore.base.properties.styleable.StyleableDoubleProperty;
 import io.github.palexdev.mfxcore.builders.bindings.BooleanBindingBuilder;
 import io.github.palexdev.mfxcore.controls.MFXBehavior;
@@ -236,6 +237,17 @@ public class MFXSearchBar extends MFXControl {
         .initialValue(12.0)
         .asStyleable(StyleableProperties.ICON_GAP, null);
 
+    private final StyleableBooleanProperty narrow = PropUtils.booleanProperty()
+        .bean(this)
+        .name("narrow")
+        .initialValue(false)
+        .onInvalidated(val -> {
+            if (val) getStyleClass().add("narrow");
+            else getStyleClass().remove("narrow");
+        })
+        .asStyleable(StyleableProperties.NARROW);
+
+
     public double getIconGap() {
         return iconGap.get();
     }
@@ -249,6 +261,22 @@ public class MFXSearchBar extends MFXControl {
 
     public void setIconGap(double iconGap) {
         this.iconGap.set(iconGap);
+    }
+
+    public boolean isNarrow() {
+        return narrow.get();
+    }
+
+    /// Specifies whether the bar uses the narrow height, 40px instead of 52px, for example to fit in a toolbar. This also
+    /// adds/removes the '.narrow' style class, on which the theme sets the smaller height.
+    ///
+    /// Can be set from CSS via the property: '-mfx-narrow'.
+    public StyleableBooleanProperty narrowProperty() {
+        return narrow;
+    }
+
+    public void setNarrow(boolean narrow) {
+        this.narrow.set(narrow);
     }
 
     //================================================================================
@@ -266,8 +294,15 @@ public class MFXSearchBar extends MFXControl {
                 12.0
             );
 
+        private static final CssMetaData<MFXSearchBar, Boolean> NARROW =
+            FACTORY.createBooleanCssMetaData(
+                "-mfx-narrow",
+                MFXSearchBar::narrowProperty,
+                false
+            );
+
         static {
-            cssMetaDataList = cssMetaDataList(MFXControl.getClassCssMetaData(), ICON_GAP);
+            cssMetaDataList = cssMetaDataList(MFXControl.getClassCssMetaData(), ICON_GAP, NARROW);
         }
     }
 

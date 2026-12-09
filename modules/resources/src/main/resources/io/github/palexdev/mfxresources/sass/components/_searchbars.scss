@@ -29,6 +29,10 @@
     -fx-min-height        : 52px;
     -mfx-icon-gap         : 16px;
 
+    &.narrow {
+      -fx-min-height : 40px;
+    }
+
     > .surface {
       -fx-background-color  : -md-sys-color-on-surface;
       -fx-background-radius : shapes.full();
