@@ -43,10 +43,13 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.SnapshotParameters;
+import javafx.scene.control.Labeled;
+import javafx.scene.control.TextInputControl;
 import javafx.scene.image.ImageView;
 import javafx.scene.image.WritableImage;
 import javafx.scene.layout.HeaderBar;
 import javafx.scene.layout.Pane;
+import javafx.scene.text.Text;
 import javafx.scene.transform.Transform;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
@@ -71,17 +74,17 @@ import static java.util.function.Function.identity;
 ///
 /// #### Stylesheets
 ///
-/// Every registered scene gets the same list of [Stylesheets][Stylesheet], in the order they were given. Three of them
-/// are shipped by the engine itself: [#FONTS], [#MD_COMPONENTS] and [#MD_MOTION]. The missing piece is the color scheme,
-/// which is what really makes a theme, and can be either one of the [MaterialColors] presets or a custom
-/// [MaterialTheme].
+/// Every registered scene gets the same list of [Stylesheets][Stylesheet], in the order they were given. Four of them
+/// are shipped by the engine itself: [#FONTS], [#MD_COMPONENTS], [#MD_TYPOGRAPHY] and [#MD_MOTION]. The missing piece
+/// is the color scheme, which is what really makes a theme, and can be either one of the [MaterialColors] presets or a
+/// custom [MaterialTheme].
 ///
 /// There are two ways to go about this:
-/// - The color path, [#setColor(MaterialColors)] and [#setColor(MaterialTheme)]: the three stylesheets above are added
+/// - The color path, [#setColor(MaterialColors)] and [#setColor(MaterialTheme)]: the four stylesheets above are added
 ///   for you, in the right order, around the given color scheme. Since swapping the colors is by far the most common
 ///   operation, [#replaceColor(MaterialColors)] does just that, leaving every other stylesheet in the list untouched
 /// - The generic path, [#setStylesheets(Stylesheet...)] and [#addStylesheets(Stylesheet...)]: the list is yours to
-///   manage. Nothing is added automatically here, not even the three above, which is what you want when theming with
+///   manage. Nothing is added automatically here, not even the four above, which is what you want when theming with
 ///   your own CSS
 ///
 /// [#init(Stage, boolean)] uses the color path with [MaterialColors#defaultColor()] when asked for the defaults.
@@ -109,6 +112,10 @@ public class MFXThemeEngine extends ThemeEngineBase {
     public static final Stylesheet FONTS = stylesheet(MFXResources.load("fonts/Fonts.css"));
     /// The styles of all `MaterialFX` components. Expects a color scheme to be applied before it.
     public static final Stylesheet MD_COMPONENTS = stylesheet(MFXResources.loadTheme("material/md-theme.css"));
+    /// The Material 3 type scale as style classes, from `.md-display-large` to `.md-label-small`, plus the emphasized
+    /// variants, from `.md-emphasized-display-large` to `.md-emphasized-label-small`. They work on any node that supports
+    /// the font properties, such as [Labeled], [Text] and [TextInputControl].
+    public static final Stylesheet MD_TYPOGRAPHY = stylesheet(MFXResources.loadTheme("material/md-typography.css"));
     /// Enables the animations on the components that support them, according to the Material 3 motion system.
     public static final Stylesheet MD_MOTION = stylesheet(MFXResources.loadTheme("material/motion/md-motion.css"));
 
@@ -299,13 +306,14 @@ public class MFXThemeEngine extends ThemeEngineBase {
         return this;
     }
 
-    /// Sets up the whole Material stack around the given color preset: [#FONTS], the color scheme, [#MD_COMPONENTS] and
-    /// [#MD_MOTION], in this exact order. Any other stylesheet set before this call is discarded.
+    /// Sets up the whole Material stack around the given color preset: [#FONTS], the color scheme, [#MD_COMPONENTS],
+    /// [#MD_TYPOGRAPHY] and [#MD_MOTION], in this exact order. Any other stylesheet set before this call is discarded.
     public MFXThemeEngine setColor(MaterialColors color) {
         setStylesheets(
             FONTS,
             color,
             MD_COMPONENTS,
+            MD_TYPOGRAPHY,
             MD_MOTION
         );
         appliedColor = color;
@@ -335,6 +343,7 @@ public class MFXThemeEngine extends ThemeEngineBase {
             FONTS,
             stylesheet,
             MD_COMPONENTS,
+            MD_TYPOGRAPHY,
             MD_MOTION
         );
         appliedColor = stylesheet;

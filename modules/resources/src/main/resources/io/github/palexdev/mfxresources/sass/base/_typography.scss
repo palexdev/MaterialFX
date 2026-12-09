@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025 Parisi Alessandro - alessandro.parisi406@gmail.com
+ * Copyright (C) 2026 Parisi Alessandro - alessandro.parisi406@gmail.com
  * This file is part of MaterialFX (https://github.com/palexdev/MaterialFX)
  *
  * MaterialFX is free software: you can redistribute it and/or
@@ -16,14 +16,17 @@
  * along with MaterialFX. If not, see <http://www.gnu.org/licenses/>.
  */
 
+@use 'sass:string';
+
 $font-family : 'MontSerrat' !default;
 $font-height-ratio : 1.219 !default;
+$force: false !default;
 
 @mixin font($font-family: $font-family, $font-size: 12px, $font-weight: 'Medium', $line-height: 0px) {
-  -fx-font-family : $font-family + ' ' + $font-weight;
-  -fx-font-size   : $font-size;
+  -fx-font-family : $font-family + ' ' + $font-weight string.unquote(if($force, '!important', ''));
+  -fx-font-size   : $font-size string.unquote(if($force, '!important', ''));
   @if $line-height > 0px {
-    -fx-line-spacing : $line-height - $font-size * $font-height-ratio;
+    -fx-line-spacing : $line-height - $font-size * $font-height-ratio string.unquote(if($force, '!important', ''));
   }
 }
 

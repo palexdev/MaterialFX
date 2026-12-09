@@ -1,0 +1,196 @@
+/*!
+ * Copyright (C) 2026 Parisi Alessandro - alessandro.parisi406@gmail.com
+ * This file is part of MaterialFX (https://github.com/palexdev/MaterialFX)
+ *
+ * MaterialFX is free software: you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public License
+ * as published by the Free Software Foundation; either version 3 of the License,
+ * or (at your option) any later version.
+ *
+ * MaterialFX is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public License
+ * along with MaterialFX. If not, see <http://www.gnu.org/licenses/>.
+ */
+.md-display-large {
+  -fx-font-family: "MontSerrat Regular"!important;
+  -fx-font-size: 57px!important;
+  -fx-line-spacing: -5.483px!important
+}
+
+.md-display-medium {
+  -fx-font-family: "MontSerrat Regular"!important;
+  -fx-font-size: 45px!important;
+  -fx-line-spacing: -2.855px!important
+}
+
+.md-display-small {
+  -fx-font-family: "MontSerrat Regular"!important;
+  -fx-font-size: 36px!important;
+  -fx-line-spacing: 0.116px!important
+}
+
+.md-headline-large {
+  -fx-font-family: "MontSerrat Regular"!important;
+  -fx-font-size: 32px!important;
+  -fx-line-spacing: 0.992px!important
+}
+
+.md-headline-medium {
+  -fx-font-family: "MontSerrat Regular"!important;
+  -fx-font-size: 28px!important;
+  -fx-line-spacing: 1.868px!important
+}
+
+.md-headline-small {
+  -fx-font-family: "MontSerrat Regular"!important;
+  -fx-font-size: 24px!important;
+  -fx-line-spacing: 2.744px!important
+}
+
+.md-title-large {
+  -fx-font-family: "MontSerrat Regular"!important;
+  -fx-font-size: 22px!important;
+  -fx-line-spacing: 1.182px!important
+}
+
+.md-title-medium {
+  -fx-font-family: "MontSerrat Medium"!important;
+  -fx-font-size: 16px!important;
+  -fx-line-spacing: 4.496px!important
+}
+
+.md-title-small {
+  -fx-font-family: "MontSerrat Medium"!important;
+  -fx-font-size: 14px!important;
+  -fx-line-spacing: 2.934px!important
+}
+
+.md-body-large {
+  -fx-font-family: "MontSerrat Regular"!important;
+  -fx-font-size: 16px!important;
+  -fx-line-spacing: 4.496px!important
+}
+
+.md-body-medium {
+  -fx-font-family: "MontSerrat Regular"!important;
+  -fx-font-size: 14px!important;
+  -fx-line-spacing: 2.934px!important
+}
+
+.md-body-small {
+  -fx-font-family: "MontSerrat Regular"!important;
+  -fx-font-size: 12px!important;
+  -fx-line-spacing: 1.372px!important
+}
+
+.md-label-large {
+  -fx-font-family: "MontSerrat Medium"!important;
+  -fx-font-size: 14px!important;
+  -fx-line-spacing: 2.934px!important
+}
+
+.md-label-medium {
+  -fx-font-family: "MontSerrat Medium"!important;
+  -fx-font-size: 12px!important;
+  -fx-line-spacing: 1.372px!important
+}
+
+.md-label-small {
+  -fx-font-family: "MontSerrat Medium"!important;
+  -fx-font-size: 11px!important;
+  -fx-line-spacing: 2.591px!important
+}
+
+.md-emphasized-display-large {
+  -fx-font-family: "MontSerrat Medium"!important;
+  -fx-font-size: 57px!important;
+  -fx-line-spacing: -5.483px!important
+}
+
+.md-emphasized-display-medium {
+  -fx-font-family: "MontSerrat Medium"!important;
+  -fx-font-size: 45px!important;
+  -fx-line-spacing: -2.855px!important
+}
+
+.md-emphasized-display-small {
+  -fx-font-family: "MontSerrat Medium"!important;
+  -fx-font-size: 36px!important;
+  -fx-line-spacing: 0.116px!important
+}
+
+.md-emphasized-headline-large {
+  -fx-font-family: "MontSerrat Medium"!important;
+  -fx-font-size: 32px!important;
+  -fx-line-spacing: 0.992px!important
+}
+
+.md-emphasized-headline-medium {
+  -fx-font-family: "MontSerrat Medium"!important;
+  -fx-font-size: 28px!important;
+  -fx-line-spacing: 1.868px!important
+}
+
+.md-emphasized-headline-small {
+  -fx-font-family: "MontSerrat Medium"!important;
+  -fx-font-size: 24px!important;
+  -fx-line-spacing: 2.744px!important
+}
+
+.md-emphasized-title-large {
+  -fx-font-family: "MontSerrat Medium"!important;
+  -fx-font-size: 22px!important;
+  -fx-line-spacing: 1.182px!important
+}
+
+.md-emphasized-title-medium {
+  -fx-font-family: "MontSerrat Bold"!important;
+  -fx-font-size: 16px!important;
+  -fx-line-spacing: 4.496px!important
+}
+
+.md-emphasized-title-small {
+  -fx-font-family: "MontSerrat Bold"!important;
+  -fx-font-size: 14px!important;
+  -fx-line-spacing: 2.934px!important
+}
+
+.md-emphasized-body-large {
+  -fx-font-family: "MontSerrat Medium"!important;
+  -fx-font-size: 16px!important;
+  -fx-line-spacing: 4.496px!important
+}
+
+.md-emphasized-body-medium {
+  -fx-font-family: "MontSerrat Medium"!important;
+  -fx-font-size: 14px!important;
+  -fx-line-spacing: 2.934px!important
+}
+
+.md-emphasized-body-small {
+  -fx-font-family: "MontSerrat Medium"!important;
+  -fx-font-size: 12px!important;
+  -fx-line-spacing: 1.372px!important
+}
+
+.md-emphasized-label-large {
+  -fx-font-family: "MontSerrat Bold"!important;
+  -fx-font-size: 14px!important;
+  -fx-line-spacing: 2.934px!important
+}
+
+.md-emphasized-label-medium {
+  -fx-font-family: "MontSerrat Bold"!important;
+  -fx-font-size: 12px!important;
+  -fx-line-spacing: 1.372px!important
+}
+
+.md-emphasized-label-small {
+  -fx-font-family: "MontSerrat Bold"!important;
+  -fx-font-size: 11px!important;
+  -fx-line-spacing: 2.591px!important
+}

@@ -1,0 +1,139 @@
+/*!
+ * Copyright (C) 2026 Parisi Alessandro - alessandro.parisi406@gmail.com
+ * This file is part of MaterialFX (https://github.com/palexdev/MaterialFX)
+ *
+ * MaterialFX is free software: you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public License
+ * as published by the Free Software Foundation; either version 3 of the License,
+ * or (at your option) any later version.
+ *
+ * MaterialFX is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public License
+ * along with MaterialFX. If not, see <http://www.gnu.org/licenses/>.
+ */
+
+@use '../../base/typography' as * with ($force: true);
+
+.md-display-large {
+  @include DisplayLarge();
+}
+
+.md-display-medium {
+  @include DisplayMedium();
+}
+
+.md-display-small {
+  @include DisplaySmall();
+}
+
+.md-headline-large {
+  @include HeadlineLarge();
+}
+
+.md-headline-medium {
+  @include HeadlineMedium();
+}
+
+.md-headline-small {
+  @include HeadlineSmall();
+}
+
+.md-title-large {
+  @include TitleLarge();
+}
+
+.md-title-medium {
+  @include TitleMedium();
+}
+
+.md-title-small {
+  @include TitleSmall();
+}
+
+.md-body-large {
+  @include BodyLarge();
+}
+
+.md-body-medium {
+  @include BodyMedium();
+}
+
+.md-body-small {
+  @include BodySmall();
+}
+
+.md-label-large {
+  @include LabelLarge();
+}
+
+.md-label-medium {
+  @include LabelMedium();
+}
+
+.md-label-small {
+  @include LabelSmall();
+}
+
+.md-emphasized-display-large {
+  @include EmphasizedDisplayLarge();
+}
+
+.md-emphasized-display-medium {
+  @include EmphasizedDisplayMedium();
+}
+
+.md-emphasized-display-small {
+  @include EmphasizedDisplaySmall();
+}
+
+.md-emphasized-headline-large {
+  @include EmphasizedHeadlineLarge();
+}
+
+.md-emphasized-headline-medium {
+  @include EmphasizedHeadlineMedium();
+}
+
+.md-emphasized-headline-small {
+  @include EmphasizedHeadlineSmall();
+}
+
+.md-emphasized-title-large {
+  @include EmphasizedTitleLarge();
+}
+
+.md-emphasized-title-medium {
+  @include EmphasizedTitleMedium();
+}
+
+.md-emphasized-title-small {
+  @include EmphasizedTitleSmall();
+}
+
+.md-emphasized-body-large {
+  @include EmphasizedBodyLarge();
+}
+
+.md-emphasized-body-medium {
+  @include EmphasizedBodyMedium();
+}
+
+.md-emphasized-body-small {
+  @include EmphasizedBodySmall();
+}
+
+.md-emphasized-label-large {
+  @include EmphasizedLabelLarge();
+}
+
+.md-emphasized-label-medium {
+  @include EmphasizedLabelMedium();
+}
+
+.md-emphasized-label-small {
+  @include EmphasizedLabelSmall();
+}
