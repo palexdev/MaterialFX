@@ -196,13 +196,21 @@ public class KeyCodeUtils {
         return s != null ? NAME_TO_KEY.get(s) : null;
     }
 
-    /// Gets the display name for the given [KeyCode], or `null` if the key should not be displayed.
+    /// Gets the display name for the given [KeyCode].
     ///
-    /// Modifier keys are first parsed to [KeyModifier] and then converted to a string.
+    /// Modifier keys are converted to a [KeyModifier] and then to a string. `WINDOWS` and `COMMAND` become
+    /// [KeyModifier#META], since JavaFX reports both as the meta modifier. `ALT_GRAPH` has no [KeyModifier], so it keeps
+    /// the JavaFX name, "Alt Graph".
+    ///
+    /// Any other key gets the name defined in this class, or [KeyCode#toString()] if it is not a valid shortcut key
+    /// (see [#isValidShortcutKey(KeyCode)]).
     public static String toDisplayString(KeyCode key) {
         if (key.isModifierKey()) {
-            KeyModifier mod = KeyModifier.fromString(key.getName());
-            return mod != null ? mod.toString() : "null";
+            KeyModifier mod = switch (key) {
+                case WINDOWS, COMMAND -> KeyModifier.META;
+                default -> KeyModifier.fromString(key.getName());
+            };
+            return mod != null ? mod.toString() : key.getName();
         }
         return KEY_TO_NAME.getOrDefault(key, key.toString());
     }
