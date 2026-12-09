@@ -1,3 +1,27 @@
+## 25.1.0-EA6 - 09/12/2026 - 6f921fca
+
+### Features
+
+- [`df203756`](https://github.com/palexdev/MaterialFX/commit/df203756) MFXThemeEngine: add MD_TYPOGRAPHY, the M3 type scale as style classes
+- [`06279742`](https://github.com/palexdev/MaterialFX/commit/06279742) MFXSearchBar: add the narrow variant
+- [`13b74903`](https://github.com/palexdev/MaterialFX/commit/13b74903) Add MFXNavigationRail
+- [`58dc0da3`](https://github.com/palexdev/MaterialFX/commit/58dc0da3) Add MFXSearchBar
+- [`e64a1a5e`](https://github.com/palexdev/MaterialFX/commit/e64a1a5e) Add MFXTextField and MFXPasswordField
+- [`a6d2d211`](https://github.com/palexdev/MaterialFX/commit/a6d2d211) ThemeEngine: split theme mode into preferred and active properties
+
+### Bug Fixes
+
+- [`f9059322`](https://github.com/palexdev/MaterialFX/commit/f9059322) MFXTextField, MFXSearchBar: requestFocus() focuses the inner field
+- [`4d004573`](https://github.com/palexdev/MaterialFX/commit/4d004573) MFXToggleIconButton: setStyle(null) unsets the variant
+- [`86cefe44`](https://github.com/palexdev/MaterialFX/commit/86cefe44) MFXButtonsGroup: handle replaced buttons
+- [`e9d2daf8`](https://github.com/palexdev/MaterialFX/commit/e9d2daf8) MFXCheckbox: route state changes through the SelectionGroup
+
+### Tests
+
+- [`111be90d`](https://github.com/palexdev/MaterialFX/commit/111be90d) MFXCellSelectionTest: run on the FX thread through TestFX, without windows
+
+
+
 ## 25.1.0-EA5 - 30/11/2026 - 300cf31b
 
 ### Features

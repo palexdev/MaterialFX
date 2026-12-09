@@ -1,3 +1,15 @@
+## 25.3.0 - 09/12/2026 - 6f921fca
+
+### Features
+
+- [`7468938e`](https://github.com/palexdev/MaterialFX/commit/7468938e) NumberUtils: add lerp
+
+### Bug Fixes
+
+- [`0835d7e9`](https://github.com/palexdev/MaterialFX/commit/0835d7e9) MFXBackdrop: size to the owner as soon as it is shown
+
+
+
 ## 25.2.0 - 30/11/2026 - 300cf31b
 
 ### Removed

@@ -1,3 +1,12 @@
+## Project - 6f921fca
+
+- 09/12/2026 [`8a2b1a16`](https://github.com/palexdev/MaterialFX/commit/8a2b1a16) Update TODO.md
+- 04/12/2026 [`e25e7acf`](https://github.com/palexdev/MaterialFX/commit/e25e7acf) Update VirtualizedFX to v25.5.2
+- 04/12/2026 [`4953aead`](https://github.com/palexdev/MaterialFX/commit/4953aead) Switch from standard JavaFX to LibreFX
+- 02/12/2026 [`fbadc685`](https://github.com/palexdev/MaterialFX/commit/fbadc685) Update VirtualizedFX to 25.5.1
+
+
+
 ## Project - 300cf31b
 
 - 30/11/2026 [`a4667cdb`](https://github.com/palexdev/MaterialFX/commit/a4667cdb) Remove the DevScripts submodule: scripts

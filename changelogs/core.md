@@ -1,3 +1,32 @@
+## 25.12.0 - 09/12/2026 - 6f921fca
+
+### Features
+
+- [`f6b3e14b`](https://github.com/palexdev/MaterialFX/commit/f6b3e14b) InsetsUtils: add insets(Insets) factory method
+- [`f7d11140`](https://github.com/palexdev/MaterialFX/commit/f7d11140) Add Disposables and DisposableNode
+- [`53b4cd0b`](https://github.com/palexdev/MaterialFX/commit/53b4cd0b) PropUtils: add BooleanPropertyBuilder
+- [`7468938e`](https://github.com/palexdev/MaterialFX/commit/7468938e) NumberUtils: add lerp
+- [`a6d2d211`](https://github.com/palexdev/MaterialFX/commit/a6d2d211) ThemeEngine: split theme mode into preferred and active properties
+
+### Bug Fixes
+
+- [`d677dea8`](https://github.com/palexdev/MaterialFX/commit/d677dea8) MFXMenuItem: no trailing gap when the trailing label is empty
+- [`4bcfaf82`](https://github.com/palexdev/MaterialFX/commit/4bcfaf82) MFXTooltip: hide when the owner is pressed
+- [`d00afd2a`](https://github.com/palexdev/MaterialFX/commit/d00afd2a) SelectionGroup: callbacks read the decided selection, fix membership edge cases
+- [`0835d7e9`](https://github.com/palexdev/MaterialFX/commit/0835d7e9) MFXBackdrop: size to the owner as soon as it is shown
+- [`b8512e03`](https://github.com/palexdev/MaterialFX/commit/b8512e03) ISelectionModel: selectLast selects the last item
+- [`4b7e05e4`](https://github.com/palexdev/MaterialFX/commit/4b7e05e4) ScrollUtils: detect trackpads from gesture info, scale smooth scroll by the event delta
+- [`d2a870af`](https://github.com/palexdev/MaterialFX/commit/d2a870af) PopupRoot: follow the active theme mode while showing, fetch stylesheets once in scene
+- [`d075589a`](https://github.com/palexdev/MaterialFX/commit/d075589a) KeyCodeUtils: toDisplayString shows WINDOWS and COMMAND as META, ALT_GRAPH by name
+- [`f268a5a3`](https://github.com/palexdev/MaterialFX/commit/f268a5a3) KeyStroke: fromEvent no longer drops keys without text, stricter fromString and keyStroke
+
+### Refactoring
+
+- [`5f607148`](https://github.com/palexdev/MaterialFX/commit/5f607148) KeyCodeUtils: EnumMap for the key names, immutable reverse map
+- [`7977fd2c`](https://github.com/palexdev/MaterialFX/commit/7977fd2c) ShortcutManager: per-scene and per-owner state, focus-aware dispatch, no more leaks
+
+
+
 ## 25.11.2 - 30/11/2026 - 300cf31b
 
 ### Refactoring

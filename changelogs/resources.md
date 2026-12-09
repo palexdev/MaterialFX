@@ -1,3 +1,26 @@
+## 25.4.0 - 09/12/2026 - 6f921fca
+
+### Features
+
+- [`df203756`](https://github.com/palexdev/MaterialFX/commit/df203756) MFXThemeEngine: add MD_TYPOGRAPHY, the M3 type scale as style classes
+- [`06279742`](https://github.com/palexdev/MaterialFX/commit/06279742) MFXSearchBar: add the narrow variant
+
+### Bug Fixes
+
+- [`d677dea8`](https://github.com/palexdev/MaterialFX/commit/d677dea8) MFXMenuItem: no trailing gap when the trailing label is empty
+
+### Style
+
+- [`60759e52`](https://github.com/palexdev/MaterialFX/commit/60759e52) Update compiled CSS
+- [`9f4e315f`](https://github.com/palexdev/MaterialFX/commit/9f4e315f) Disabled icon button surfaces
+- [`f2feb978`](https://github.com/palexdev/MaterialFX/commit/f2feb978) Lists clip their corners
+- [`b1ecc727`](https://github.com/palexdev/MaterialFX/commit/b1ecc727) Navigation rail styles, type scale aligned to the tokens
+- [`40a9fb0f`](https://github.com/palexdev/MaterialFX/commit/40a9fb0f) Search bar styles, M3 scroll bars
+- [`98bc1ffb`](https://github.com/palexdev/MaterialFX/commit/98bc1ffb) Text fields: filled and outlined styles, password toggle, motion
+- [`4c4f95a3`](https://github.com/palexdev/MaterialFX/commit/4c4f95a3) Menus: restyle against the M3 Expressive spec, compact by default
+
+
+
 ## 25.3.0 - 30/11/2026 - 300cf31b
 
 ### Features
