@@ -391,7 +391,22 @@ public class MFXMenuItem extends MFXLabeled {
                 }
             };
             iconContainer.getStyleClass().add("icon");
-            trailing = new Label();
+            trailing = new Label() {
+                @Override
+                protected double computeMinWidth(double height) {
+                    return isBlank() ? 0.0 : super.computeMinWidth(height);
+                }
+
+                @Override
+                protected double computePrefWidth(double height) {
+                    return isBlank() ? 0.0 : super.computePrefWidth(height);
+                }
+
+                private boolean isBlank() {
+                    String text = getText();
+                    return (text == null || text.isEmpty()) && item.getSubItems().isEmpty();
+                }
+            };
             trailing.getStyleClass().add("trailing");
             tIcon = new Region();
             tIcon.getStyleClass().add("svg-icon");
