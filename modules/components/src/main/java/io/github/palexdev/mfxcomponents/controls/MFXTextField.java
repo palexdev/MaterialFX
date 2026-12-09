@@ -163,7 +163,8 @@ public class MFXTextField extends MFXControl implements WithVariants {
                                  ofNullable(delegate.getSelectedText()).map(String::isEmpty).orElse(true))
                 .addSources(delegate.editableProperty(), delegate.selectedTextProperty())
                 .get()
-            ));        var copy = menuItem("Copy").action(() -> delegate.copy())
+            ));
+        var copy = menuItem("Copy").action(() -> delegate.copy())
             .config(it -> it.disableProperty().bind(delegate.selectedTextProperty().isEmpty()));
         var paste = menuItem("Paste").action(() -> delegate.paste())
             .config(it -> it.disableProperty().bind(delegate.editableProperty().not()));

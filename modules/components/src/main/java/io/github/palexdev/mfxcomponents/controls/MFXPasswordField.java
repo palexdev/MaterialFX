@@ -290,8 +290,8 @@ public class MFXPasswordField extends MFXTextField {
                 {
                     Text textNode = (Text) new ArrayList<>(lookupAll(".text")).getLast();
                     textNode.textProperty().bind(StringBindingBuilder.build()
-                            .setMapper(() -> isShowPassword() ? getText() : getMaskCharacter().repeat(getLength()))
-                            .addSources(textProperty(), showPasswordProperty(), maskCharacterProperty())
+                        .setMapper(() -> isShowPassword() ? getText() : getMaskCharacter().repeat(getLength()))
+                        .addSources(textProperty(), showPasswordProperty(), maskCharacterProperty())
                         .get());
                 }
             };

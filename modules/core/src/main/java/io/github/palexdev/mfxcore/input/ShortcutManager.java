@@ -269,7 +269,7 @@ public class ShortcutManager {
     /// _Note: only the shortcut takes part in equality checks and hashCode, the action and the condition are excluded_
     ///
     /// @param shortcut the key combination that triggers the action
-    /// @param action   the code to run when the shortcut fires
+    /// @param action the code to run when the shortcut fires
     /// @param condition while this returns `false` the action is not a candidate: it neither runs nor counts towards
     ///                  an ambiguity, see the "Dispatch" section of [ShortcutManager]
     public record Action(KeyStroke shortcut, Runnable action, Supplier<Boolean> condition) {
