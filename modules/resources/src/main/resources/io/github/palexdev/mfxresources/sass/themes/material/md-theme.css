@@ -2108,6 +2108,14 @@
   -fx-effect: dropshadow(gaussian,rgba(0,0,0,0.2),8,0.16,0,3)
 }
 
+.mfx-search-bar .mfx-popover .vfx-scroll-pane {
+  -fx-padding: 0px
+}
+
+.mfx-search-bar .mfx-popover .vfx-list {
+  -fx-background-color: transparent
+}
+
 .mfx-split-button > .mfx-button.leading.xs {
   -fx-background-radius: 16px 4px 4px 16px;
   -fx-border-radius: 32px 4px 4px 32px
