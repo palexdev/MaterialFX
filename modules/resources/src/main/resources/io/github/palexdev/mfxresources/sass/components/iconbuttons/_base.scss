@@ -281,7 +281,16 @@
       }
 
       > .surface {
+        -fx-opacity : 0;
+      }
+    }
+
+    &.filled:disabled,
+    &.tonal:disabled,
+    &.outlined.toggle:selected:disabled {
+      > .surface {
         -fx-background-color : -md-sys-color-on-surface !important;
+        -fx-opacity          : states.disabled();
       }
     }
   }
