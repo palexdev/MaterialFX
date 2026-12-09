@@ -104,9 +104,9 @@ public class MFXCheckbox extends MFXToggle {
     /// This method is important to ensure that the state is valid when the checkbox is inside a [SelectionGroup].
     protected TriState handleNewState(TriState requested) {
         SelectionGroup sg = getSelectionGroup();
-        if (sg == null) return requested;
-        boolean check = sg.check(this, requested == TriState.SELECTED);
-        return check ? TriState.SELECTED : TriState.UNSELECTED;
+        if (sg == null || sg.locked()) return requested;
+        boolean selected = sg.select(this, requested == TriState.SELECTED);
+        return selected ? TriState.SELECTED : TriState.UNSELECTED;
     }
 
     //================================================================================
