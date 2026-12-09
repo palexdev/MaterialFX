@@ -53,6 +53,10 @@ processResources {
     dependsOn processCSS
 }
 
+tasks.named('processCSS') {
+    dependsOn compileSass
+}
+
 mavenPublishing {
     publishToMavenCentral()
     signAllPublications()
