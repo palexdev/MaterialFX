@@ -168,7 +168,7 @@ public class MFXIconButton extends MFXButton {
         /// Overridden because icon buttons do not support [StyleVariant#ELEVATED] and [StyleVariant#TEXT].
         /// When any of these is given as the argument, the variant is unset and the button falls back to the standard style.
         public MFXToggleIconButton setStyle(StyleVariant style) {
-            if (style == StyleVariant.ELEVATED || style == StyleVariant.TEXT) {
+            if (style == null || style == StyleVariant.ELEVATED || style == StyleVariant.TEXT) {
                 variantsHandler.unsetVariant(StyleVariant.class);
             } else {
                 variantsHandler.setVariant(style);
