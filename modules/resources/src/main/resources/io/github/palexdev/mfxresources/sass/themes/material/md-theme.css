@@ -97,7 +97,8 @@
 
 .vfx-list {
   -fx-background-color: -md-sys-color-surface-container;
-  -fx-background-radius: 8px
+  -fx-background-radius: 8px;
+  -vfx-clip-border-radius: 16px
 }
 
 .vfx-cell > .label {
@@ -140,21 +141,6 @@
 
 .vfx-cell:selected > .mfx-ripple-generator {
   -mfx-ripple-color: -md-sys-color-on-secondary-container
-}
-
-.vfx-cell:first-child,
-.vfx-cell:first-child>.surface {
-  -fx-background-radius: 8px 8px 0px 0px
-}
-
-.vfx-cell:last-child,
-.vfx-cell:last-child>.surface {
-  -fx-background-radius: 0px 0px 8px 8px
-}
-
-.vfx-cell:only-child,
-.vfx-cell:only-child>.surface {
-  -fx-background-radius: 8px
 }
 
 .mfx-button {
@@ -1531,7 +1517,14 @@
 }
 
 .mfx-icon-button:disabled > .surface {
-  -fx-background-color: -md-sys-color-on-surface!important
+  -fx-opacity: 0
+}
+
+.mfx-icon-button.filled:disabled > .surface,
+.mfx-icon-button.outlined.toggle:selected:disabled > .surface,
+.mfx-icon-button.tonal:disabled > .surface {
+  -fx-background-color: -md-sys-color-on-surface!important;
+  -fx-opacity: 10%
 }
 
 .mfx-icon-button.filled {
@@ -1844,7 +1837,8 @@
   -fx-font-family: "MontSerrat Medium";
   -fx-font-size: 14px;
   -fx-line-spacing: 2.934px;
-  -fx-text-fill: -md-sys-color-on-surface-variant
+  -fx-text-fill: -md-sys-color-on-surface-variant;
+  -fx-padding: 0px 0px 0px 12px
 }
 
 .mfx-menu>.menu-content>.mfx-menu-item .mark,
@@ -2046,6 +2040,10 @@
   -fx-min-width: 360px;
   -fx-min-height: 52px;
   -mfx-icon-gap: 16px
+}
+
+.mfx-search-bar.narrow {
+  -fx-min-height: 40px
 }
 
 .mfx-search-bar > .surface {
