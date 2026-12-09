@@ -80,8 +80,9 @@
 
 @mixin MaterialLists() {
   .vfx-list {
-    -fx-background-color  : -md-sys-color-surface-container;
-    -fx-background-radius : shapes.small();
+    -fx-background-color    : -md-sys-color-surface-container;
+    -fx-background-radius   : shapes.small();
+    -vfx-clip-border-radius : shapes.small() * 2;
   }
 }
 
@@ -124,30 +125,6 @@
 
       > .mfx-ripple-generator {
         -mfx-ripple-color : -md-sys-color-on-secondary-container;
-      }
-    }
-
-    &:first-child {
-      -fx-background-radius : shapes.small() shapes.small() 0px 0px;
-
-      > .surface {
-        -fx-background-radius : shapes.small() shapes.small() 0px 0px;
-      }
-    }
-
-    &:last-child {
-      -fx-background-radius : 0px 0px shapes.small() shapes.small();
-
-      > .surface {
-        -fx-background-radius : 0px 0px shapes.small() shapes.small();
-      }
-    }
-
-    &:only-child {
-      -fx-background-radius : shapes.small();
-
-      > .surface {
-        -fx-background-radius : shapes.small();
       }
     }
   }
