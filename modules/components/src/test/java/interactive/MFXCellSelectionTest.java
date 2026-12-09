@@ -19,39 +19,32 @@
 package interactive;
 
 import java.util.Comparator;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicReference;
 
 import io.github.palexdev.mfxcomponents.controls.cells.MFXCell;
 import io.github.palexdev.mfxcore.collections.RefineList;
 import io.github.palexdev.mfxcore.selection.model.ISelectionModel;
 import io.github.palexdev.mfxcore.selection.model.SelectionModel;
 import io.github.palexdev.virtualizedfx.base.VFXContext;
-import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import org.junit.jupiter.api.*;
-import org.testfx.api.FxToolkit;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.testfx.framework.junit5.ApplicationExtension;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /// Regression tests for the `selected` binding of [MFXCell].
 ///
 /// A predicate or comparator change never touches the selection map (indices are tracked in source-space), and a
 /// recycled cell may keep its index while its item changes. The binding must therefore observe the item too, otherwise
 /// the cell keeps the selection state of whatever it displayed before.
+@ExtendWith(ApplicationExtension.class)
 @TestMethodOrder(MethodOrderer.DisplayName.class)
 class MFXCellSelectionTest {
 
     private RefineList<String> list;
     private SelectionModel<String> model;
-
-    @BeforeAll
-    static void initJfx() {
-        if (!FxToolkit.isFXApplicationThreadRunning())
-            Platform.startup(() -> {});
-    }
 
     @BeforeEach
     void setUp() {
@@ -69,66 +62,60 @@ class MFXCellSelectionTest {
 
     @Test
     @DisplayName("1. Cell deselects when a widening predicate moves another item under its index")
-    void cellDeselects_whenPredicateWidens() throws Exception {
-        onFx(() -> {
-            // view: [apple(src0), cherry(src2), date(src3), elderberry(src4)]
-            list.setPredicate(s -> s.contains("e"));
-            model.selectIndex(2); // "date", stored at source 3
-            assertTrue(model.selection().containsKey(3));
+    void cellDeselects_whenPredicateWidens() {
+        // view: [apple(src0), cherry(src2), date(src3), elderberry(src4)]
+        list.setPredicate(s -> s.contains("e"));
+        model.selectIndex(2); // "date", stored at source 3
+        assertTrue(model.selection().containsKey(3));
 
-            MFXCell<String> cell = cellAt(2, "date");
-            assertTrue(cell.isSelected());
+        MFXCell<String> cell = cellAt(2, "date");
+        assertTrue(cell.isSelected());
 
-            // view: [apple, banana, cherry, date, elderberry] — "date" moves to view 3
-            list.setPredicate(null);
+        // view: [apple, banana, cherry, date, elderberry] — "date" moves to view 3
+        list.setPredicate(null);
 
-            // The cell is recycled: same index, different item
-            cell.updateItem("cherry");
+        // The cell is recycled: same index, different item
+        cell.updateItem("cherry");
 
-            assertFalse(cell.isSelected(), "cell now displays 'cherry' (src 2), which is not selected");
-            assertTrue(model.selection().containsKey(3), "selection itself must be untouched");
-        });
+        assertFalse(cell.isSelected(), "cell now displays 'cherry' (src 2), which is not selected");
+        assertTrue(model.selection().containsKey(3), "selection itself must be untouched");
     }
 
     @Test
     @DisplayName("2. Cell deselects when a comparator change moves another item under its index")
-    void cellDeselects_whenComparatorChanges() throws Exception {
-        onFx(() -> {
-            // view: [elderberry(src4), date(src3), cherry(src2), banana(src1), apple(src0)]
-            list.setComparator(Comparator.reverseOrder());
-            model.selectIndex(3); // "banana", stored at source 1
-            assertTrue(model.selection().containsKey(1));
+    void cellDeselects_whenComparatorChanges() {
+        // view: [elderberry(src4), date(src3), cherry(src2), banana(src1), apple(src0)]
+        list.setComparator(Comparator.reverseOrder());
+        model.selectIndex(3); // "banana", stored at source 1
+        assertTrue(model.selection().containsKey(1));
 
-            MFXCell<String> cell = cellAt(3, "banana");
-            assertTrue(cell.isSelected());
+        MFXCell<String> cell = cellAt(3, "banana");
+        assertTrue(cell.isSelected());
 
-            // back to source order: view 3 is now "date"
-            list.setComparator(null);
-            cell.updateItem("date");
+        // back to source order: view 3 is now "date"
+        list.setComparator(null);
+        cell.updateItem("date");
 
-            assertFalse(cell.isSelected(), "cell now displays 'date' (src 3), which is not selected");
-            assertTrue(model.selection().containsKey(1), "selection itself must be untouched");
-        });
+        assertFalse(cell.isSelected(), "cell now displays 'date' (src 3), which is not selected");
+        assertTrue(model.selection().containsKey(1), "selection itself must be untouched");
     }
 
     @Test
     @DisplayName("3. Cell stays selected when its item keeps the selection across a predicate change")
-    void cellStaysSelected_whenItemSurvives() throws Exception {
-        onFx(() -> {
-            list.setPredicate(s -> s.contains("e"));
-            model.selectIndex(2); // "date"
+    void cellStaysSelected_whenItemSurvives() {
+        list.setPredicate(s -> s.contains("e"));
+        model.selectIndex(2); // "date"
 
-            MFXCell<String> cell = cellAt(2, "date");
-            assertTrue(cell.isSelected());
+        MFXCell<String> cell = cellAt(2, "date");
+        assertTrue(cell.isSelected());
 
-            list.setPredicate(null);
+        list.setPredicate(null);
 
-            // "date" is now at view 3
-            cell.updateIndex(3);
-            cell.updateItem("date");
+        // "date" is now at view 3
+        cell.updateIndex(3);
+        cell.updateItem("date");
 
-            assertTrue(cell.isSelected());
-        });
+        assertTrue(cell.isSelected());
     }
 
     private MFXCell<String> cellAt(int index, String item) {
@@ -139,25 +126,5 @@ class MFXCellSelectionTest {
         cell.updateIndex(index);
         cell.updateItem(item);
         return cell;
-    }
-
-    private static void onFx(Runnable action) throws Exception {
-        if (Platform.isFxApplicationThread()) {
-            action.run();
-            return;
-        }
-        CountDownLatch latch = new CountDownLatch(1);
-        AtomicReference<Throwable> error = new AtomicReference<>();
-        Platform.runLater(() -> {
-            try {
-                action.run();
-            } catch (Throwable t) {
-                error.set(t);
-            } finally {
-                latch.countDown();
-            }
-        });
-        if (!latch.await(5, TimeUnit.SECONDS)) throw new AssertionError("Timed out waiting for the FX thread");
-        if (error.get() != null) throw new AssertionError(error.get());
     }
 }
