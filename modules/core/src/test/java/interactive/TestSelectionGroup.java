@@ -20,6 +20,7 @@ package interactive;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.TimeoutException;
 
@@ -167,6 +168,68 @@ public class TestSelectionGroup {
         groupTester.assertSelectionUpdates(1);
     }
 
+    @Test
+    @DisplayName("Re-adds the selected selectable to SINGLE group, nothing changes")
+    void testAdd4() {
+        SelectionGroup group = groupTester.getGroup(SelectionMode.SINGLE, false);
+        group.addAll(selectables);
+        selectables.get(1).setSelected(true);
+
+        // Sanity check
+        assertEquals(1, group.selectionSize());
+        assertTrue(group.getSelection().contains(selectables.get(1)));
+
+        // Action: Re-add the selected selectable
+        group.add(selectables.get(1));
+
+        // Assertions: Nothing changes
+        assertTrue(selectables.get(1).isSelected());
+        assertEquals(1, group.selectionSize());
+        assertTrue(group.getSelection().contains(selectables.get(1)));
+        assertEquals(selectables.size(), group.groupSize());
+
+        groupTester.assertPropertiesUpdates(1);
+        groupTester.assertSelectionUpdates(1);
+    }
+
+    @Test
+    @DisplayName("Adds to SINGLE group with atLeastOne, ChangeListeners see the auto-selection")
+    void testAdd5() {
+        SelectionGroup group = groupTester.getGroup(SelectionMode.SINGLE, true);
+        List<Set<Selectable>> changes = new ArrayList<>();
+        group.getSelection().addListener((_, _, n) -> changes.add(Set.copyOf(n)));
+
+        // Action: Add selectables, first is auto-selected
+        group.addAll(selectables);
+
+        // Assertions: ChangeListener notified once with the new selection
+        assertTrue(selectables.getFirst().isSelected());
+        assertEquals(1, changes.size());
+        assertEquals(Set.of(selectables.getFirst()), changes.getFirst());
+
+        groupTester.assertPropertiesUpdates(1);
+        groupTester.assertSelectionUpdates(1);
+    }
+
+    @Test
+    @DisplayName("Adds to MULTIPLE group with atLeastOne, ChangeListeners see the auto-selection")
+    void testAdd6() {
+        SelectionGroup group = groupTester.getGroup(SelectionMode.MULTIPLE, true);
+        List<Set<Selectable>> changes = new ArrayList<>();
+        group.getSelection().addListener((_, _, n) -> changes.add(Set.copyOf(n)));
+
+        // Action: Add selectables, first is auto-selected
+        group.addAll(selectables);
+
+        // Assertions: ChangeListener notified once with the new selection
+        assertTrue(selectables.getFirst().isSelected());
+        assertEquals(1, changes.size());
+        assertEquals(Set.of(selectables.getFirst()), changes.getFirst());
+
+        groupTester.assertPropertiesUpdates(1);
+        groupTester.assertSelectionUpdates(1);
+    }
+
     //================================================================================
     // Tests: Remove
     //================================================================================
@@ -261,6 +324,33 @@ public class TestSelectionGroup {
         groupTester.assertSelectionUpdates(4);
     }
 
+    @Test
+    @DisplayName("Removes a selectable that belongs to another group, nothing changes")
+    void testRemove4() {
+        SelectionGroup group1 = groupTester.getGroup(SelectionMode.SINGLE, false);
+        SelectionGroup group2 = groupTester.getGroup(SelectionMode.SINGLE, false);
+        group1.addAll(selectables.subList(0, 3));
+        group2.addAll(selectables.subList(3, 5));
+        selectables.get(3).setSelected(true);
+
+        // Sanity check
+        assertEquals(group2, selectables.get(3).getSelectionGroup());
+        assertTrue(group2.getSelection().contains(selectables.get(3)));
+
+        // Action: Remove from a group it does not belong to
+        group1.remove(selectables.get(3));
+
+        // Assertions: Nothing changes
+        assertEquals(group2, selectables.get(3).getSelectionGroup());
+        assertEquals(2, group2.groupSize());
+        assertEquals(1, group2.selectionSize());
+        assertTrue(group2.getSelection().contains(selectables.get(3)));
+        assertEquals(3, group1.groupSize());
+
+        groupTester.assertPropertiesUpdates(1);
+        groupTester.assertSelectionUpdates(1);
+    }
+
     //================================================================================
     // Tests: Clear
     //================================================================================
@@ -342,6 +432,35 @@ public class TestSelectionGroup {
         // Assertions: No changes
         groupTester.assertPropertiesUpdates(0);
         groupTester.assertSelectionUpdates(0);
+    }
+
+    //================================================================================
+    // Tests: Select
+    //================================================================================
+
+    @Test
+    @DisplayName("Selects a selectable that is not in the group, nothing changes")
+    void testSelect() {
+        SelectionGroup group = groupTester.getGroup(SelectionMode.SINGLE, false);
+        group.addAll(selectables.subList(0, 4));
+        selectables.getFirst().setSelected(true);
+
+        // Sanity check
+        assertEquals(1, group.selectionSize());
+        assertTrue(group.getSelection().contains(selectables.getFirst()));
+
+        // Action: Select a selectable that is not in the group
+        boolean result = group.select(selectables.get(4), true);
+
+        // Assertions: Nothing changes
+        assertFalse(result);
+        assertFalse(selectables.get(4).isSelected());
+        assertTrue(selectables.getFirst().isSelected());
+        assertEquals(1, group.selectionSize());
+        assertTrue(group.getSelection().contains(selectables.getFirst()));
+
+        groupTester.assertPropertiesUpdates(1);
+        groupTester.assertSelectionUpdates(1);
     }
 
     //================================================================================
@@ -925,6 +1044,256 @@ public class TestSelectionGroup {
         assertTrue(group2.getSelection().contains(selectables.getFirst()));
     }
 
+    @Test
+    @DisplayName("Sets the same group again via setSelectionGroup(), nothing changes")
+    void testSwitchGroup5() {
+        SelectionGroup group = groupTester.getGroup(SelectionMode.SINGLE, true);
+        group.addAll(selectables);
+        selectables.get(2).setSelected(true);
+
+        // Sanity check
+        assertEquals(1, group.selectionSize());
+        assertTrue(group.getSelection().contains(selectables.get(2)));
+
+        // Action: Set the same group again
+        selectables.get(2).setSelectionGroup(group);
+
+        // Assertions: Nothing changes
+        assertEquals(group, selectables.get(2).getSelectionGroup());
+        assertTrue(selectables.get(2).isSelected());
+        assertFalse(selectables.getFirst().isSelected());
+        assertEquals(1, group.selectionSize());
+        assertTrue(group.getSelection().contains(selectables.get(2)));
+        assertEquals(selectables, group.getSelectablesList());
+
+        groupTester.assertPropertiesUpdates(3);
+        groupTester.assertSelectionUpdates(2);
+    }
+
+    //================================================================================
+    // Tests: Reads During Updates
+    //================================================================================
+
+    @Test
+    @DisplayName("Deselects the only selected in SINGLE, its callback reads the decided (empty) selection")
+    void testReads() {
+        SelectionGroup group = groupTester.getGroup(SelectionMode.SINGLE, false);
+        group.addAll(selectables);
+        DummySelectable selected = selectables.get(1);
+        selected.setSelected(true);
+
+        List<Reads> reads = new ArrayList<>();
+        selected.selectedProperty().addListener(_ -> reads.add(Reads.of(group)));
+
+        // Action: Deselect the only selected selectable
+        selected.setSelected(false);
+
+        // Assertions: The callback ran without exceptions and saw an empty selection
+        assertEquals(1, reads.size());
+        assertEquals(new Reads(Optional.empty(), Optional.empty(), 0, true, List.of(), List.of(), null), reads.getFirst());
+
+        groupTester.assertPropertiesUpdates(2);
+        groupTester.assertSelectionUpdates(2);
+    }
+
+    @Test
+    @DisplayName("Replaces the selection in SINGLE, both callbacks read the decided selection")
+    void testReads2() {
+        SelectionGroup group = groupTester.getGroup(SelectionMode.SINGLE, false);
+        group.addAll(selectables);
+        DummySelectable a = selectables.getFirst();
+        DummySelectable b = selectables.get(2);
+        a.setSelected(true);
+
+        List<Reads> reads = new ArrayList<>();
+        a.selectedProperty().addListener(_ -> reads.add(Reads.of(group)));
+        b.selectedProperty().addListener(_ -> reads.add(Reads.of(group)));
+
+        // Action: Select another selectable
+        b.setSelected(true);
+
+        // Assertions: Both callbacks saw only the new selectable selected
+        Reads expected = new Reads(Optional.of(b), Optional.of(b), 1, false, List.of(b), List.of(2), 2);
+        assertEquals(List.of(expected, expected), reads);
+
+        groupTester.assertPropertiesUpdates(3);
+        groupTester.assertSelectionUpdates(2);
+    }
+
+    @Test
+    @DisplayName("Adds to empty SINGLE group with atLeastOne, the auto-selected callback reads the decided selection")
+    void testReads3() {
+        SelectionGroup group = groupTester.getGroup(SelectionMode.SINGLE, true);
+        DummySelectable first = selectables.getFirst();
+
+        List<Reads> reads = new ArrayList<>();
+        first.selectedProperty().addListener(_ -> reads.add(Reads.of(group)));
+
+        // Action: Add selectables, first is auto-selected
+        group.addAll(selectables);
+
+        // Assertions: The callback saw only the first selectable selected
+        assertEquals(List.of(new Reads(Optional.of(first), Optional.of(first), 1, false, List.of(first), List.of(0), 0)), reads);
+
+        groupTester.assertPropertiesUpdates(1);
+        groupTester.assertSelectionUpdates(1);
+    }
+
+    @Test
+    @DisplayName("Adds two selected to empty SINGLE group, the deselected callback reads the decided selection")
+    void testReads4() {
+        SelectionGroup group = groupTester.getGroup(SelectionMode.SINGLE, false);
+        DummySelectable winner = selectables.get(2);
+        DummySelectable loser = selectables.get(4);
+        winner.setSelected(true);
+        loser.setSelected(true);
+
+        List<Reads> reads = new ArrayList<>();
+        loser.selectedProperty().addListener(_ -> reads.add(Reads.of(group)));
+
+        // Action: Add selectables, only the first selected one stays selected
+        group.addAll(selectables);
+
+        // Assertions: The callback saw only the first selected selectable
+        assertEquals(List.of(new Reads(Optional.of(winner), Optional.of(winner), 1, false, List.of(winner), List.of(2), 2)), reads);
+
+        groupTester.assertPropertiesUpdates(3);
+        groupTester.assertSelectionUpdates(1);
+    }
+
+    @Test
+    @DisplayName("Adds to empty MULTIPLE group with atLeastOne, the auto-selected callback reads the decided selection")
+    void testReads5() {
+        SelectionGroup group = groupTester.getGroup(SelectionMode.MULTIPLE, true);
+        DummySelectable first = selectables.getFirst();
+
+        List<Reads> reads = new ArrayList<>();
+        first.selectedProperty().addListener(_ -> reads.add(Reads.of(group)));
+
+        // Action: Add selectables, first is auto-selected
+        group.addAll(selectables);
+
+        // Assertions: The callback saw only the first selectable selected
+        assertEquals(List.of(new Reads(Optional.of(first), Optional.of(first), 1, false, List.of(first), List.of(0), 0)), reads);
+
+        groupTester.assertPropertiesUpdates(1);
+        groupTester.assertSelectionUpdates(1);
+    }
+
+    @Test
+    @DisplayName("Adds selected to empty MULTIPLE group, the group change callback reads the decided selection")
+    void testReads6() {
+        SelectionGroup group = groupTester.getGroup(SelectionMode.MULTIPLE, false);
+        DummySelectable s1 = selectables.get(1);
+        DummySelectable s3 = selectables.get(3);
+        s1.setSelected(true);
+        s3.setSelected(true);
+
+        List<Reads> reads = new ArrayList<>();
+        selectables.getFirst().selectionGroupProperty().addListener(_ -> reads.add(Reads.of(group)));
+
+        // Action: Add selectables, the selected ones stay selected
+        group.addAll(selectables);
+
+        // Assertions: The callback saw both selected selectables
+        assertEquals(List.of(new Reads(Optional.of(s1), Optional.of(s3), 2, false, List.of(s1, s3), List.of(1, 3), 1)), reads);
+
+        groupTester.assertPropertiesUpdates(2);
+        groupTester.assertSelectionUpdates(1);
+    }
+
+    @Test
+    @DisplayName("Removes the selected from SINGLE group with atLeastOne, the auto-selected callback reads the decided selection")
+    void testReads7() {
+        SelectionGroup group = groupTester.getGroup(SelectionMode.SINGLE, true);
+        group.addAll(selectables);
+        DummySelectable next = selectables.get(1);
+
+        List<Reads> reads = new ArrayList<>();
+        next.selectedProperty().addListener(_ -> reads.add(Reads.of(group)));
+
+        // Action: Remove the auto-selected selectable, the next one is auto-selected
+        group.remove(selectables.getFirst());
+
+        // Assertions: The callback saw only the next selectable selected, now first in the group
+        assertEquals(List.of(new Reads(Optional.of(next), Optional.of(next), 1, false, List.of(next), List.of(0), 0)), reads);
+
+        groupTester.assertPropertiesUpdates(2);
+        groupTester.assertSelectionUpdates(2);
+    }
+
+    @Test
+    @DisplayName("Removes a selected from MULTIPLE group, the group change callback reads the decided selection")
+    void testReads8() {
+        SelectionGroup group = groupTester.getGroup(SelectionMode.MULTIPLE, false);
+        group.addAll(selectables);
+        DummySelectable s1 = selectables.get(1);
+        DummySelectable s3 = selectables.get(3);
+        s1.setSelected(true);
+        s3.setSelected(true);
+
+        List<Reads> reads = new ArrayList<>();
+        s1.selectionGroupProperty().addListener(_ -> reads.add(Reads.of(group)));
+
+        // Action: Remove one of the selected selectables
+        group.remove(s1);
+
+        // Assertions: The callback saw only the remaining selected selectable
+        assertEquals(List.of(new Reads(Optional.of(s3), Optional.of(s3), 1, false, List.of(s3), List.of(2), 2)), reads);
+
+        groupTester.assertPropertiesUpdates(2);
+        groupTester.assertSelectionUpdates(3);
+    }
+
+    @Test
+    @DisplayName("Clears the selection in MULTIPLE group, the deselected callbacks read the decided (empty) selection")
+    void testReads9() {
+        SelectionGroup group = groupTester.getGroup(SelectionMode.MULTIPLE, false);
+        group.addAll(selectables);
+        DummySelectable s1 = selectables.get(1);
+        DummySelectable s3 = selectables.get(3);
+        s1.setSelected(true);
+        s3.setSelected(true);
+
+        List<Reads> reads = new ArrayList<>();
+        s1.selectedProperty().addListener(_ -> reads.add(Reads.of(group)));
+        s3.selectedProperty().addListener(_ -> reads.add(Reads.of(group)));
+
+        // Action: Clear the selection
+        group.clearSelection();
+
+        // Assertions: Both callbacks saw an empty selection
+        Reads expected = new Reads(Optional.empty(), Optional.empty(), 0, true, List.of(), List.of(), null);
+        assertEquals(List.of(expected, expected), reads);
+
+        groupTester.assertPropertiesUpdates(4);
+        groupTester.assertSelectionUpdates(3);
+    }
+
+    @Test
+    @DisplayName("Clears the selection in SINGLE group with atLeastOne, both callbacks read the decided selection")
+    void testReads10() {
+        SelectionGroup group = groupTester.getGroup(SelectionMode.SINGLE, true);
+        group.addAll(selectables);
+        DummySelectable first = selectables.getFirst();
+        DummySelectable s2 = selectables.get(2);
+        s2.setSelected(true);
+
+        List<Reads> reads = new ArrayList<>();
+        first.selectedProperty().addListener(_ -> reads.add(Reads.of(group)));
+        s2.selectedProperty().addListener(_ -> reads.add(Reads.of(group)));
+
+        // Action: Clear the selection, first is auto-selected
+        group.clearSelection();
+
+        // Assertions: Both callbacks saw only the first selectable selected
+        Reads expected = new Reads(Optional.of(first), Optional.of(first), 1, false, List.of(first), List.of(0), 0);
+        assertEquals(List.of(expected, expected), reads);
+
+        groupTester.assertPropertiesUpdates(5);
+        groupTester.assertSelectionUpdates(3);
+    }
+
     //================================================================================
     // Helper Classes
     //================================================================================
@@ -1002,6 +1371,28 @@ public class TestSelectionGroup {
         void dispose() {
             listeners.forEach(Disposable::dispose);
             listeners.clear();
+        }
+    }
+
+    record Reads(
+        Optional<Selectable> first,
+        Optional<Selectable> last,
+        int size,
+        boolean empty,
+        List<Selectable> list,
+        List<Integer> indexes,
+        Integer index
+    ) {
+        static Reads of(SelectionGroup group) {
+            return new Reads(
+                group.getFirstSelected(),
+                group.getLastSelected(),
+                group.selectionSize(),
+                group.isSelectionEmpty(),
+                group.getSelectionList(),
+                group.getSelectedIndexes(),
+                group.getSelectedIndex()
+            );
         }
     }
 }

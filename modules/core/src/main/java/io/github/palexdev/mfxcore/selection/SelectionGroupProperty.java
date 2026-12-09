@@ -40,11 +40,6 @@ public class SelectionGroupProperty extends SimpleObjectProperty<SelectionGroup>
         this.selectable = selectable;
     }
 
-    public SelectionGroupProperty(SelectionGroup initialValue, Selectable selectable) {
-        super(initialValue);
-        this.selectable = selectable;
-    }
-
     //================================================================================
     // Overridden Methods
     //================================================================================
@@ -62,6 +57,7 @@ public class SelectionGroupProperty extends SimpleObjectProperty<SelectionGroup>
     @Override
     public void set(SelectionGroup newValue) {
         SelectionGroup oldValue = get();
+        if (oldValue == newValue) return;
         if (oldValue != null && !oldValue.locked()) {
             oldValue.handleRemoval(selectable);
         }

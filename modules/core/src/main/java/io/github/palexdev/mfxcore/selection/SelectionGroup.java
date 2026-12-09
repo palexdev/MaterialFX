@@ -67,10 +67,25 @@ import javafx.collections.ObservableSet;
 ///   - If the group is locked, it means that the state transition request came from the group, so just call `super.set(...)`
 ///   - If the group is _not_ locked, it means the state transition came from the user, but the request may not be honored
 ///     as it may break the group's rules, therefore before delegating to `super.set(...)` it needs to consult the group
-/// - Every path that changes the state commits the [Selectables][Selectable] own [SelectionProperty] _before_ publishing
-///   the new selection `Set`. Since the `Set` fires synchronously, listeners on [#getSelection()] would otherwise observe
-///   entries whose [Selectable#isSelected()] still reports the previous state. The trade-off is that the reverse holds
-///   for `SelectionProperty` listeners: they run before the new selection `Set` is published.
+/// - Every operation decides the new selection before it touches the [Selectables][Selectable]. It prepares the new `Set`,
+///   updates each `Selectable`'s [SelectionProperty], and publishes the `Set` last. The `Set` notifies its listeners
+///   synchronously, so publishing it last means listeners on [#getSelection()] only see entries whose
+///   [Selectable#isSelected()] already reports the new state.
+///
+/// ##### Callbacks during an operation
+/// Listeners on a [Selectable]'s [SelectionProperty] or [SelectionGroupProperty] run while the group is still updating.
+/// - The group can be read from these callbacks. [#getSelectionList()], [#getFirstSelected()], [#getLastSelected()],
+///   [#selectionSize()], [#isSelectionEmpty()], [#getSelectedIndexes()] and [#getSelectedIndex()] return the selection
+///   the group has already decided, so the callback of a newly selected entry finds that entry in it.
+///   Two things lag behind:
+///   - [#getSelection()], [#selectionSizeProperty()] and [#selectionEmptyProperty()] change only when the new `Set` is
+///     published, at the end of the operation.
+///   - The other `Selectables` may not be updated yet. In [SelectionMode#SINGLE], when the selection moves from A to B,
+///     A's callback runs while B still reports `false`.
+/// - Writing to the group from these callbacks is not supported. Adding, removing, clearing, or changing the selection
+///   state of a member while an operation is running leaves the group in an undefined state. The same applies to
+///   listeners on [#getSelection()], [#selectionSizeProperty()] and [#selectionEmptyProperty()], because they fire while
+///   the group is still [locked][#locked()]. Writing to other groups, or to nodes outside the group, is fine.
 public class SelectionGroup {
 
     //================================================================================
@@ -132,6 +147,7 @@ public class SelectionGroup {
 
     /// Locks the group and delegates to [SelectionHandler#handleSelect(Selectable, boolean)].
     public boolean select(Selectable selectable, boolean state) {
+        if (!selectables.contains(selectable)) return selectable.isSelected();
         try {
             locked = true;
             return handler.handleSelect(selectable, state);
@@ -239,12 +255,14 @@ public class SelectionGroup {
         return List.copyOf(selectables.backingSet);
     }
 
-    /// @return the group's current selection as a [ReadOnlySetProperty]
+    /// @return the group's published selection as a [ReadOnlySetProperty]. The group publishes a new `Set` at the end of
+    /// each operation, so callbacks that run during one still see the previous selection here
     public ReadOnlySetProperty<Selectable> getSelection() {
         return selection;
     }
 
-    /// @return the group's current selection as an unmodifiable list
+    /// @return the group's current selection as an unmodifiable list. During an operation, this is the selection the group
+    /// is applying
     public List<Selectable> getSelectionList() {
         return List.copyOf(selection.backingSet);
     }
@@ -268,7 +286,7 @@ public class SelectionGroup {
         int i = 0;
         while (it.hasNext()) {
             Selectable selectable = it.next();
-            if (selectable.isSelected()) selected.add(i);
+            if (selection.backingSet.contains(selectable)) selected.add(i);
             i++;
         }
         return selected;
@@ -283,7 +301,7 @@ public class SelectionGroup {
         int i = 0;
         while (it.hasNext()) {
             Selectable selectable = it.next();
-            if (selectable.isSelected()) {
+            if (selection.backingSet.contains(selectable)) {
                 idx = i;
                 break;
             }
@@ -293,7 +311,7 @@ public class SelectionGroup {
     }
 
     public int selectionSize() {
-        return selection.size();
+        return selection.backingSet.size();
     }
 
     public ReadOnlyIntegerProperty selectionSizeProperty() {
@@ -301,7 +319,7 @@ public class SelectionGroup {
     }
 
     public boolean isSelectionEmpty() {
-        return selection.isEmpty();
+        return selection.backingSet.isEmpty();
     }
 
     public ReadOnlyBooleanProperty selectionEmptyProperty() {
@@ -380,94 +398,94 @@ public class SelectionGroup {
             state = check(selectable, state);
             if (selectable.isSelected() == state) return state;
 
-            ObservableSet<Selectable> copy = selection.copy();
             if (state) {
-                copy.stream().filter(Selectable::isSelected)
-                    .findFirst()
-                    .ifPresent(s -> s.setSelected(false));
-                copy.clear();
-                copy.add(selectable);
+                Optional<Selectable> previous = selection.getFirst();
+                ObservableSet<Selectable> newSelection = selection.newSet();
+                newSelection.add(selectable);
+                previous.ifPresent(s -> s.setSelected(false));
                 selectable.setSelected(true);
-                selection.set(copy);
+                selection.set(newSelection);
                 return true;
             }
 
-            copy.remove(selectable);
+            ObservableSet<Selectable> newSelection = selection.newSet();
             selectable.setSelected(false);
-            selection.set(copy);
+            selection.set(newSelection);
             return false;
         }
 
         @Override
         public void handleAdd(Selectable... selectables) {
             if (selectables.length == 0) return;
-            Selectable firstSelected = null;
+            boolean selectionEmpty = isSelectionEmpty();
+            Selectable winner = null;
             for (Selectable selectable : selectables) {
-                SelectionGroup.this.selectables.add(selectable);
-                selectable.setSelectionGroup(SelectionGroup.this);
-                if (selectable.isSelected() && firstSelected == null) {
-                    firstSelected = selectable;
-                    continue;
+                if (SelectionGroup.this.selectables.add(selectable) && selectionEmpty && winner == null && selectable.isSelected()) {
+                    winner = selectable;
                 }
-                selectable.setSelected(false);
+            }
+            if (selectionEmpty && winner == null && isAtLeastOneSelected()) {
+                winner = SelectionGroup.this.selectables.getFirst().orElse(null);
             }
 
-            if (isSelectionEmpty() && (isAtLeastOneSelected() || firstSelected != null)) {
-                Optional.ofNullable(firstSelected)
-                    .or(SelectionGroup.this.selectables::getFirst)
-                    .ifPresent(s -> {
-                        s.setSelected(true);
-                        selection.add(s);
-                    });
-            } else if (firstSelected != null) {
-                firstSelected.setSelected(false);
+            ObservableSet<Selectable> newSelection = null;
+            if (winner != null) {
+                newSelection = selection.newSet();
+                newSelection.add(winner);
+            }
+
+            for (Selectable selectable : selectables) {
+                if (selectable.getSelectionGroup() == SelectionGroup.this) continue;
+                selectable.setSelectionGroup(SelectionGroup.this);
+                if (selectable != winner) selectable.setSelected(false);
+            }
+
+            if (winner != null) {
+                winner.setSelected(true);
+                selection.set(newSelection);
             }
         }
 
         @Override
         public void handleRemoval(Selectable... selectables) {
             if (selectables.length == 0) return;
-            boolean needsToUpdate = false;
+            ObservableSet<Selectable> newSelection = null;
             for (Selectable selectable : selectables) {
-                SelectionGroup.this.selectables.remove(selectable);
-                needsToUpdate |= selection.contains(selectable);
-                selectable.setSelectionGroup(null);
-            }
-
-            ObservableSet<Selectable> copy;
-            if (needsToUpdate) {
-                copy = selection.copy();
-                copy.removeIf(s -> !SelectionGroup.this.selectables.contains(s));
-
-                if (isAtLeastOneSelected() && copy.isEmpty()) {
-                    SelectionGroup.this.selectables.getFirst().ifPresent(s -> {
-                        s.setSelected(true);
-                        copy.add(s);
-                    });
+                if (SelectionGroup.this.selectables.remove(selectable) && selection.contains(selectable)) {
+                    if (newSelection == null) newSelection = selection.copy();
+                    newSelection.remove(selectable);
                 }
-                selection.set(copy);
             }
+
+            Selectable autoSelected = null;
+            if (newSelection != null && newSelection.isEmpty() && isAtLeastOneSelected()) {
+                autoSelected = SelectionGroup.this.selectables.getFirst().orElse(null);
+                if (autoSelected != null) newSelection.add(autoSelected);
+            }
+
+            for (Selectable selectable : selectables) {
+                if (selectable.getSelectionGroup() == SelectionGroup.this) selectable.setSelectionGroup(null);
+            }
+
+            if (autoSelected != null) autoSelected.setSelected(true);
+            if (newSelection != null) selection.set(newSelection);
         }
 
         @Override
         public void clearSelection() {
             if (isGroupEmpty()) return;
-            Selectable first = selectables.getFirst().filter(Selectable::isSelected).orElse(null);
-            for (Selectable selectable : selectables) {
-                if (selectable == first) continue;
-                selectable.setSelected(false);
-            }
             if (isSelectionEmpty() && !isAtLeastOneSelected()) return;
 
-            ObservableSet<Selectable> empty = selection.newSet();
-            if (isAtLeastOneSelected()) {
-                Selectable toSelect = Optional.ofNullable(first).orElse(selectables.getFirst().get());
-                toSelect.setSelected(true);
-                empty.add(toSelect);
-            } else if (first != null) {
-                first.setSelected(false);
+            Selectable toKeep = isAtLeastOneSelected() ? selectables.getFirst().orElse(null) : null;
+            ObservableSet<Selectable> newSelection = selection.newSet();
+            if (toKeep != null) newSelection.add(toKeep);
+
+            for (Selectable selectable : selectables) {
+                if (selectable != toKeep) selectable.setSelected(false);
             }
-            selection.set(empty);
+
+            if (toKeep != null) toKeep.setSelected(true);
+            selection.set(newSelection);
         }
     }
 
@@ -506,75 +524,72 @@ public class SelectionGroup {
         @Override
         public void handleAdd(Selectable... selectables) {
             if (selectables.length == 0) return;
-            List<Selectable> selected = new ArrayList<>();
+            ObservableSet<Selectable> newSelection = null;
             for (Selectable selectable : selectables) {
-                if (SelectionGroup.this.selectables.add(selectable)) {
-                    selectable.setSelectionGroup(SelectionGroup.this);
-                    if (selectable.isSelected()) {
-                        selected.add(selectable);
-                    }
+                if (SelectionGroup.this.selectables.add(selectable) && selectable.isSelected()) {
+                    if (newSelection == null) newSelection = selection.copy();
+                    newSelection.add(selectable);
                 }
             }
 
-            if (!selected.isEmpty()) {
-                ObservableSet<Selectable> copy = selection.copy();
-                copy.addAll(selected);
-                selection.set(copy);
-                return;
+            Selectable autoSelected = null;
+            if (newSelection == null && isAtLeastOneSelected() && isSelectionEmpty()) {
+                autoSelected = SelectionGroup.this.selectables.getFirst().orElse(null);
+                if (autoSelected != null) {
+                    newSelection = selection.newSet();
+                    newSelection.add(autoSelected);
+                }
             }
 
-            if (isAtLeastOneSelected() && isSelectionEmpty()) {
-                SelectionGroup.this.selectables.getFirst().ifPresent(s -> {
-                    s.setSelected(true);
-                    selection.add(s);
-                });
+            for (Selectable selectable : selectables) {
+                if (selectable.getSelectionGroup() == SelectionGroup.this) continue;
+                selectable.setSelectionGroup(SelectionGroup.this);
             }
+
+            if (autoSelected != null) autoSelected.setSelected(true);
+            if (newSelection != null) selection.set(newSelection);
         }
 
         @Override
         public void handleRemoval(Selectable... selectables) {
             if (selectables.length == 0) return;
-            boolean needsToUpdate = false;
+            ObservableSet<Selectable> newSelection = null;
             for (Selectable selectable : selectables) {
-                SelectionGroup.this.selectables.remove(selectable);
-                needsToUpdate |= selection.contains(selectable);
-                selectable.setSelectionGroup(null);
-            }
-
-            ObservableSet<Selectable> copy;
-            if (needsToUpdate) {
-                copy = selection.copy();
-                copy.removeIf(s -> !SelectionGroup.this.selectables.contains(s));
-
-                if (isAtLeastOneSelected() && copy.isEmpty()) {
-                    SelectionGroup.this.selectables.getFirst().ifPresent(s -> {
-                        s.setSelected(true);
-                        copy.add(s);
-                    });
+                if (SelectionGroup.this.selectables.remove(selectable) && selection.contains(selectable)) {
+                    if (newSelection == null) newSelection = selection.copy();
+                    newSelection.remove(selectable);
                 }
-                selection.set(copy);
             }
+
+            Selectable autoSelected = null;
+            if (newSelection != null && newSelection.isEmpty() && isAtLeastOneSelected()) {
+                autoSelected = SelectionGroup.this.selectables.getFirst().orElse(null);
+                if (autoSelected != null) newSelection.add(autoSelected);
+            }
+
+            for (Selectable selectable : selectables) {
+                if (selectable.getSelectionGroup() == SelectionGroup.this) selectable.setSelectionGroup(null);
+            }
+
+            if (autoSelected != null) autoSelected.setSelected(true);
+            if (newSelection != null) selection.set(newSelection);
         }
 
         @Override
         public void clearSelection() {
             if (isGroupEmpty()) return;
-            Selectable first = selectables.getFirst().filter(Selectable::isSelected).orElse(null);
-            for (Selectable selectable : selectables) {
-                if (selectable == first) continue;
-                selectable.setSelected(false);
-            }
             if (isSelectionEmpty() && !isAtLeastOneSelected()) return;
 
-            ObservableSet<Selectable> empty = selection.newSet();
-            if (isAtLeastOneSelected()) {
-                Selectable toSelect = Optional.ofNullable(first).orElse(selectables.getFirst().get());
-                toSelect.setSelected(true);
-                empty.add(toSelect);
-            } else if (first != null) {
-                first.setSelected(false);
+            Selectable toKeep = isAtLeastOneSelected() ? selectables.getFirst().orElse(null) : null;
+            ObservableSet<Selectable> newSelection = selection.newSet();
+            if (toKeep != null) newSelection.add(toKeep);
+
+            for (Selectable selectable : selectables) {
+                if (selectable != toKeep) selectable.setSelected(false);
             }
-            selection.set(empty);
+
+            if (toKeep != null) toKeep.setSelected(true);
+            selection.set(newSelection);
         }
     }
 
@@ -587,12 +602,12 @@ public class SelectionGroup {
         }
 
         public Optional<Selectable> getFirst() {
-            if (isEmpty()) return Optional.empty();
+            if (backingSet.isEmpty()) return Optional.empty();
             return Optional.of(backingSet.getFirst());
         }
 
         public Optional<Selectable> getLast() {
-            if (isEmpty()) return Optional.empty();
+            if (backingSet.isEmpty()) return Optional.empty();
             return Optional.of(backingSet.getLast());
         }
 
