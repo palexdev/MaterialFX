@@ -140,7 +140,8 @@ public class MFXButtonsGroup extends MFXControl implements WithVariants {
                     if (b instanceof MFXToggle t)
                         t.setSelectionGroup(null);
                 });
-            } else if (change.wasAdded()) {
+            }
+            if (change.wasAdded()) {
                 change.getAddedSubList().forEach(b -> {
                     if (b instanceof MFXToggle t)
                         t.setSelectionGroup(selectionGroup);
