@@ -18,8 +18,9 @@
 
 package io.github.palexdev.mfxcore.utils.fx;
 
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import io.github.palexdev.mfxcore.input.KeyModifier;
 import javafx.scene.input.KeyCode;
@@ -28,8 +29,8 @@ public class KeyCodeUtils {
     //================================================================================
     // Static Properties
     //================================================================================
-    private static final Map<KeyCode, String> KEY_TO_NAME = new HashMap<>();
-    private static final Map<String, KeyCode> NAME_TO_KEY = new HashMap<>();
+    private static final Map<KeyCode, String> KEY_TO_NAME = new EnumMap<>(KeyCode.class);
+    private static final Map<String, KeyCode> NAME_TO_KEY;
 
     //================================================================================
     // Constructors
@@ -180,7 +181,8 @@ public class KeyCodeUtils {
         KEY_TO_NAME.put(KeyCode.FIND, "Find");
 
         // REVERSE MAP
-        KEY_TO_NAME.forEach((key, value) -> NAME_TO_KEY.put(value, key));
+        NAME_TO_KEY = KEY_TO_NAME.entrySet().stream()
+            .collect(Collectors.toUnmodifiableMap(Map.Entry::getValue, Map.Entry::getKey));
     }
 
     private KeyCodeUtils() {}
@@ -191,7 +193,7 @@ public class KeyCodeUtils {
 
     /// Retrieves the [KeyCode] associated with the given string or `null` if not found.
     public static KeyCode fromDisplayString(String s) {
-        return NAME_TO_KEY.get(s);
+        return s != null ? NAME_TO_KEY.get(s) : null;
     }
 
     /// Gets the display name for the given [KeyCode], or `null` if the key should not be displayed.
