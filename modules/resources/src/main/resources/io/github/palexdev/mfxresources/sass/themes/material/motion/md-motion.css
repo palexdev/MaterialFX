@@ -552,6 +552,22 @@
   transition: -fx-rotate 350ms cubic-bezier(.27, 1.06, .18, 1)
 }
 
+.mfx-tab {
+  transition: -fx-text-fill 150ms cubic-bezier(.31, .94, .34, 1)
+}
+
+.mfx-tab > .label > .mfx-font-icon {
+  transition: -mfx-color 150ms cubic-bezier(.31, .94, .34, 1)
+}
+
+.mfx-tab:selected {
+  transition: -fx-text-fill .2s cubic-bezier(.34, .8, .34, 1)
+}
+
+.mfx-tab:selected > .label > .mfx-font-icon {
+  transition: -mfx-color .2s cubic-bezier(.34, .8, .34, 1)
+}
+
 .mfx-text-field > .outline {
   transition: -fx-border-color 150ms cubic-bezier(.31, .94, .34, 1),-fx-border-width 350ms cubic-bezier(.27, 1.06, .18, 1)
 }

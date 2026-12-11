@@ -2404,6 +2404,116 @@
   -mfx-color: -md-sys-color-on-surface
 }
 
+.mfx-tab-bar {
+  -fx-background-color: -md-sys-color-surface;
+  -fx-border-color: -md-sys-color-outline-variant;
+  -fx-border-width: 0px 0px 1px 0px
+}
+
+.mfx-tab-bar > Group > .indicator {
+  -fx-background-color: -md-sys-color-primary;
+  -fx-background-radius: 3px 3px 0px 0px;
+  -fx-min-width: 24px;
+  -fx-pref-height: 3px
+}
+
+.mfx-tab-bar:scrollable > Group > .mfx-tab {
+  -fx-min-width: 90px
+}
+
+.mfx-tab-bar.secondary {
+  -mfx-indicator-fits-content: false
+}
+
+.mfx-tab-bar.secondary > Group > .indicator {
+  -fx-background-radius: 0px;
+  -fx-pref-height: 2px
+}
+
+.mfx-tab-bar.secondary > Group > .mfx-tab > .surface {
+  -fx-background-color: -md-sys-color-on-surface
+}
+
+.mfx-tab-bar.secondary > Group > .mfx-tab > .surface-ripple {
+  -mfx-ripple-color: -md-sys-color-on-surface
+}
+
+.mfx-tab-bar.secondary > Group > .mfx-tab:selected {
+  -fx-text-fill: -md-sys-color-on-surface
+}
+
+.mfx-tab-bar.secondary > Group > .mfx-tab:selected > .label > .mfx-font-icon {
+  -mfx-color: -md-sys-color-on-surface
+}
+
+.mfx-tab {
+  -fx-font-family: "MontSerrat Medium";
+  -fx-font-size: 14px;
+  -fx-line-spacing: 2.934px;
+  -fx-alignment: CENTER;
+  -fx-min-height: 47px;
+  -fx-padding: 0px 16px 0px 16px;
+  -fx-graphic-text-gap: 8px;
+  -fx-text-fill: -md-sys-color-on-surface-variant;
+  -fx-border-radius: 8px
+}
+
+.mfx-tab:focus-visible {
+  -fx-border-color: -md-sys-color-secondary;
+  -fx-border-insets: -1px;
+  -fx-border-width: 3px
+}
+
+.mfx-tab > .label > .mfx-font-icon {
+  -mfx-size: 24px;
+  -mfx-color: -md-sys-color-on-surface-variant
+}
+
+.mfx-tab > .surface {
+  -fx-background-color: -md-sys-color-on-surface
+}
+
+.mfx-tab > .surface-ripple {
+  -mfx-ripple-color: -md-sys-color-primary
+}
+
+.mfx-tab:focus-visible,
+.mfx-tab:hover,
+.mfx-tab:pressed {
+  -fx-text-fill: -md-sys-color-on-surface
+}
+
+.mfx-tab:focus-visible > .label > .mfx-font-icon,
+.mfx-tab:hover > .label > .mfx-font-icon,
+.mfx-tab:pressed > .label > .mfx-font-icon {
+  -mfx-color: -md-sys-color-on-surface
+}
+
+.mfx-tab:pressed > .surface {
+  -fx-background-color: -md-sys-color-primary
+}
+
+.mfx-tab:selected {
+  -fx-text-fill: -md-sys-color-primary
+}
+
+.mfx-tab:selected > .label > .mfx-font-icon {
+  -mfx-color: -md-sys-color-primary
+}
+
+.mfx-tab:selected > .surface {
+  -fx-background-color: -md-sys-color-primary
+}
+
+.mfx-tab:top {
+  -fx-min-height: 63px;
+  -fx-graphic-text-gap: 2px
+}
+
+.mfx-tab:disabled {
+  -fx-opacity: 38%
+}
+
 .mfx-text-field {
   -fx-padding: 8px 16px 8px 16px;
   -fx-min-width: 280px;
