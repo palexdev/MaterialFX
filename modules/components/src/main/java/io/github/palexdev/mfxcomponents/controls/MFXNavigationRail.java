@@ -43,6 +43,8 @@ import io.github.palexdev.mfxeffects.animations.motion.M3Motion;
 import io.github.palexdev.mfxeffects.animations.motion.M3Motion.MotionPreset;
 import io.github.palexdev.mfxresources.icon.MFXFontIcon;
 import javafx.animation.Timeline;
+import javafx.beans.binding.Bindings;
+import javafx.beans.binding.ObjectBinding;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.value.ObservableValue;
@@ -76,7 +78,8 @@ import static java.util.Optional.ofNullable;
 ///
 /// The items share a [SelectionGroup] that always keeps one of them selected, as a rail always shows the current
 /// destination. Items added to [#getItems()] join the group, and items removed from it leave it. When the selected item
-/// is removed, the first remaining one is selected. The current item is exposed by [#selectedItemProperty()].
+/// is removed, the item before it is selected, or the one after it if it was the first. The current item is exposed by
+/// [#selectedItemProperty()].
 ///
 /// #### Collapsed and expanded
 ///
@@ -104,8 +107,10 @@ public class MFXNavigationRail extends MFXControl {
     private final NodeProperty header = new NodeProperty();
     private final ObservableList<MFXNavigationRailItem> items = FXCollections.observableArrayList();
     private final SelectionGroup selectionGroup = new SelectionGroup();
-    private final ObservableValue<MFXNavigationRailItem> selectedItem = selectionGroup.getSelection()
-        .map(_ -> selectionGroup.getFirstSelected().map(s -> (MFXNavigationRailItem) s).orElse(null));
+    private final ObservableValue<MFXNavigationRailItem> selectedItem = selectionGroup.getSelection().map(
+        _ -> (MFXNavigationRailItem) selectionGroup.getFirstSelected().orElse(null));
+    private final ObjectBinding<Integer> selectedIndex = Bindings.createObjectBinding(
+        () -> items.indexOf(selectedItem.getValue()), selectedItem);
 
     private final BooleanProperty expanded = new SimpleBooleanProperty(false) {
         @Override
@@ -127,9 +132,14 @@ public class MFXNavigationRail extends MFXControl {
     {
         selectionGroup.setAtLeastOneSelected(true);
         items.addListener((ListChangeListener<MFXNavigationRailItem>) c -> {
+            MFXNavigationRailItem selected = selectedItem.getValue();
+            int selectedFrom = -1;
             Set<MFXNavigationRailItem> rm = new HashSet<>();
             while (c.next()) {
-                if (c.wasRemoved()) rm.addAll(c.getRemoved());
+                if (c.wasRemoved()) {
+                    rm.addAll(c.getRemoved());
+                    if (c.getRemoved().contains(selected)) selectedFrom = c.getFrom();
+                }
                 if (c.wasAdded()) {
                     for (var it : c.getAddedSubList()) {
                         if (rm.contains(it)) {
@@ -141,10 +151,12 @@ public class MFXNavigationRail extends MFXControl {
                     }
                 }
             }
-            rm.forEach(it -> {
-                it.setSelectionGroup(null);
-                it.expandedProperty().unbind();
-            });
+            if (rm.contains(selected) && !items.isEmpty()) {
+                items.get(Math.max(selectedFrom - 1, 0)).setSelected(true);
+            }
+            selectionGroup.removeAll(rm);
+            rm.forEach(it -> it.expandedProperty().unbind());
+            selectedIndex.invalidate();
         });
     }
 
@@ -222,7 +234,7 @@ public class MFXNavigationRail extends MFXControl {
                 fade.setOnFinished(exp ? null : _ -> backdrop.hide());
                 fade.play();
             })
-            .executeNow(() -> isExpanded())
+            .executeNow(this::isExpanded)
             .listen();
         var keyHandler = intercept(pane, KeyEvent.KEY_PRESSED)
             .condition(e -> e.getCode() == KeyCode.ESCAPE && isExpanded())
@@ -453,8 +465,13 @@ public class MFXNavigationRail extends MFXControl {
         items.removeIf(item -> item.getText().equals(text));
     }
 
+    /// Specifies the index of the selected item in [#getItems()], or `-1` if the rail is empty.
+    public final ObservableValue<Integer> selectedIndexProperty() {
+        return selectedIndex;
+    }
+
     /// Specifies the currently selected item, or `null` if the rail is empty.
-    public ObservableValue<MFXNavigationRailItem> selectedItemProperty() {
+    public final ObservableValue<MFXNavigationRailItem> selectedItemProperty() {
         return selectedItem;
     }
 
