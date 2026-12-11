@@ -62,7 +62,10 @@ import static io.github.palexdev.mfxcore.utils.fx.InsetsUtils.uniform;
 /// Default skin implementation for [MFXNavigationRail]. Extends [MFXSkinBase].
 ///
 /// The header, if present, is wrapped in a [StackPane] with the '.header' style class and laid out at the top. The items
-/// are stacked below it, as wide as the rail, at the position given by [MFXNavigationRail#alignmentProperty()].
+/// are stacked below it, as wide as the rail, at the position given by [MFXNavigationRail#alignmentProperty()]. The
+/// space before each item is [MFXNavigationRail#spacingProperty()], unless the item sets its own with
+/// [MFXNavigationRail#setGapBefore(MFXNavigationRailItem, Double)]. Negative gaps split the free height equally and
+/// leave nothing for the alignment.
 ///
 /// #### Width
 ///
@@ -175,15 +178,25 @@ public class MFXNavigationRailSkin extends MFXSkinBase<MFXNavigationRail> {
         return snapSizeX(clamp(leftInset + contentWidth() + rightInset, 220.0, 360.0));
     }
 
+    /// @return the space before the item at the given index: 0 for the first item, the item's own gap if it is set and
+    /// not negative, otherwise [MFXNavigationRail#spacingProperty()]. The free height taken by negative gaps is added
+    /// in [#layoutChildren(double, double, double, double)]
+    protected double gapBefore(int index, MFXNavigationRailItem item) {
+        if (index == 0) return 0.0;
+        Double itemSpacing = MFXNavigationRail.getGapBefore(item);
+        if (itemSpacing == null || itemSpacing < 0) return snapSpaceY(getSkinnable().getSpacing());
+        return snapSpaceY(itemSpacing);
+    }
+
     /// @return the total height of the items, spacing included
     protected double itemsHeight(double width) {
-        MFXNavigationRail rail = getSkinnable();
-        List<MFXNavigationRailItem> items = rail.getItems();
+        List<MFXNavigationRailItem> items = getSkinnable().getItems();
         double height = 0.0;
-        for (MFXNavigationRailItem item : items) {
-            height += snapSizeY(item.prefHeight(width));
+        for (int i = 0; i < items.size(); i++) {
+            MFXNavigationRailItem item = items.get(i);
+            height += gapBefore(i, item) + snapSizeY(item.prefHeight(width));
         }
-        return height + snapSpaceY(rail.getSpacing()) * Math.max(0, items.size() - 1);
+        return height;
     }
 
     /// @return the height of the header container plus the [MFXNavigationRail#headerGapProperty()], or 0 if there is
@@ -261,21 +274,38 @@ public class MFXNavigationRailSkin extends MFXSkinBase<MFXNavigationRail> {
             itemsTop += headerHeight + snapSpaceY(rail.getHeaderGap());
         }
 
-        double itemsHeight = itemsHeight(w);
+        List<MFXNavigationRailItem> items = rail.getItems();
+        double contentHeight = itemsHeight(w);
+        int fillingGaps = 0;
+        for (int i = 1; i < items.size(); i++) {
+            Double itemSpacing = MFXNavigationRail.getGapBefore(items.get(i));
+            if (itemSpacing != null && itemSpacing < 0) fillingGaps++;
+        }
+        double fillPortion = 0.0;
+        if (fillingGaps > 0) {
+            double freeSpace = Math.max(0.0, y + h - itemsTop - contentHeight);
+            fillPortion = freeSpace / fillingGaps;
+            contentHeight += freeSpace;
+        }
+
         double itemY = switch (rail.getAlignment()) {
-            case CENTER -> Math.max(itemsTop, y + (h - itemsHeight) / 2.0);
-            case BOTTOM, BASELINE -> Math.max(itemsTop, y + h - itemsHeight);
+            case CENTER -> Math.max(itemsTop, y + (h - contentHeight) / 2.0);
+            case BOTTOM, BASELINE -> Math.max(itemsTop, y + h - contentHeight);
             default -> itemsTop;
         };
-        double spacing = snapSpaceY(rail.getSpacing());
         double itemW = targetWidth(snappedLeftInset(), snappedRightInset()) - snappedLeftInset() - snappedRightInset();
         double p = expandProgress.get();
-        for (MFXNavigationRailItem item : rail.getItems()) {
+        for (int i = 0; i < items.size(); i++) {
+            MFXNavigationRailItem item = items.get(i);
+            Double itemSpacing = MFXNavigationRail.getGapBefore(item);
+            itemY += gapBefore(i, item);
+            if (i > 0 && itemSpacing != null && itemSpacing < 0) itemY += fillPortion;
             double itemHeight = snapSizeY(item.prefHeight(itemW));
+            double finalY = snapPositionY(itemY);
             Double startY = fromY.get(item);
-            item.getProperties().put(FINAL_Y_KEY, itemY);
-            item.resizeRelocate(x, startY != null ? lerp(startY, itemY, p) : itemY, itemW, itemHeight);
-            itemY += itemHeight + spacing;
+            item.getProperties().put(FINAL_Y_KEY, finalY);
+            item.resizeRelocate(x, startY != null ? lerp(startY, finalY, p) : finalY, itemW, itemHeight);
+            itemY += itemHeight;
         }
 
         if (!rail.isManaged() && fromWidth >= 0.0) {

@@ -20,6 +20,7 @@ package io.github.palexdev.mfxcomponents.controls;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.Supplier;
 
@@ -56,6 +57,7 @@ import javafx.css.Styleable;
 import javafx.css.StyleablePropertyFactory;
 import javafx.geometry.VPos;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
@@ -93,6 +95,10 @@ import static java.util.Optional.ofNullable;
 /// The items are stacked below the header, with [#headerGapProperty()] between the two and [#spacingProperty()]
 /// between items. The [#alignmentProperty()] decides where the column of items goes in the remaining height.
 ///
+/// An item can override the space before it with [#setGapBefore(MFXNavigationRailItem, Double)]. A negative value,
+/// such as [#FILL_SPACE], makes that space take all the free height, which pushes the item and the ones after it to the
+/// bottom of the rail, as for a Settings destination. When several items do this, they split the free height equally.
+///
 /// #### Modal
 ///
 /// A standard rail is part of the layout: when it expands, it pushes the content next to it. A modal rail instead keeps
@@ -103,6 +109,11 @@ public class MFXNavigationRail extends MFXControl {
     //================================================================================
     // Properties
     //================================================================================
+
+    /// Value for [#setGapBefore(MFXNavigationRailItem, Double)] that makes the space before an item take all the free
+    /// height of the rail. Any negative value has the same effect.
+    public static final double FILL_SPACE = -1.0;
+    private static final String ITEM_GAP_KEY = "mfx-nav-rail-item-gap";
 
     private final NodeProperty header = new NodeProperty();
     private final ObservableList<MFXNavigationRailItem> items = FXCollections.observableArrayList();
@@ -261,6 +272,24 @@ public class MFXNavigationRail extends MFXControl {
             });
     }
 
+    /// @return the gap set on the given item with [#setGapBefore(MFXNavigationRailItem, Double)], or `null` if there is
+    /// none
+    public static Double getGapBefore(MFXNavigationRailItem item) {
+        return item.hasProperties() ? (Double) item.getProperties().get(ITEM_GAP_KEY) : null;
+    }
+
+    /// Sets the space between the given item and the one before it, in place of [#spacingProperty()]. With a negative
+    /// value, see [#FILL_SPACE], the space grows to take all the free height, and is never smaller than
+    /// [#spacingProperty()]. If several items do this, they split the free height equally. `null` removes the override.
+    ///
+    /// It has no effect on the first item.
+    public static void setGapBefore(MFXNavigationRailItem item, Double spacing) {
+        Double curr = getGapBefore(item);
+        if (Objects.equals(curr, spacing)) return;
+        item.getProperties().put(ITEM_GAP_KEY, spacing);
+        ofNullable(item.getParent()).ifPresent(Parent::requestLayout);
+    }
+
     //================================================================================
     // Overridden Methods
     //================================================================================
@@ -319,6 +348,9 @@ public class MFXNavigationRail extends MFXControl {
     /// Specifies where the items are placed vertically: below the header with [VPos#TOP], the default, at the bottom with
     /// [VPos#BOTTOM]. With [VPos#CENTER] the items are centered on the whole height of the rail, header included, as long
     /// as they don't overlap it.
+    ///
+    /// When an item's gap takes the free height, see [#setGapBefore(MFXNavigationRailItem, Double)], no height is left
+    /// for the alignment and this has no effect.
     ///
     /// Can be set from CSS via the property: '-mfx-items-align'.
     public StyleableObjectProperty<VPos> alignmentProperty() {
