@@ -21,6 +21,7 @@
 @use '../base/motion' as motion;
 @use '../base/states' as states;
 @use 'layers' as *;
+@use 'badges' as *;
 
 @mixin MaterialNavigationRails() {
   .mfx-nav-rail {
@@ -67,7 +68,7 @@
 
     > .indicator {
       -fx-background-color  : -md-sys-color-secondary-container;
-      -fx-background-radius : 999px;
+      -fx-background-radius : shapes.full();
       -fx-pref-width        : 56px;
       -fx-pref-height       : 32px;
       -fx-scale-x           : 0.0;
@@ -79,7 +80,7 @@
 
     > .surface {
       -fx-background-color  : -md-sys-color-on-surface;
-      -fx-background-radius : 999px;
+      -fx-background-radius : shapes.full();
     }
 
     > .surface-ripple {
@@ -90,6 +91,10 @@
       -mfx-size       : 24px;
       -mfx-color      : -md-sys-color-on-surface-variant;
       -fx-text-motion : animated;
+    }
+
+    > .mfx-badge {
+      @include Badge();
     }
 
     &:hover, &:focus-visible, &:pressed {
@@ -114,8 +119,8 @@
     }
 
     &:focus-visible > .indicator {
-      @include FocusRing($insets: -2px -4px, $at-root : false);
-      -fx-border-radius    : 999px;
+      @include FocusRing($insets : -2px -4px, $at-root : false);
+      -fx-border-radius    : shapes.full();
       -fx-background-color : transparent;
       -fx-scale-x          : 1.0;
       -fx-opacity          : 1.0;

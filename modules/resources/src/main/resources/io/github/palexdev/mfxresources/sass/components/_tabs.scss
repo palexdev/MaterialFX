@@ -19,6 +19,7 @@
 @use '../base/typography' as *;
 @use '../base/states' as states;
 @use 'layers' as *;
+@use 'badges' as *;
 
 @mixin MaterialTabs() {
   .mfx-tab-bar {
@@ -86,6 +87,10 @@
 
     > .surface-ripple {
       -mfx-ripple-color : -md-sys-color-primary;
+    }
+
+    > .mfx-badge {
+      @include Badge();
     }
 
     &:hover, &:focus-visible, &:pressed {
