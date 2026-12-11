@@ -110,25 +110,25 @@
 
 ### ⬜ Components - Navigation
 
-- 🟨 Navigation Rail
+- ✅ Navigation Rail
   - [x] Items, active indicator, header slot
   - [x] Collapsed and expanded, animated
   - [x] Keyboard navigation
   - [x] CSS
   - [x] Modal variant
-  - [ ] Badges
+  - [x] Badges
   - [x] Narrow (80px) variant
   - [x] Focus ring
 
 - 🟥 Navigation Bar
 
-- 🟨 Tabs
+- ✅ Tabs
   - [x] Variants: primary and secondary
   - [x] Fixed and scrollable
   - [x] Icons beside or above the text
   - [x] Animated active indicator
   - [x] Scroll buttons, mouse wheel, selected tab centered
-  - [ ] Badges
+  - [x] Badges
   - [x] Focus ring
   - [x] CSS
 
@@ -152,7 +152,10 @@
 
 ### ⬜ Components - Communication
 
-- 🟥 Badges
+- ✅ Badges
+  - [x] Small and large
+  - [x] On navigation rail items and tabs
+  - [x] CSS
 
 - 🟥 Dialogs
 
