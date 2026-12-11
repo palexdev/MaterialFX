@@ -64,15 +64,16 @@ public class VariantsHandler<S extends Styleable & WithVariants> {
         batchUpdate = true;
         Set<String> tmp = new LinkedHashSet<>(styleable.getStyleClass());
         for (E variant : variants) {
-            setVariant(variant);
+            Variant old;
+            if ((old = setVariant(variant)) != null) tmp.remove(old.variantStyleClass());
             tmp.add(variant.variantStyleClass());
         }
         styleable.getStyleClass().setAll(tmp);
         batchUpdate = false;
     }
 
-    public <E extends Enum<?> & Variant> void setVariant(E variant) {
-        variantsMap.put(variant.getClass(), variant);
+    public <E extends Enum<?> & Variant> Variant setVariant(E variant) {
+        return variantsMap.put(variant.getClass(), variant);
     }
 
     public <E extends Enum<?> & Variant> void unsetVariant(Class<E> klass) {
