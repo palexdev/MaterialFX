@@ -31,6 +31,7 @@
 @use 'searchbars' as *;
 @use 'splitbuttons' as *;
 @use 'switches' as *;
+@use 'tabs' as *;
 @use 'textfields' as *;
 
 @mixin MaterialComponents() {
@@ -50,5 +51,6 @@
   @include MaterialSearchBars();
   @include MaterialSplitButtons();
   @include MaterialSwitches();
+  @include MaterialTabs();
   @include MaterialTextFields();
 }

@@ -563,6 +563,24 @@
   }
 }
 
+@mixin MaterialTabsMotion() {
+  .mfx-tab {
+    transition : motion.transition(-fx-text-fill, motion.expressive-fast-effects());
+
+    > .label > .mfx-font-icon {
+      transition : motion.transition(-mfx-color, motion.expressive-fast-effects());
+    }
+
+    &:selected {
+      transition : motion.transition(-fx-text-fill, motion.expressive-default-effects());
+
+      > .label > .mfx-font-icon {
+        transition : motion.transition(-mfx-color, motion.expressive-default-effects());
+      }
+    }
+  }
+}
+
 @mixin MaterialTextFieldsMotion() {
   .mfx-text-field {
     > .outline {

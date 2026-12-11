@@ -1,0 +1,124 @@
+/*
+ * Copyright (C) 2026 Parisi Alessandro - alessandro.parisi406@gmail.com
+ * This file is part of MaterialFX (https://github.com/palexdev/MaterialFX)
+ *
+ * MaterialFX is free software: you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public License
+ * as published by the Free Software Foundation; either version 3 of the License,
+ * or (at your option) any later version.
+ *
+ * MaterialFX is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public License
+ * along with MaterialFX. If not, see <http://www.gnu.org/licenses/>.
+ */
+
+@use '../base/typography' as *;
+@use '../base/states' as states;
+@use 'layers' as *;
+
+@mixin MaterialTabs() {
+  .mfx-tab-bar {
+    -fx-background-color : -md-sys-color-surface;
+    -fx-border-color     : -md-sys-color-outline-variant;
+    -fx-border-width     : 0px 0px 1px 0px;
+
+    > Group > .indicator {
+      -fx-background-color  : -md-sys-color-primary;
+      -fx-background-radius : 3px 3px 0px 0px;
+      -fx-min-width         : 24px;
+      -fx-pref-height       : 3px;
+    }
+
+    &:scrollable > Group > .mfx-tab {
+      -fx-min-width : 90px;
+    }
+
+    &.secondary {
+      -mfx-indicator-fits-content : false;
+
+      > Group > .indicator {
+        -fx-background-radius : 0px;
+        -fx-pref-height       : 2px;
+      }
+
+      > Group > .mfx-tab {
+        > .surface {
+          -fx-background-color : -md-sys-color-on-surface;
+        }
+
+        > .surface-ripple {
+          -mfx-ripple-color : -md-sys-color-on-surface;
+        }
+
+        &:selected {
+          -fx-text-fill : -md-sys-color-on-surface;
+
+          > .label > .mfx-font-icon {
+            -mfx-color : -md-sys-color-on-surface;
+          }
+        }
+      }
+    }
+  }
+
+  .mfx-tab {
+    @include TitleSmall();
+    -fx-alignment        : CENTER;
+    -fx-min-height       : 47px;
+    -fx-padding          : 0px 16px 0px 16px;
+    -fx-graphic-text-gap : 8px;
+    -fx-text-fill        : -md-sys-color-on-surface-variant;
+    -fx-border-radius    : 8px;
+    @include FocusRing($insets: -1px);
+
+    > .label > .mfx-font-icon {
+      -mfx-size  : 24px;
+      -mfx-color : -md-sys-color-on-surface-variant;
+    }
+
+    > .surface {
+      -fx-background-color : -md-sys-color-on-surface;
+    }
+
+    > .surface-ripple {
+      -mfx-ripple-color : -md-sys-color-primary;
+    }
+
+    &:hover, &:focus-visible, &:pressed {
+      -fx-text-fill : -md-sys-color-on-surface;
+
+      > .label > .mfx-font-icon {
+        -mfx-color : -md-sys-color-on-surface;
+      }
+    }
+
+    &:pressed > .surface {
+      -fx-background-color : -md-sys-color-primary;
+    }
+
+    &:selected {
+      -fx-text-fill : -md-sys-color-primary;
+
+      > .label > .mfx-font-icon {
+        -mfx-color : -md-sys-color-primary;
+      }
+
+      > .surface {
+        -fx-background-color : -md-sys-color-primary;
+      }
+    }
+
+    &:top {
+      -fx-min-height       : 63px;
+      -fx-graphic-text-gap : 2px;
+    }
+
+    &:disabled {
+      -fx-opacity : states.disabled-text();
+    }
+  }
+}
