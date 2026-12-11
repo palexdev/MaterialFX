@@ -1729,6 +1729,34 @@
   -fx-text-motion: animated
 }
 
+.mfx-nav-rail-item > .mfx-badge {
+  -fx-background-color: -md-sys-color-error;
+  -fx-background-radius: 999px;
+  -fx-min-width: 8px;
+  -fx-min-height: 8px;
+  -fx-max-height: 8px;
+  -fx-translate-x: 2px;
+  -fx-translate-y: -2px
+}
+
+.mfx-nav-rail-item > .mfx-badge:large {
+  -fx-font-family: "MontSerrat Medium";
+  -fx-font-size: 11px;
+  -fx-line-spacing: 2.591px;
+  -fx-text-fill: -md-sys-color-on-error;
+  -fx-alignment: center;
+  -fx-padding: 0px 4px 0px 4px;
+  -fx-min-width: 16px;
+  -fx-min-height: 16px;
+  -fx-max-height: 16px
+}
+
+.mfx-nav-rail-item > .mfx-badge:large,
+.mfx-nav-rail-item > .mfx-badge:trailing {
+  -fx-translate-x: 0px;
+  -fx-translate-y: 0px
+}
+
 .mfx-nav-rail-item:focus-visible,
 .mfx-nav-rail-item:hover,
 .mfx-nav-rail-item:pressed {
@@ -2475,6 +2503,34 @@
 
 .mfx-tab > .surface-ripple {
   -mfx-ripple-color: -md-sys-color-primary
+}
+
+.mfx-tab > .mfx-badge {
+  -fx-background-color: -md-sys-color-error;
+  -fx-background-radius: 999px;
+  -fx-min-width: 8px;
+  -fx-min-height: 8px;
+  -fx-max-height: 8px;
+  -fx-translate-x: 2px;
+  -fx-translate-y: -2px
+}
+
+.mfx-tab > .mfx-badge:large {
+  -fx-font-family: "MontSerrat Medium";
+  -fx-font-size: 11px;
+  -fx-line-spacing: 2.591px;
+  -fx-text-fill: -md-sys-color-on-error;
+  -fx-alignment: center;
+  -fx-padding: 0px 4px 0px 4px;
+  -fx-min-width: 16px;
+  -fx-min-height: 16px;
+  -fx-max-height: 16px
+}
+
+.mfx-tab > .mfx-badge:large,
+.mfx-tab > .mfx-badge:trailing {
+  -fx-translate-x: 0px;
+  -fx-translate-y: 0px
 }
 
 .mfx-tab:focus-visible,
