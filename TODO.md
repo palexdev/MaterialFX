@@ -122,7 +122,15 @@
 
 - 🟥 Navigation Bar
 
-- 🟥 Tabs
+- 🟨 Tabs
+  - [x] Variants: primary and secondary
+  - [x] Fixed and scrollable
+  - [x] Icons beside or above the text
+  - [x] Animated active indicator
+  - [x] Scroll buttons, mouse wheel, selected tab centered
+  - [ ] Badges
+  - [x] Focus ring
+  - [x] CSS
 
 - 🟥 Top App Bar
 
@@ -170,6 +178,7 @@
 - [x] Theme API
 - [x] Variants API
 - [x] Spring motions
+- [ ] Icon browser in the resources module, `MFXIconBrowser.show()` (?)
 
 - ~~SceneBuilder integration~~
   Officially dropped. I don't care, FXML is bad anyway.
