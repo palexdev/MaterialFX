@@ -18,15 +18,18 @@
 
 package io.github.palexdev.mfxcomponents.skins;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import io.github.palexdev.mfxcomponents.controls.MFXBadge;
 import io.github.palexdev.mfxcomponents.controls.MFXNavigationRail;
 import io.github.palexdev.mfxcomponents.controls.MFXNavigationRail.MFXNavigationRailItem;
 import io.github.palexdev.mfxcomponents.controls.MFXSurface;
 import io.github.palexdev.mfxcore.controls.BoundLabel;
 import io.github.palexdev.mfxcore.controls.MFXSkinBase;
+import io.github.palexdev.mfxcore.utils.fx.PseudoClasses;
 import io.github.palexdev.mfxeffects.animations.Animations;
 import io.github.palexdev.mfxeffects.animations.Animations.KeyFrames;
 import io.github.palexdev.mfxeffects.animations.Animations.TimelineBuilder;
@@ -41,6 +44,7 @@ import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.VPos;
 import javafx.scene.Node;
+import javafx.scene.control.Label;
 import javafx.scene.control.SkinBase;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
@@ -338,7 +342,7 @@ public class MFXNavigationRailSkin extends MFXSkinBase<MFXNavigationRail> {
     /// show the various interaction states, a [MFXRippleGenerator], the icon (the item's graphic) and a [BoundLabel] for
     /// the text, whose graphic binding is removed. The surface and the ripple are resized and positioned exactly like the
     /// indicator, so that the states are shown on the indicator and not on the whole item. The indicator's growth on
-    /// selection is driven entirely by CSS.
+    /// selection is driven entirely by CSS. The badge, when there is one, is the last child.
     ///
     /// #### Layout
     ///
@@ -351,6 +355,14 @@ public class MFXNavigationRailSkin extends MFXSkinBase<MFXNavigationRail> {
     ///
     /// The pref sizes are always the ones of the final layout, see [MFXNavigationRailSkin].
     ///
+    /// #### Badge
+    ///
+    /// The node is built by [MFXBadge#buildNode()] and handled by [#handleBadge()]. It is placed as M3 specifies: at
+    /// the icon's top trailing corner, [MFXBadge#SMALL_OFFSET] or [MFXBadge#LARGE_OFFSET_X] and
+    /// [MFXBadge#LARGE_OFFSET_Y] inside it, and kept within the item's bounds. It doesn't count in the item's size. In
+    /// the expanded layout, the large badge follows the text instead, at [MFXBadge#TEXT_GAP] and centered on it, and
+    /// the indicator wraps it too. Since it moves when the layout changes, it fades out and back in with the text.
+    ///
     /// #### Animation
     ///
     /// When the item's [MFXNavigationRailItem#expandedProperty()] changes, the skin saves the current geometry of the
@@ -360,10 +372,12 @@ public class MFXNavigationRailSkin extends MFXSkinBase<MFXNavigationRail> {
     /// final y stored by the rail in the item's properties, so that it stays fixed on screen and doesn't follow the
     /// item's overshoot.
     public static class MFXNavigationRailItemSkin extends MFXSkinBase<MFXNavigationRailItem> {
+
         private final Region indicator;
         private final MFXSurface surface;
         private final MFXRippleGenerator rg;
         private final BoundLabel label;
+        private Label badge;
 
         private final DoubleProperty layoutProgress = new SimpleDoubleProperty(1.0);
         private Animation animation;
@@ -402,14 +416,36 @@ public class MFXNavigationRailSkin extends MFXSkinBase<MFXNavigationRail> {
             updateChildren();
         }
 
-        /// Updates the children list in the order described by the class docs, adding the icon only if not `null`.
+        /// Updates the children list in the order described by the class docs, adding the icon and the badge only if
+        /// not `null`.
         protected void updateChildren() {
             Node icon = getSkinnable().getGraphic();
-            if (icon != null) {
-                getChildren().setAll(indicator, surface, rg, icon, label);
-            } else {
-                getChildren().setAll(indicator, surface, rg, label);
+            List<Node> children = new ArrayList<>(List.of(indicator, surface, rg));
+            if (icon != null) children.add(icon);
+            children.add(label);
+            if (badge != null) children.add(badge);
+            getChildren().setAll(children);
+        }
+
+        /// Builds, updates or removes the badge node according to the item's badge. A `null` badge, or one with a
+        /// `null` text, removes the node. Otherwise, the node shows the text and the ':large' pseudo state is active
+        /// when the text is not blank.
+        protected void handleBadge() {
+            MFXBadge value = getSkinnable().getBadge();
+            if (value == null || value.text() == null) {
+                if (badge != null) {
+                    getChildren().remove(badge);
+                    badge = null;
+                }
+                return;
             }
+            if (badge == null) {
+                badge = MFXBadge.buildNode();
+                badge.setMouseTransparent(true);
+                getChildren().add(badge);
+            }
+            badge.setText(value.text());
+            PseudoClasses.setOn(badge, "large", !value.text().isBlank());
         }
 
         private void animateLayout() {
@@ -462,12 +498,20 @@ public class MFXNavigationRailSkin extends MFXSkinBase<MFXNavigationRail> {
             double indicatorY = y + (h - indicatorH) / 2.0;
             double iconX = x + snapSpaceX(indicator.snappedLeftInset());
             double labelX = icon != null ? iconX + iconW + gap : iconX;
-            double indicatorW = Math.min(w, labelX + labelW + snapSpaceX(indicator.snappedRightInset()) - x);
+            double labelEnd = labelX + labelW + trailingBadgeWidth();
+            double indicatorW = Math.min(w, labelEnd + snapSpaceX(indicator.snappedRightInset()) - x);
             return new Geometry(
                 x, indicatorY, indicatorW, indicatorH,
                 iconX, indicatorY + (indicatorH - iconH) / 2.0,
                 labelX, indicatorY + (indicatorH - labelH) / 2.0
             );
+        }
+
+        /// @return the space the large badge takes after the text in the expanded layout, its width plus
+        /// [MFXBadge#TEXT_GAP], or 0 when there is no badge or it is small
+        protected double trailingBadgeWidth() {
+            if (badge == null || badge.getText().isBlank()) return 0.0;
+            return MFXBadge.TEXT_GAP + snapSizeX(Math.max(badge.minWidth(-1), badge.prefWidth(-1)));
         }
 
         @Override
@@ -476,6 +520,7 @@ public class MFXNavigationRailSkin extends MFXSkinBase<MFXNavigationRail> {
             listen(
                 observe(this::updateChildren, item.graphicProperty()),
                 observe(this::animateLayout, item.expandedProperty()),
+                observe(this::handleBadge, item.badgeProperty()).executeNow(),
                 observe(item::requestLayout, layoutProgress, item.graphicTextGapProperty())
             );
             onInput(
@@ -500,7 +545,7 @@ public class MFXNavigationRailSkin extends MFXSkinBase<MFXNavigationRail> {
             double labelW = snapSizeX(label.prefWidth(-1));
             double target = item.isExpanded()
                 ? snapSpaceX(indicator.snappedLeftInset()) + iconW + (icon != null ? item.getGraphicTextGap() : 0.0) +
-                  labelW + snapSpaceX(indicator.snappedRightInset())
+                  labelW + trailingBadgeWidth() + snapSpaceX(indicator.snappedRightInset())
                 : Math.max(snapSizeX(indicator.prefWidth(-1)), Math.max(iconW, labelW));
             return leftInset + target + rightInset;
         }
@@ -517,7 +562,8 @@ public class MFXNavigationRailSkin extends MFXSkinBase<MFXNavigationRail> {
 
         @Override
         protected void layoutChildren(double x, double y, double w, double h) {
-            Node icon = getSkinnable().getGraphic();
+            MFXNavigationRailItem item = getSkinnable();
+            Node icon = item.getGraphic();
             Geometry to = target(x, y, w, h);
             double p = layoutProgress.get();
             Geometry start = from != null ? from : to;
@@ -535,14 +581,36 @@ public class MFXNavigationRailSkin extends MFXSkinBase<MFXNavigationRail> {
                 icon.relocate(lerp(start.iconX(), to.iconX(), p), lerp(start.iconY(), to.iconY(), p));
             }
             label.autosize();
-            double itemX = getSkinnable().getLayoutX();
-            double itemY = getSkinnable().getLayoutY();
+            double itemX = item.getLayoutX();
+            double itemY = item.getLayoutY();
             boolean atTarget = labelSwapped || from == null;
             double labelX = atTarget ? to.labelX() : start.labelX();
             double labelY = atTarget ? to.labelY() : start.labelY();
-            double finalY = getSkinnable().getProperties().get(FINAL_Y_KEY) instanceof Double d ? d : itemY;
+            double finalY = item.getProperties().get(FINAL_Y_KEY) instanceof Double d ? d : itemY;
             double anchorY = from == null ? itemY : (atTarget ? finalY : startY);
             label.relocate(snapPositionX(itemX + labelX) - itemX, snapPositionY(anchorY + labelY) - itemY);
+
+            if (badge != null) {
+                badge.autosize();
+                boolean large = !badge.getText().isBlank();
+                boolean expandedLayout = atTarget == item.isExpanded();
+                double badgeX;
+                double badgeY;
+                if (large && expandedLayout) {
+                    badgeX = label.getLayoutX() + label.getWidth() + MFXBadge.TEXT_GAP;
+                    badgeY = label.getLayoutY() + (label.getHeight() - badge.getHeight()) / 2.0;
+                } else {
+                    Node anchor = icon != null ? icon : label;
+                    double anchorRight = anchor.getLayoutX() + anchor.getLayoutBounds().getMaxX();
+                    double anchorTop = anchor.getLayoutY() + anchor.getLayoutBounds().getMinY();
+                    double offsetX = large ? MFXBadge.LARGE_OFFSET_X : MFXBadge.SMALL_OFFSET;
+                    double offsetY = large ? MFXBadge.LARGE_OFFSET_Y : MFXBadge.SMALL_OFFSET;
+                    badgeX = Math.min(anchorRight - offsetX, item.getWidth() - badge.getWidth());
+                    badgeY = Math.max(anchorTop + offsetY - badge.getHeight(), 0.0);
+                }
+                badge.setOpacity(large ? label.getOpacity() : 1.0);
+                badge.relocate(snapPositionX(badgeX), snapPositionY(badgeY));
+            }
         }
 
         @Override

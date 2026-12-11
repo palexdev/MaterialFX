@@ -22,6 +22,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
+import io.github.palexdev.mfxcomponents.controls.MFXBadge;
 import io.github.palexdev.mfxcomponents.controls.MFXIconButton;
 import io.github.palexdev.mfxcomponents.controls.MFXTabBar;
 import io.github.palexdev.mfxcomponents.controls.MFXTabBar.MFXTab;
@@ -39,8 +40,11 @@ import javafx.animation.Animation;
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.event.ActionEvent;
+import javafx.geometry.Bounds;
 import javafx.scene.Group;
+import javafx.scene.Node;
 import javafx.scene.control.ContentDisplay;
+import javafx.scene.control.Label;
 import javafx.scene.control.SkinBase;
 import javafx.scene.input.ScrollEvent;
 import javafx.scene.layout.Region;
@@ -405,10 +409,51 @@ public class MFXTabBarSkin extends MFXSkinBase<MFXTabBar> {
     /// give stacked tabs their own height and gap between icon and text. The pref size is the label's pref size plus
     /// the insets, because the computation of [MFXButtonSkin] always puts the icon beside the text, which is wrong for
     /// stacked tabs.
+    ///
+    /// The badge, built by [MFXBadge#buildNode()], is the last child. It sits on the icon, at the offsets of
+    /// [MFXBadge], when the icon is above the text or alone, and when it is small. Otherwise it follows the text at
+    /// [MFXBadge#TEXT_GAP], centered on it, it counts in the pref width, and the text and the badge are centered
+    /// together. In that case the ':trailing' pseudo-class is active on the badge.
     public static class MFXTabSkin extends MFXButtonSkin {
+        private Label badge;
+        private boolean trailingBadge;
 
         public MFXTabSkin(MFXTab tab) {
             super(tab);
+        }
+
+        /// Builds, updates or removes the badge node according to the tab's badge, and decides where it goes, see the
+        /// class docs. A `null` badge, or one with a `null` text, removes the node.
+        protected void handleBadge() {
+            MFXTab tab = (MFXTab) getControl();
+            MFXBadge value = tab.getBadge();
+            if (value == null || value.text() == null) {
+                if (badge != null) {
+                    getChildren().remove(badge);
+                    badge = null;
+                }
+                trailingBadge = false;
+                return;
+            }
+            if (badge == null) {
+                badge = MFXBadge.buildNode();
+                badge.setMouseTransparent(true);
+                getChildren().add(badge);
+            }
+            boolean large = !value.text().isBlank();
+            ContentDisplay cd = tab.getContentDisplay();
+            boolean iconShown = tab.getGraphic() != null && cd != ContentDisplay.TEXT_ONLY;
+            trailingBadge = !iconShown || (large && (cd == ContentDisplay.LEFT || cd == ContentDisplay.RIGHT));
+            badge.setText(value.text());
+            PseudoClasses.setOn(badge, "large", large);
+            PseudoClasses.setOn(badge, "trailing", trailingBadge);
+        }
+
+        /// @return the space the badge takes after the text, its width plus [MFXBadge#TEXT_GAP], or 0 when there is no
+        /// badge or it sits on the icon
+        protected double trailingBadgeWidth() {
+            if (badge == null || !trailingBadge) return 0.0;
+            return MFXBadge.TEXT_GAP + snapSizeX(Math.max(badge.minWidth(-1), badge.prefWidth(-1)));
         }
 
         @Override
@@ -418,18 +463,44 @@ public class MFXTabBarSkin extends MFXSkinBase<MFXTabBar> {
             listen(
                 onInvalidated(tab.contentDisplayProperty())
                     .then(cd -> PseudoClasses.setOn(tab, "top", cd == ContentDisplay.TOP))
+                    .executeNow(),
+                observe(this::handleBadge, tab.badgeProperty(), tab.contentDisplayProperty(), tab.graphicProperty())
                     .executeNow()
             );
         }
 
         @Override
         protected double computePrefWidth(double height, double topInset, double rightInset, double bottomInset, double leftInset) {
-            return leftInset + snapSizeX(label.prefWidth(-1)) + rightInset;
+            return leftInset + snapSizeX(label.prefWidth(-1)) + trailingBadgeWidth() + rightInset;
         }
 
         @Override
         protected double computePrefHeight(double width, double topInset, double rightInset, double bottomInset, double leftInset) {
             return topInset + snapSizeY(label.prefHeight(-1)) + bottomInset;
+        }
+
+        @Override
+        protected void layoutChildren(double x, double y, double w, double h) {
+            super.layoutChildren(x, y, w - trailingBadgeWidth(), h);
+            if (badge != null) {
+                badge.autosize();
+                double badgeX;
+                double badgeY;
+                if (trailingBadge) {
+                    badgeX = label.getLayoutX() + label.getWidth() + MFXBadge.TEXT_GAP;
+                    badgeY = label.getLayoutY() + (label.getHeight() - badge.getHeight()) / 2.0;
+                } else {
+                    label.layout();
+                    Node icon = getControl().getGraphic();
+                    Bounds iconBounds = label.localToParent(icon.localToParent(icon.getLayoutBounds()));
+                    boolean large = !badge.getText().isBlank();
+                    double offsetX = large ? MFXBadge.LARGE_OFFSET_X : MFXBadge.SMALL_OFFSET;
+                    double offsetY = large ? MFXBadge.LARGE_OFFSET_Y : MFXBadge.SMALL_OFFSET;
+                    badgeX = Math.min(iconBounds.getMaxX() - offsetX, getControl().getWidth() - badge.getWidth());
+                    badgeY = Math.max(iconBounds.getMinY() + offsetY - badge.getHeight(), 0.0);
+                }
+                badge.relocate(snapPositionX(badgeX), snapPositionY(badgeY));
+            }
         }
     }
 }

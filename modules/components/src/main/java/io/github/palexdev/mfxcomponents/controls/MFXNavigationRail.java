@@ -47,7 +47,9 @@ import javafx.animation.Timeline;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.ObjectBinding;
 import javafx.beans.property.BooleanProperty;
+import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleBooleanProperty;
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
@@ -538,6 +540,7 @@ public class MFXNavigationRail extends MFXControl {
                 PseudoClasses.setOn(MFXNavigationRailItem.this, "expanded", get());
             }
         };
+        private final ObjectProperty<MFXBadge> badge = new SimpleObjectProperty<>();
 
         public MFXNavigationRailItem() {}
 
@@ -575,6 +578,21 @@ public class MFXNavigationRail extends MFXControl {
 
         public void setExpanded(boolean expanded) {
             this.expanded.set(expanded);
+        }
+
+        public MFXBadge getBadge() {
+            return badge.get();
+        }
+
+        /// Specifies the badge shown on the item: [MFXBadge#SMALL] for a dot, [MFXBadge#badge(String)] for a short
+        /// label, `null` or [MFXBadge#NONE] for none. M3 limits the label to four characters, so counts above 999
+        /// should be shown as `999+`. Where the badge goes depends on the layout, see [MFXNavigationRailItemSkin].
+        public ObjectProperty<MFXBadge> badgeProperty() {
+            return badge;
+        }
+
+        public void setBadge(MFXBadge badge) {
+            this.badge.set(badge);
         }
 
         /// Convenience method to set a [MFXFontIcon] with the given name as the icon.

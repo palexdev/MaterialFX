@@ -42,7 +42,9 @@ import io.github.palexdev.mfxresources.icon.MFXFontIcon;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.ObjectBinding;
 import javafx.beans.property.BooleanProperty;
+import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleBooleanProperty;
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
@@ -289,6 +291,8 @@ public class MFXTabBar extends MFXControl implements WithVariants {
     /// against giving icons to only some of the tabs in a bar.
     public static class MFXTab extends MFXToggle {
 
+        private final ObjectProperty<MFXBadge> badge = new SimpleObjectProperty<>();
+
         public MFXTab() {}
 
         public MFXTab(String text) {
@@ -307,6 +311,21 @@ public class MFXTabBar extends MFXControl implements WithVariants {
         @Override
         public List<String> defaultStyleClasses() {
             return styleClasses("mfx-tab");
+        }
+
+        public MFXBadge getBadge() {
+            return badge.get();
+        }
+
+        /// Specifies the badge shown on the tab: [MFXBadge#SMALL] for a dot, [MFXBadge#badge(String)] for a short
+        /// label, `null` or [MFXBadge#NONE] for none. M3 limits the label to four characters, so counts above 999
+        /// should be shown as `999+`. Where the badge goes depends on the content display, see [MFXTabSkin].
+        public ObjectProperty<MFXBadge> badgeProperty() {
+            return badge;
+        }
+
+        public void setBadge(MFXBadge badge) {
+            this.badge.set(badge);
         }
 
         /// Convenience method to set a [MFXFontIcon] with the given name as the icon.
