@@ -134,7 +134,12 @@
 
 - 🟥 Top App Bar
 
-- 🟥 Toolbars
+- ✅ Toolbars
+  - [x] Variants: docked and floating
+  - [x] Horizontal and vertical
+  - [x] Narrow variant
+  - [x] Overflow menu
+  - [x] CSS
 
 ### ⬜ Components - Containment
 
