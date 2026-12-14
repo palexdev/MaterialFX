@@ -18,8 +18,11 @@
 
 package io.github.palexdev.mfxcomponents.variants;
 
+import io.github.palexdev.mfxcomponents.controls.MFXProgressIndicator;
 import io.github.palexdev.mfxcomponents.variants.api.Variant;
 
+/// The variants of [MFXProgressIndicator]. The applied variant adds its name in lowercase to the indicator's style
+/// classes, for example `.linear`, so that the theme can style it.
 public class ProgressIndicatorVariants {
     //================================================================================
     // Constructors
@@ -29,8 +32,14 @@ public class ProgressIndicatorVariants {
     //================================================================================
     // Inner Classes
     //================================================================================
+    /// The shapes of a progress indicator, set through [MFXProgressIndicator#setShape(ShapeVariant)]. Each has its own
+    /// skin, so changing the shape replaces the skin.
     public enum ShapeVariant implements Variant {
+        /// The default, a horizontal bar. It is meant to be stretched by its parent, for example along the edge of a
+        /// container.
         LINEAR,
+
+        /// A ring, for compact spaces or for the center of an empty area.
         CIRCULAR,
         ;
 
@@ -40,6 +49,9 @@ public class ProgressIndicatorVariants {
         }
     }
 
+    /// The thicknesses of a progress indicator, from the thinnest to the thickest, set through
+    /// [MFXProgressIndicator#setSize(SizeVariant)]. The default is [#S]. The height of a linear indicator and the
+    /// diameter of a circular one are computed from the thickness, so this resizes the whole component.
     public enum SizeVariant implements Variant {
         S,
         M,
@@ -52,8 +64,13 @@ public class ProgressIndicatorVariants {
         }
     }
 
+    /// Determines whether the active part of a progress indicator is a wave, set through
+    /// [MFXProgressIndicator#setWave(WaveVariant)]. The track is never wavy.
     public enum WaveVariant implements Variant {
+        /// The default. A straight line or a plain arc, better for small or dense layouts.
         FLAT,
+
+        /// A more expressive alternative, for prominent and longer waits.
         WAVY,
         ;
 

@@ -18,8 +18,12 @@
 
 package io.github.palexdev.mfxcomponents.variants;
 
+import io.github.palexdev.mfxcomponents.controls.MFXFab;
+import io.github.palexdev.mfxcomponents.controls.MFXFabMenu;
 import io.github.palexdev.mfxcomponents.variants.api.Variant;
 
+/// The variants of [MFXFab] and [MFXFabMenu]. The applied variant adds its name in lowercase to the component's style
+/// classes, with hyphens instead of underscores, for example `.tonal-primary`, so that the theme can style it.
 public class FABVariants {
     //================================================================================
     // Constructors
@@ -29,10 +33,19 @@ public class FABVariants {
     //================================================================================
     // Inner Classes
     //================================================================================
+    /// The preset sizes of a [MFXFab], from the smallest to the largest, set through [MFXFab#setSize(SizeVariant)]. The
+    /// default is [#S].
     public enum SizeVariant implements Variant {
+        /// The old small FAB. M3 Expressive deprecated it, so prefer the other sizes.
         XS,
+
+        /// The default, the standard size of the specs.
         S,
+
+        /// The size recommended by the specs for most cases.
         M,
+
+        /// The largest, for actions that need even more emphasis.
         L,
         ;
 
@@ -42,12 +55,29 @@ public class FABVariants {
         }
     }
 
+    /// The color styles of a [MFXFab], set through [MFXFab#setStyle(StyleVariant)]. The tonal ones use the container
+    /// colors of the scheme and are softer, the others use the solid colors and have more contrast with the rest of the
+    /// UI.
+    ///
+    /// [MFXFabMenu] accepts only [#PRIMARY], [#SECONDARY] and [#TERTIARY], and converts the tonal ones to them. It uses
+    /// the tonal styles by itself, for its buttons and for the entry FAB while the menu is closed.
     public enum StyleVariant implements Variant {
+        /// Uses the primary color. The default for [MFXFabMenu].
         PRIMARY,
+
+        /// Uses the secondary color.
         SECONDARY,
+
+        /// Uses the tertiary color.
         TERTIARY,
+
+        /// Uses the primary container color. The default for [MFXFab].
         TONAL_PRIMARY,
+
+        /// Uses the secondary container color.
         TONAL_SECONDARY,
+
+        /// Uses the tertiary container color.
         TONAL_TERTIARY,
         ;
 

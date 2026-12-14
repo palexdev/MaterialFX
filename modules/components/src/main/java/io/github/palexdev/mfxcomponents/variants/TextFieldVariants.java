@@ -18,10 +18,19 @@
 
 package io.github.palexdev.mfxcomponents.variants;
 
+import io.github.palexdev.mfxcomponents.controls.MFXTextField;
 import io.github.palexdev.mfxcomponents.variants.api.Variant;
 
+/// The variants of [MFXTextField], set through [MFXTextField#setStyle(TextFieldVariants)]. The applied variant adds its
+/// name in lowercase to the field's style classes, for example `.outlined`, so that the theme can style it.
 public enum TextFieldVariants implements Variant {
+    /// The default, applied by [MFXTextField#defaultVariants()]. The container has a background and a line at the
+    /// bottom, and the label floats inside it, above the text. It has more emphasis, so it stands out when surrounded
+    /// by other content.
     FILLED,
+
+    /// The container has no background, and a border on all sides. The label floats on the top border, which is cut to
+    /// make room for it. It has less emphasis, which keeps the layout lighter in forms with many fields.
     OUTLINED;
 
     @Override
