@@ -16,8 +16,14 @@
  * along with MaterialFX. If not, see <http://www.gnu.org/licenses/>.
  */
 
-@use 'popups/menus' as *;
+@use 'base' as *;
+@use 'filled' as *;
+@use 'outlined' as *;
+@use 'tonal' as *;
 
-@mixin MaterialPopups() {
-  @include MaterialMenus();
+@mixin MaterialIconButtons {
+  @include MaterialIconButtonsBase();
+  @include MaterialIconButtonsFilled();
+  @include MaterialIconButtonsOutlined();
+  @include MaterialIconButtonsTonal();
 }

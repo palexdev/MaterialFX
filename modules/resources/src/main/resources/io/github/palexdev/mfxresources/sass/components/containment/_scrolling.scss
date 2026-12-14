@@ -16,8 +16,8 @@
  * along with MaterialFX. If not, see <http://www.gnu.org/licenses/>.
  */
 
-@use '../base/typography' as *;
-@use '../base/shapes' as shapes;
+@use '../../base/typography' as *;
+@use '../../base/shapes' as shapes;
 
 @mixin MaterialScrolling() {
   @include ScrollPanes();

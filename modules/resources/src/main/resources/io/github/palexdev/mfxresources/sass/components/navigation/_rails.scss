@@ -16,7 +16,7 @@
  * along with MaterialFX. If not, see <http://www.gnu.org/licenses/>.
  */
 
-@use '../base/shapes' as shapes;
+@use '../../base/shapes' as shapes;
 
 @mixin MaterialNavigationRails() {
   .mfx-nav-rail {

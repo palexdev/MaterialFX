@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2025 Parisi Alessandro - alessandro.parisi406@gmail.com
+ * Copyright (C) 2026 Parisi Alessandro - alessandro.parisi406@gmail.com
  * This file is part of MaterialFX (https://github.com/palexdev/MaterialFX)
  *
  * MaterialFX is free software: you can redistribute it and/or
@@ -16,30 +16,26 @@
  * along with MaterialFX. If not, see <http://www.gnu.org/licenses/>.
  */
 
-@use '../base/typography' as *;
-@use '../base/shapes' as shapes;
+@use '../../base/typography' as *;
 
-@mixin Badge() {
-  -fx-background-color  : -md-sys-color-error;
-  -fx-background-radius : shapes.full();
-  -fx-min-width         : 8px;
-  -fx-min-height        : 8px;
-  -fx-max-height        : 8px;
-  -fx-translate-x       : 2px;
-  -fx-translate-y       : -2px;
+@mixin MaterialNavigationBars() {
+  .mfx-nav-bar {
+    -fx-background-color : -md-sys-color-surface-container;
+    -fx-min-height       : 64px;
 
-  &:large {
-    @include LabelSmall();
-    -fx-text-fill  : -md-sys-color-on-error;
-    -fx-alignment  : center;
-    -fx-padding    : 0px 4px 0px 4px;
-    -fx-min-width  : 16px;
-    -fx-min-height : 16px;
-    -fx-max-height : 16px;
-  }
+    > .mfx-nav-item {
+      -fx-alignment : center;
+      -fx-padding   : 6px 0px 6px 0px;
 
-  &:large, &:trailing {
-    -fx-translate-x : 0px;
-    -fx-translate-y : 0px;
+      &:expanded {
+        @include LabelMedium();
+        -fx-padding          : 0px;
+        -fx-graphic-text-gap : 4px;
+
+        > .indicator {
+          -fx-pref-height : 40px;
+        }
+      }
+    }
   }
 }

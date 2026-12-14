@@ -16,26 +16,26 @@
  * along with MaterialFX. If not, see <http://www.gnu.org/licenses/>.
  */
 
-@use 'buttons' as *;
-@use 'buttons-group' as *;
-@use 'checkboxes' as *;
-@use 'fabs' as *;
-@use 'fabs-menu' as *;
-@use 'iconbuttons' as *;
-@use 'layers' as *;
-@use 'navbars' as *;
-@use 'navitems' as *;
-@use 'navrails' as *;
-@use 'popups' as *;
-@use 'progress-indicators' as *;
-@use 'radiobuttons' as *;
-@use 'scrolling-misc' as *;
-@use 'searchbars' as *;
-@use 'splitbuttons' as *;
-@use 'switches' as *;
-@use 'tabs' as *;
-@use 'textfields' as *;
-@use 'toolbars' as *;
+@use '../base/layers' as *;
+@use 'buttons/button' as *;
+@use 'buttons/fab' as *;
+@use 'buttons/fab/menu' as *;
+@use 'buttons/group' as *;
+@use 'buttons/icon-button' as *;
+@use 'buttons/split' as *;
+@use 'communication/menus' as *;
+@use 'communication/progress-indicators' as *;
+@use 'containment/scrolling' as *;
+@use 'navigation/bars' as *;
+@use 'navigation/items' as *;
+@use 'navigation/rails' as *;
+@use 'navigation/tabs' as *;
+@use 'navigation/toolbars' as *;
+@use 'selection/checkboxes' as *;
+@use 'selection/radiobuttons' as *;
+@use 'selection/switches' as *;
+@use 'text/searchbars' as *;
+@use 'text/textfields' as *;
 
 @mixin MaterialComponents() {
   @include Surfaces();
@@ -50,7 +50,7 @@
   @include MaterialNavigationItems();
   @include MaterialNavigationBars();
   @include MaterialNavigationRails();
-  @include MaterialPopups();
+  @include MaterialMenus();
   @include MaterialProgressIndicators();
   @include MaterialRadioButtons();
   @include MaterialSearchBars();

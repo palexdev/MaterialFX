@@ -16,8 +16,14 @@
  * along with MaterialFX. If not, see <http://www.gnu.org/licenses/>.
  */
 
-@use 'menus' as *;
+@use 'base' as *;
+@use 'primary' as *;
+@use 'secondary' as *;
+@use 'tertiary' as *;
 
-@mixin MaterialPopups() {
-  @include MaterialMenus();
+@mixin MaterialFloatingActionButtons() {
+  @include MaterialFloatingActionButtonsBase();
+  @include MaterialFloatingActionButtonsPrimary();
+  @include MaterialFloatingActionButtonsSecondary();
+  @include MaterialFloatingActionButtonsTertiary();
 }

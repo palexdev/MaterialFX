@@ -16,14 +16,30 @@
  * along with MaterialFX. If not, see <http://www.gnu.org/licenses/>.
  */
 
-@use 'fabs/base' as *;
-@use 'fabs/primary' as *;
-@use 'fabs/secondary' as *;
-@use 'fabs/tertiary' as *;
+@use '../../base/typography' as *;
+@use '../../base/shapes' as shapes;
 
-@mixin MaterialFloatingActionButtons() {
-  @include MaterialFloatingActionButtonsBase();
-  @include MaterialFloatingActionButtonsPrimary();
-  @include MaterialFloatingActionButtonsSecondary();
-  @include MaterialFloatingActionButtonsTertiary();
+@mixin Badge() {
+  -fx-background-color  : -md-sys-color-error;
+  -fx-background-radius : shapes.full();
+  -fx-min-width         : 8px;
+  -fx-min-height        : 8px;
+  -fx-max-height        : 8px;
+  -fx-translate-x       : 2px;
+  -fx-translate-y       : -2px;
+
+  &:large {
+    @include LabelSmall();
+    -fx-text-fill  : -md-sys-color-on-error;
+    -fx-alignment  : center;
+    -fx-padding    : 0px 4px 0px 4px;
+    -fx-min-width  : 16px;
+    -fx-min-height : 16px;
+    -fx-max-height : 16px;
+  }
+
+  &:large, &:trailing {
+    -fx-translate-x : 0px;
+    -fx-translate-y : 0px;
+  }
 }

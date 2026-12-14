@@ -16,12 +16,12 @@
  * along with MaterialFX. If not, see <http://www.gnu.org/licenses/>.
  */
 
-@use '../base/typography' as *;
-@use '../base/shapes' as shapes;
-@use '../base/motion' as motion;
-@use '../base/states' as states;
-@use 'layers' as *;
-@use 'badges' as *;
+@use '../../base/typography' as *;
+@use '../../base/shapes' as shapes;
+@use '../../base/motion' as motion;
+@use '../../base/states' as states;
+@use '../../base/layers' as *;
+@use '../communication/badges' as *;
 
 @mixin MaterialNavigationItems() {
   .mfx-nav-item {

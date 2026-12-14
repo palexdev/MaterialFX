@@ -16,10 +16,10 @@
  * along with MaterialFX. If not, see <http://www.gnu.org/licenses/>.
  */
 
-@use '../base/typography' as *;
-@use '../base/motion' as motion;
-@use '../base/states' as states;
-@use 'layers' as *;
+@use '../../base/typography' as *;
+@use '../../base/motion' as motion;
+@use '../../base/states' as states;
+@use '../../base/layers' as *;
 
 // TODO maybe we could extract it as a util
 @mixin Square($w, $h: $w) {

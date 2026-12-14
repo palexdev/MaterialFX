@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 Parisi Alessandro - alessandro.parisi406@gmail.com
+ * Copyright (C) 2025 Parisi Alessandro - alessandro.parisi406@gmail.com
  * This file is part of MaterialFX (https://github.com/palexdev/MaterialFX)
  *
  * MaterialFX is free software: you can redistribute it and/or
@@ -16,26 +16,18 @@
  * along with MaterialFX. If not, see <http://www.gnu.org/licenses/>.
  */
 
-@use '../base/typography' as *;
+@use 'base' as *;
+@use 'elevated' as *;
+@use 'filled' as *;
+@use 'outlined' as *;
+@use 'text' as *;
+@use 'tonal' as *;
 
-@mixin MaterialNavigationBars() {
-  .mfx-nav-bar {
-    -fx-background-color : -md-sys-color-surface-container;
-    -fx-min-height       : 64px;
-
-    > .mfx-nav-item {
-      -fx-alignment : center;
-      -fx-padding   : 6px 0px 6px 0px;
-
-      &:expanded {
-        @include LabelMedium();
-        -fx-padding          : 0px;
-        -fx-graphic-text-gap : 4px;
-
-        > .indicator {
-          -fx-pref-height : 40px;
-        }
-      }
-    }
-  }
+@mixin MaterialButtons() {
+  @include MaterialButtonsBase();
+  @include MaterialButtonsElevated();
+  @include MaterialButtonsFilled();
+  @include MaterialButtonsOutlined();
+  @include MaterialButtonsText();
+  @include MaterialButtonsTonal();
 }

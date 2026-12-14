@@ -16,9 +16,9 @@
  * along with MaterialFX. If not, see <http://www.gnu.org/licenses/>.
  */
 
-@use '../../base/typography' as *;
-@use '../../base/shapes' as shapes;
-@use '../layers' as *;
+@use '../../../base/typography' as *;
+@use '../../../base/shapes' as shapes;
+@use '../../../base/layers' as *;
 
 /*
  * According to the specs, the non-extended FABs do not have padding
