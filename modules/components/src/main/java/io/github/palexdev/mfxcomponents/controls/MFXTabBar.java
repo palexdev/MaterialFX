@@ -18,6 +18,7 @@
 
 package io.github.palexdev.mfxcomponents.controls;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -123,6 +124,7 @@ public class MFXTabBar extends MFXControl implements WithVariants {
             MFXTab selected = selectedTab.getValue();
             int selectedFrom = -1;
             Set<MFXTab> rm = new HashSet<>();
+            List<MFXTab> added = new ArrayList<>();
             while (c.next()) {
                 if (c.wasRemoved()) {
                     rm.addAll(c.getRemoved());
@@ -135,10 +137,11 @@ public class MFXTabBar extends MFXControl implements WithVariants {
                             rm.remove(it);
                             continue;
                         }
-                        it.setSelectionGroup(selectionGroup);
+                        added.add(it);
                     }
                 }
             }
+            selectionGroup.addAll(added);
             if (rm.contains(selected) && !tabs.isEmpty()) {
                 tabs.get(Math.max(selectedFrom - 1, 0)).setSelected(true);
             }
