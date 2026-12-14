@@ -1647,6 +1647,151 @@
   -mfx-ripple-color: -md-sys-color-on-secondary
 }
 
+.mfx-nav-item {
+  -fx-font-family: "MontSerrat Medium";
+  -fx-font-size: 12px;
+  -fx-line-spacing: 1.372px;
+  -fx-padding: 6px 20px 6px 20px;
+  -fx-graphic-text-gap: 4px;
+  -fx-text-fill: -md-sys-color-on-surface-variant
+}
+
+.mfx-nav-item:hover > .surface {
+  -fx-opacity: 8%
+}
+
+.mfx-nav-item:pressed:hover > .surface {
+  -fx-opacity: 10%
+}
+
+.mfx-nav-item:focus-within > .surface,
+.mfx-nav-item:focused > .surface {
+  -fx-opacity: 10%
+}
+
+.mfx-nav-item > .indicator {
+  -fx-background-color: -md-sys-color-secondary-container;
+  -fx-background-radius: 999px;
+  -fx-pref-width: 56px;
+  -fx-pref-height: 32px;
+  -fx-scale-x: 0;
+  -fx-opacity: 0;
+  transition: -fx-scale-x .5s cubic-bezier(.38, 1.21, .22, 1),-fx-opacity .2s cubic-bezier(.34, .8, .34, 1)
+}
+
+.mfx-nav-item > .surface {
+  -fx-background-color: -md-sys-color-on-secondary-container;
+  -fx-background-radius: 999px
+}
+
+.mfx-nav-item > .surface-ripple {
+  -mfx-ripple-color: -md-sys-color-on-secondary-container
+}
+
+.mfx-nav-item > .mfx-font-icon {
+  -mfx-size: 24px;
+  -mfx-color: -md-sys-color-on-surface-variant;
+  -fx-text-motion: animated
+}
+
+.mfx-nav-item > .mfx-badge {
+  -fx-background-color: -md-sys-color-error;
+  -fx-background-radius: 999px;
+  -fx-min-width: 8px;
+  -fx-min-height: 8px;
+  -fx-max-height: 8px;
+  -fx-translate-x: 2px;
+  -fx-translate-y: -2px
+}
+
+.mfx-nav-item > .mfx-badge:large {
+  -fx-font-family: "MontSerrat Medium";
+  -fx-font-size: 11px;
+  -fx-line-spacing: 2.591px;
+  -fx-text-fill: -md-sys-color-on-error;
+  -fx-alignment: center;
+  -fx-padding: 0px 4px 0px 4px;
+  -fx-min-width: 16px;
+  -fx-min-height: 16px;
+  -fx-max-height: 16px
+}
+
+.mfx-nav-item > .mfx-badge:large,
+.mfx-nav-item > .mfx-badge:trailing {
+  -fx-translate-x: 0px;
+  -fx-translate-y: 0px
+}
+
+.mfx-nav-item:selected {
+  -fx-text-fill: -md-sys-color-secondary
+}
+
+.mfx-nav-item:selected > .indicator {
+  -fx-scale-x: 1;
+  -fx-opacity: 1
+}
+
+.mfx-nav-item:selected > .mfx-font-icon {
+  -mfx-color: -md-sys-color-on-secondary-container
+}
+
+.mfx-nav-item:focus-visible > .indicator {
+  -fx-border-color: -md-sys-color-secondary;
+  -fx-border-insets: -2px -4px;
+  -fx-border-width: 3px;
+  -fx-border-radius: 999px;
+  -fx-background-color: transparent;
+  -fx-scale-x: 1;
+  -fx-opacity: 1
+}
+
+.mfx-nav-item:focus-visible:selected > .indicator {
+  -fx-background-color: -md-sys-color-secondary-container
+}
+
+.mfx-nav-item:expanded {
+  -fx-font-family: "MontSerrat Medium";
+  -fx-font-size: 14px;
+  -fx-line-spacing: 2.934px;
+  -fx-padding: 0px 20px 0px 20px;
+  -fx-graphic-text-gap: 8px
+}
+
+.mfx-nav-item:expanded > .indicator {
+  -fx-pref-height: 56px;
+  -fx-padding: 0px 16px 0px 16px
+}
+
+.mfx-nav-item:expanded:selected {
+  -fx-text-fill: -md-sys-color-on-secondary-container
+}
+
+.mfx-nav-item:disabled {
+  -fx-opacity: 38%
+}
+
+.mfx-nav-bar {
+  -fx-background-color: -md-sys-color-surface-container;
+  -fx-min-height: 64px
+}
+
+.mfx-nav-bar > .mfx-nav-item {
+  -fx-alignment: center;
+  -fx-padding: 6px 0px 6px 0px
+}
+
+.mfx-nav-bar > .mfx-nav-item:expanded {
+  -fx-font-family: "MontSerrat Medium";
+  -fx-font-size: 12px;
+  -fx-line-spacing: 1.372px;
+  -fx-padding: 0px;
+  -fx-graphic-text-gap: 4px
+}
+
+.mfx-nav-bar > .mfx-nav-item:expanded > .indicator {
+  -fx-pref-height: 40px
+}
+
 .mfx-nav-rail {
   -fx-background-color: -md-sys-color-surface;
   -fx-padding: 44px 0px 0px 0px;
@@ -1674,143 +1819,12 @@
   -fx-padding: 0px 0px 0px 20px
 }
 
-.mfx-nav-rail.narrow > .mfx-nav-rail-item {
+.mfx-nav-rail.narrow > .mfx-nav-item {
   -fx-padding: 6px 12px 6px 12px
 }
 
-.mfx-nav-rail.narrow > .mfx-nav-rail-item:expanded {
+.mfx-nav-rail.narrow > .mfx-nav-item:expanded {
   -fx-padding: 0px 12px 0px 12px
-}
-
-.mfx-nav-rail-item {
-  -fx-font-family: "MontSerrat Medium";
-  -fx-font-size: 12px;
-  -fx-line-spacing: 1.372px;
-  -fx-padding: 6px 20px 6px 20px;
-  -fx-graphic-text-gap: 4px;
-  -fx-text-fill: -md-sys-color-on-surface-variant
-}
-
-.mfx-nav-rail-item:hover > .surface {
-  -fx-opacity: 8%
-}
-
-.mfx-nav-rail-item:pressed:hover > .surface {
-  -fx-opacity: 10%
-}
-
-.mfx-nav-rail-item:focus-within > .surface,
-.mfx-nav-rail-item:focused > .surface {
-  -fx-opacity: 10%
-}
-
-.mfx-nav-rail-item > .indicator {
-  -fx-background-color: -md-sys-color-secondary-container;
-  -fx-background-radius: 999px;
-  -fx-pref-width: 56px;
-  -fx-pref-height: 32px;
-  -fx-scale-x: 0;
-  -fx-opacity: 0;
-  transition: -fx-scale-x .5s cubic-bezier(.38, 1.21, .22, 1),-fx-opacity .2s cubic-bezier(.34, .8, .34, 1)
-}
-
-.mfx-nav-rail-item > .surface {
-  -fx-background-color: -md-sys-color-on-surface;
-  -fx-background-radius: 999px
-}
-
-.mfx-nav-rail-item > .surface-ripple {
-  -mfx-ripple-color: -md-sys-color-on-surface
-}
-
-.mfx-nav-rail-item > .mfx-font-icon {
-  -mfx-size: 24px;
-  -mfx-color: -md-sys-color-on-surface-variant;
-  -fx-text-motion: animated
-}
-
-.mfx-nav-rail-item > .mfx-badge {
-  -fx-background-color: -md-sys-color-error;
-  -fx-background-radius: 999px;
-  -fx-min-width: 8px;
-  -fx-min-height: 8px;
-  -fx-max-height: 8px;
-  -fx-translate-x: 2px;
-  -fx-translate-y: -2px
-}
-
-.mfx-nav-rail-item > .mfx-badge:large {
-  -fx-font-family: "MontSerrat Medium";
-  -fx-font-size: 11px;
-  -fx-line-spacing: 2.591px;
-  -fx-text-fill: -md-sys-color-on-error;
-  -fx-alignment: center;
-  -fx-padding: 0px 4px 0px 4px;
-  -fx-min-width: 16px;
-  -fx-min-height: 16px;
-  -fx-max-height: 16px
-}
-
-.mfx-nav-rail-item > .mfx-badge:large,
-.mfx-nav-rail-item > .mfx-badge:trailing {
-  -fx-translate-x: 0px;
-  -fx-translate-y: 0px
-}
-
-.mfx-nav-rail-item:focus-visible,
-.mfx-nav-rail-item:hover,
-.mfx-nav-rail-item:pressed {
-  -fx-text-fill: -md-sys-color-on-surface
-}
-
-.mfx-nav-rail-item:focus-visible > .mfx-font-icon,
-.mfx-nav-rail-item:hover > .mfx-font-icon,
-.mfx-nav-rail-item:pressed > .mfx-font-icon {
-  -mfx-color: -md-sys-color-on-surface
-}
-
-.mfx-nav-rail-item:selected {
-  -fx-text-fill: -md-sys-color-on-surface
-}
-
-.mfx-nav-rail-item:selected > .indicator {
-  -fx-scale-x: 1;
-  -fx-opacity: 1
-}
-
-.mfx-nav-rail-item:selected > .mfx-font-icon {
-  -mfx-color: -md-sys-color-on-secondary-container
-}
-
-.mfx-nav-rail-item:focus-visible > .indicator {
-  -fx-border-color: -md-sys-color-secondary;
-  -fx-border-insets: -2px -4px;
-  -fx-border-width: 3px;
-  -fx-border-radius: 999px;
-  -fx-background-color: transparent;
-  -fx-scale-x: 1;
-  -fx-opacity: 1
-}
-
-.mfx-nav-rail-item:focus-visible:selected > .indicator {
-  -fx-background-color: -md-sys-color-secondary-container
-}
-
-.mfx-nav-rail-item:expanded {
-  -fx-font-family: "MontSerrat Medium";
-  -fx-font-size: 14px;
-  -fx-line-spacing: 2.934px;
-  -fx-padding: 0px 20px 0px 20px;
-  -fx-graphic-text-gap: 8px
-}
-
-.mfx-nav-rail-item:expanded > .indicator {
-  -fx-pref-height: 56px;
-  -fx-padding: 0px 16px 0px 16px
-}
-
-.mfx-nav-rail-item:disabled {
-  -fx-opacity: 38%
 }
 
 .mfx-menu {
