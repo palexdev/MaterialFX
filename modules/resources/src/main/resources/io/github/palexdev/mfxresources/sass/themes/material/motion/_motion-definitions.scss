@@ -594,3 +594,11 @@
     }
   }
 }
+
+@mixin MaterialToolbarsMotion() {
+  .mfx-toolbar > .mfx-icon-button {
+    transition :
+      motion.transition(-fx-background-color, (0ms, linear)),
+      motion.transition(-fx-background-radius, motion.expressive-fast-spatial());
+  }
+}

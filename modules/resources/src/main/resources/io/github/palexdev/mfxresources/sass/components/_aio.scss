@@ -33,6 +33,7 @@
 @use 'switches' as *;
 @use 'tabs' as *;
 @use 'textfields' as *;
+@use 'toolbars' as *;
 
 @mixin MaterialComponents() {
   @include Surfaces();
@@ -53,4 +54,5 @@
   @include MaterialSwitches();
   @include MaterialTabs();
   @include MaterialTextFields();
+  @include MaterialToolbars();
 }
