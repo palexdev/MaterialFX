@@ -1,3 +1,34 @@
+## 25.1.0-EA7 - 14/12/2026 - 5516fe96
+
+### Features
+
+- [`9c423026`](https://github.com/palexdev/MaterialFX/commit/9c423026) Add MFXNavigationBar
+- [`c6ddf283`](https://github.com/palexdev/MaterialFX/commit/c6ddf283) Add MFXToolbar
+- [`3ee9e87e`](https://github.com/palexdev/MaterialFX/commit/3ee9e87e) Add badges to MFXNavigationRail and MFXTabBar
+- [`ca00b11a`](https://github.com/palexdev/MaterialFX/commit/ca00b11a) Add MFXBadge
+- [`48d243a7`](https://github.com/palexdev/MaterialFX/commit/48d243a7) MFXNavigationRail: add setGapBefore, per-item gaps that can fill the free height
+- [`48a9dc79`](https://github.com/palexdev/MaterialFX/commit/48a9dc79) Add MFXTabBar
+
+### Bug Fixes
+
+- [`ed497bd3`](https://github.com/palexdev/MaterialFX/commit/ed497bd3) MFXTabBar: keep the tab already selected when adding tabs
+- [`4ac97ca1`](https://github.com/palexdev/MaterialFX/commit/4ac97ca1) VariantsHandler: setVariants removes the style class of a replaced variant
+- [`8fe3805a`](https://github.com/palexdev/MaterialFX/commit/8fe3805a) MFXSearchBarSkin: Enter shows the popup again after Escape or a click outside
+
+### Refactoring
+
+- [`2bb2e302`](https://github.com/palexdev/MaterialFX/commit/2bb2e302) MFXNavigationRail: add selectedIndexProperty, select the neighbor of a removed selected item
+
+### Documentation
+
+- [`226ac8a4`](https://github.com/palexdev/MaterialFX/commit/226ac8a4) Document the variants of buttons, FABs, progress indicators and text fields
+
+### Tests
+
+- [`012b9570`](https://github.com/palexdev/MaterialFX/commit/012b9570) Add MFXNavigationRailLayoutTest
+
+
+
 ## 25.1.0-EA6 - 09/12/2026 - 6f921fca
 
 ### Features

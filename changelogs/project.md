@@ -1,3 +1,14 @@
+## Project - 5516fe96
+
+- 14/12/2026 [`4d757efb`](https://github.com/palexdev/MaterialFX/commit/4d757efb) Update TODO.md
+- 14/12/2026 [`59e64e04`](https://github.com/palexdev/MaterialFX/commit/59e64e04) Update TODO.md
+- 14/12/2026 [`7a10863a`](https://github.com/palexdev/MaterialFX/commit/7a10863a) Update TODO.md
+- 11/12/2026 [`e521a99f`](https://github.com/palexdev/MaterialFX/commit/e521a99f) Update TODO.md
+- 11/12/2026 [`b83d06cf`](https://github.com/palexdev/MaterialFX/commit/b83d06cf) Update TODO.md
+- 09/12/2026 [`10bf3d86`](https://github.com/palexdev/MaterialFX/commit/10bf3d86) CI: install the CSS tools, release from the branch tip
+
+
+
 ## Project - 6f921fca
 
 - 09/12/2026 [`8a2b1a16`](https://github.com/palexdev/MaterialFX/commit/8a2b1a16) Update TODO.md

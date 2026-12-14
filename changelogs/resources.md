@@ -1,3 +1,28 @@
+## 25.5.0 - 14/12/2026 - 5516fe96
+
+### Refactoring
+
+- [`0f341596`](https://github.com/palexdev/MaterialFX/commit/0f341596) Organize the components SCSS by category
+
+### Style
+
+- [`9d4a3953`](https://github.com/palexdev/MaterialFX/commit/9d4a3953) Update compiled CSS
+- [`3899ae8f`](https://github.com/palexdev/MaterialFX/commit/3899ae8f) Navigation bar styles, Expressive colors for the navigation rail
+- [`ccebe918`](https://github.com/palexdev/MaterialFX/commit/ccebe918) Update compiled CSS
+- [`c4d6774d`](https://github.com/palexdev/MaterialFX/commit/c4d6774d) Toolbars styles and motion
+- [`28ef72be`](https://github.com/palexdev/MaterialFX/commit/28ef72be) Update compiled CSS
+- [`f4270628`](https://github.com/palexdev/MaterialFX/commit/f4270628) Badge styles for navigation rails and tabs
+- [`af5ac11e`](https://github.com/palexdev/MaterialFX/commit/af5ac11e) Update compiled CSS
+- [`3e27d6b0`](https://github.com/palexdev/MaterialFX/commit/3e27d6b0) Tabs styles and motion
+- [`9ccc5556`](https://github.com/palexdev/MaterialFX/commit/9ccc5556) Update compiled CSS
+- [`7c49c5f3`](https://github.com/palexdev/MaterialFX/commit/7c49c5f3) Search bar popup: no scroll pane padding, transparent list
+
+### Misc
+
+- [`55d46e71`](https://github.com/palexdev/MaterialFX/commit/55d46e71) processCSS runs after compileSass
+
+
+
 ## 25.4.0 - 09/12/2026 - 6f921fca
 
 ### Features
