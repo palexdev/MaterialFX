@@ -575,3 +575,7 @@
 .mfx-text-field > .floating-text {
   transition: -fx-fill 150ms cubic-bezier(.31, .94, .34, 1)
 }
+
+.mfx-toolbar > .mfx-icon-button {
+  transition: -fx-background-color linear,-fx-background-radius 350ms cubic-bezier(.42, 1.67, .21, .9)
+}

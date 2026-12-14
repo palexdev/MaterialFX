@@ -2715,3 +2715,46 @@
   -fx-border-color: -md-sys-color-on-surface;
   -fx-opacity: 12%
 }
+
+.mfx-toolbar {
+  -fx-background-color: -md-sys-color-surface-container
+}
+
+.mfx-toolbar.docked {
+  -fx-max-width: infinity;
+  -fx-padding: 12px 20px 12px 20px;
+  -mfx-spacing: 40px
+}
+
+.mfx-toolbar.docked.narrow {
+  -fx-padding: 8px 16px 8px 16px;
+  -mfx-spacing: 32px
+}
+
+.mfx-toolbar.floating {
+  -fx-background-radius: 999px;
+  -fx-effect: dropshadow(gaussian,rgba(0,0,0,0.2),8,0.16,0,3);
+  -fx-padding: 12px;
+  -mfx-spacing: 12px
+}
+
+.mfx-toolbar.floating.narrow {
+  -fx-padding: 4px;
+  -mfx-spacing: 4px
+}
+
+.mfx-toolbar > .mfx-icon-button:selected {
+  -fx-background-color: -md-sys-color-secondary-container
+}
+
+.mfx-toolbar > .mfx-icon-button:selected > .mfx-icon-wrapper > .mfx-font-icon {
+  -mfx-color: -md-sys-color-on-secondary-container
+}
+
+.mfx-toolbar > .mfx-icon-button:selected > .surface {
+  -fx-background-color: -md-sys-color-on-secondary-container
+}
+
+.mfx-toolbar > .mfx-icon-button:selected > .surface-ripple {
+  -mfx-ripple-color: -md-sys-color-on-secondary-container
+}
