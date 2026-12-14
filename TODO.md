@@ -120,7 +120,13 @@
   - [x] Narrow (80px) variant
   - [x] Focus ring
 
-- 🟥 Navigation Bar
+- ✅ Navigation Bar
+  - [x] Same items as the navigation rail
+  - [x] Icons above or beside the text
+  - [x] Keyboard navigation
+  - [x] Badges
+  - [x] Focus ring
+  - [x] CSS
 
 - ✅ Tabs
   - [x] Variants: primary and secondary
@@ -159,7 +165,7 @@
 
 - ✅ Badges
   - [x] Small and large
-  - [x] On navigation rail items and tabs
+  - [x] On navigation bar and rail items, and on tabs
   - [x] CSS
 
 - 🟥 Dialogs
