@@ -33,6 +33,7 @@ public class FABVariants {
     //================================================================================
     // Inner Classes
     //================================================================================
+
     /// The preset sizes of a [MFXFab], from the smallest to the largest, set through [MFXFab#setSize(SizeVariant)]. The
     /// default is [#S].
     public enum SizeVariant implements Variant {

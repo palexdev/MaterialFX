@@ -30,8 +30,7 @@ public enum ToolbarVariants implements Variant {
     DOCKED,
 
     /// For toolbars above the content. It has fully rounded corners and a shadow, and it is as big as its items.
-    FLOATING
-    ;
+    FLOATING;
 
     @Override
     public String variantStyleClass() {

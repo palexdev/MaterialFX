@@ -38,6 +38,7 @@ public class ButtonVariants {
     //================================================================================
     // Inner Classes
     //================================================================================
+
     /// The types of button group, set through [MFXButtonsGroup#setGroupType(GroupVariant)].
     public enum GroupVariant implements Variant {
         /// The default. The buttons are spaced apart, and when one is pressed it expands while its neighbors shrink to

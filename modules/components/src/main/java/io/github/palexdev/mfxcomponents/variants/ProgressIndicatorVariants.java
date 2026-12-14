@@ -32,6 +32,7 @@ public class ProgressIndicatorVariants {
     //================================================================================
     // Inner Classes
     //================================================================================
+
     /// The shapes of a progress indicator, set through [MFXProgressIndicator#setShape(ShapeVariant)]. Each has its own
     /// skin, so changing the shape replaces the skin.
     public enum ShapeVariant implements Variant {
