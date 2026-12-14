@@ -23,6 +23,8 @@
 @use 'fabs-menu' as *;
 @use 'iconbuttons' as *;
 @use 'layers' as *;
+@use 'navbars' as *;
+@use 'navitems' as *;
 @use 'navrails' as *;
 @use 'popups' as *;
 @use 'progress-indicators' as *;
@@ -45,6 +47,8 @@
   @include MaterialFloatingActionButtons();
   @include MaterialFloatingActionButtonsMenu();
   @include MaterialIconButtons();
+  @include MaterialNavigationItems();
+  @include MaterialNavigationBars();
   @include MaterialNavigationRails();
   @include MaterialPopups();
   @include MaterialProgressIndicators();

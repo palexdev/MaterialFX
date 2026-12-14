@@ -1,0 +1,109 @@
+/*
+ * Copyright (C) 2026 Parisi Alessandro - alessandro.parisi406@gmail.com
+ * This file is part of MaterialFX (https://github.com/palexdev/MaterialFX)
+ *
+ * MaterialFX is free software: you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public License
+ * as published by the Free Software Foundation; either version 3 of the License,
+ * or (at your option) any later version.
+ *
+ * MaterialFX is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public License
+ * along with MaterialFX. If not, see <http://www.gnu.org/licenses/>.
+ */
+
+@use '../base/typography' as *;
+@use '../base/shapes' as shapes;
+@use '../base/motion' as motion;
+@use '../base/states' as states;
+@use 'layers' as *;
+@use 'badges' as *;
+
+@mixin MaterialNavigationItems() {
+  .mfx-nav-item {
+    @include LabelMedium();
+    @include SurfaceAt('> .surface');
+    -fx-padding          : 6px 20px 6px 20px;
+    -fx-graphic-text-gap : 4px;
+    -fx-text-fill        : -md-sys-color-on-surface-variant;
+
+    > .indicator {
+      -fx-background-color  : -md-sys-color-secondary-container;
+      -fx-background-radius : shapes.full();
+      -fx-pref-width        : 56px;
+      -fx-pref-height       : 32px;
+      -fx-scale-x           : 0.0;
+      -fx-opacity           : 0.0;
+      transition            :
+        motion.transition(-fx-scale-x, motion.expressive-default-spatial()),
+        motion.transition(-fx-opacity, motion.expressive-default-effects());
+    }
+
+    > .surface {
+      -fx-background-color  : -md-sys-color-on-secondary-container;
+      -fx-background-radius : shapes.full();
+    }
+
+    > .surface-ripple {
+      -mfx-ripple-color : -md-sys-color-on-secondary-container;
+    }
+
+    > .mfx-font-icon {
+      -mfx-size       : 24px;
+      -mfx-color      : -md-sys-color-on-surface-variant;
+      -fx-text-motion : animated;
+    }
+
+    > .mfx-badge {
+      @include Badge();
+    }
+
+    &:selected {
+      -fx-text-fill : -md-sys-color-secondary;
+
+      > .indicator {
+        -fx-scale-x : 1.0;
+        -fx-opacity : 1.0;
+      }
+
+      > .mfx-font-icon {
+        -mfx-color : -md-sys-color-on-secondary-container;
+      }
+    }
+
+    &:focus-visible > .indicator {
+      @include FocusRing($insets : -2px -4px, $at-root : false);
+      -fx-border-radius    : shapes.full();
+      -fx-background-color : transparent;
+      -fx-scale-x          : 1.0;
+      -fx-opacity          : 1.0;
+    }
+
+    &:focus-visible:selected > .indicator {
+      -fx-background-color : -md-sys-color-secondary-container;
+    }
+
+    &:expanded {
+      @include LabelLarge();
+      -fx-padding          : 0px 20px 0px 20px;
+      -fx-graphic-text-gap : 8px;
+
+      > .indicator {
+        -fx-pref-height : 56px;
+        -fx-padding     : 0px 16px 0px 16px;
+      }
+
+      &:selected {
+        -fx-text-fill : -md-sys-color-on-secondary-container;
+      }
+    }
+
+    &:disabled {
+      -fx-opacity : states.disabled-text();
+    }
+  }
+}
