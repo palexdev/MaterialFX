@@ -108,7 +108,7 @@
 
 - 🟥 Time Pickers
 
-### ⬜ Components - Navigation
+### 🟨 Components - Navigation
 
 - ✅ Navigation Rail
   - [x] Items, active indicator, header slot
@@ -138,7 +138,7 @@
   - [x] Focus ring
   - [x] CSS
 
-- 🟥 Top App Bar
+- 🟥 App Bar
 
 - ✅ Toolbars
   - [x] Variants: docked and floating
