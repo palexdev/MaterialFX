@@ -18,42 +18,25 @@
 
 package io.github.palexdev.mfxcomponents.controls;
 
-import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
-import java.util.Set;
 import java.util.function.Supplier;
 
-import io.github.palexdev.mfxcomponents.controls.base.MFXToggle;
+import io.github.palexdev.mfxcomponents.controls.base.MFXNavigationBase;
 import io.github.palexdev.mfxcomponents.skins.MFXNavigationRailSkin;
-import io.github.palexdev.mfxcomponents.skins.MFXNavigationRailSkin.MFXNavigationRailItemSkin;
 import io.github.palexdev.mfxcore.base.Disposable.DisposableNode;
 import io.github.palexdev.mfxcore.base.properties.NodeProperty;
 import io.github.palexdev.mfxcore.base.properties.styleable.StyleableBooleanProperty;
 import io.github.palexdev.mfxcore.base.properties.styleable.StyleableDoubleProperty;
 import io.github.palexdev.mfxcore.base.properties.styleable.StyleableObjectProperty;
-import io.github.palexdev.mfxcore.controls.MFXBehavior;
 import io.github.palexdev.mfxcore.controls.MFXControl;
 import io.github.palexdev.mfxcore.controls.MFXSkinBase;
-import io.github.palexdev.mfxcore.selection.SelectionGroup;
 import io.github.palexdev.mfxcore.utils.fx.PropUtils;
-import io.github.palexdev.mfxcore.utils.fx.PseudoClasses;
 import io.github.palexdev.mfxeffects.MFXBackdrop;
 import io.github.palexdev.mfxeffects.animations.Animations.KeyFrames;
 import io.github.palexdev.mfxeffects.animations.motion.M3Motion;
 import io.github.palexdev.mfxeffects.animations.motion.M3Motion.MotionPreset;
-import io.github.palexdev.mfxresources.icon.MFXFontIcon;
 import javafx.animation.Timeline;
-import javafx.beans.binding.Bindings;
-import javafx.beans.binding.ObjectBinding;
-import javafx.beans.property.BooleanProperty;
-import javafx.beans.property.ObjectProperty;
-import javafx.beans.property.SimpleBooleanProperty;
-import javafx.beans.property.SimpleObjectProperty;
-import javafx.beans.value.ObservableValue;
-import javafx.collections.FXCollections;
-import javafx.collections.ListChangeListener;
-import javafx.collections.ObservableList;
 import javafx.css.CssMetaData;
 import javafx.css.Styleable;
 import javafx.css.StyleablePropertyFactory;
@@ -72,18 +55,12 @@ import static io.github.palexdev.mfxcore.utils.fx.InsetsUtils.insets;
 import static io.github.palexdev.mfxcore.utils.fx.StyleUtils.cssMetaDataList;
 import static java.util.Optional.ofNullable;
 
-/// Implementation of Material Design's 'Navigation rail' (Expressive). Extends [MFXControl], uses [MFXNavigationRailSkin]
-/// as its default skin and has no behavior of its own. The default CSS style class is `.mfx-nav-rail`.
+/// Implementation of Material Design's 'Navigation rail' (Expressive). Extends [MFXNavigationBase], which
+/// handles the items and their selection, and uses [MFXNavigationRailSkin] as its default skin. The default CSS style
+/// class is `.mfx-nav-rail`.
 ///
-/// The rail holds a column of [MFXNavigationRailItems][MFXNavigationRailItem], see [#getItems()], and an optional
+/// The rail holds a column of [MFXNavigationItems][MFXNavigationItem], see [#getItems()], and an optional
 /// header at the top for a menu button, a FAB or a logo, see [#headerProperty()].
-///
-/// #### Selection
-///
-/// The items share a [SelectionGroup] that always keeps one of them selected, as a rail always shows the current
-/// destination. Items added to [#getItems()] join the group, and items removed from it leave it. When the selected item
-/// is removed, the item before it is selected, or the one after it if it was the first. The current item is exposed by
-/// [#selectedItemProperty()].
 ///
 /// #### Collapsed and expanded
 ///
@@ -97,7 +74,7 @@ import static java.util.Optional.ofNullable;
 /// The items are stacked below the header, with [#headerGapProperty()] between the two and [#spacingProperty()]
 /// between items. The [#alignmentProperty()] decides where the column of items goes in the remaining height.
 ///
-/// An item can override the space before it with [#setGapBefore(MFXNavigationRailItem, Double)]. A negative value,
+/// An item can override the space before it with [#setGapBefore(MFXNavigationItem, Double)]. A negative value,
 /// such as [#FILL_SPACE], makes that space take all the free height, which pushes the item and the ones after it to the
 /// bottom of the rail, as for a Settings destination. When several items do this, they split the free height equally.
 ///
@@ -106,31 +83,18 @@ import static java.util.Optional.ofNullable;
 /// A standard rail is part of the layout: when it expands, it pushes the content next to it. A modal rail instead keeps
 /// its collapsed width in the layout and overlaps the content when expanded, with a backdrop behind it. A rail becomes
 /// modal through [#installModal(Node, boolean)].
-public class MFXNavigationRail extends MFXControl {
+public class MFXNavigationRail extends MFXNavigationBase {
 
     //================================================================================
     // Properties
     //================================================================================
 
-    /// Value for [#setGapBefore(MFXNavigationRailItem, Double)] that makes the space before an item take all the free
+    /// Value for [#setGapBefore(MFXNavigationItem, Double)] that makes the space before an item take all the free
     /// height of the rail. Any negative value has the same effect.
     public static final double FILL_SPACE = -1.0;
     private static final String ITEM_GAP_KEY = "mfx-nav-rail-item-gap";
 
     private final NodeProperty header = new NodeProperty();
-    private final ObservableList<MFXNavigationRailItem> items = FXCollections.observableArrayList();
-    private final SelectionGroup selectionGroup = new SelectionGroup();
-    private final ObservableValue<MFXNavigationRailItem> selectedItem = selectionGroup.getSelection().map(
-        _ -> (MFXNavigationRailItem) selectionGroup.getFirstSelected().orElse(null));
-    private final ObjectBinding<Integer> selectedIndex = Bindings.createObjectBinding(
-        () -> items.indexOf(selectedItem.getValue()), selectedItem);
-
-    private final BooleanProperty expanded = new SimpleBooleanProperty(false) {
-        @Override
-        protected void invalidated() {
-            PseudoClasses.setOn(MFXNavigationRail.this, "expanded", get());
-        }
-    };
 
     //================================================================================
     // Constructors
@@ -138,39 +102,8 @@ public class MFXNavigationRail extends MFXControl {
 
     public MFXNavigationRail() {}
 
-    public MFXNavigationRail(MFXNavigationRailItem... items) {
-        this.items.addAll(items);
-    }
-
-    {
-        selectionGroup.setAtLeastOneSelected(true);
-        items.addListener((ListChangeListener<MFXNavigationRailItem>) c -> {
-            MFXNavigationRailItem selected = selectedItem.getValue();
-            int selectedFrom = -1;
-            Set<MFXNavigationRailItem> rm = new HashSet<>();
-            while (c.next()) {
-                if (c.wasRemoved()) {
-                    rm.addAll(c.getRemoved());
-                    if (c.getRemoved().contains(selected)) selectedFrom = c.getFrom();
-                }
-                if (c.wasAdded()) {
-                    for (var it : c.getAddedSubList()) {
-                        if (rm.contains(it)) {
-                            rm.remove(it);
-                            continue;
-                        }
-                        it.setSelectionGroup(selectionGroup);
-                        it.expandedProperty().bind(expandedProperty());
-                    }
-                }
-            }
-            if (rm.contains(selected) && !items.isEmpty()) {
-                items.get(Math.max(selectedFrom - 1, 0)).setSelected(true);
-            }
-            selectionGroup.removeAll(rm);
-            rm.forEach(it -> it.expandedProperty().unbind());
-            selectedIndex.invalidate();
-        });
+    public MFXNavigationRail(MFXNavigationItem... items) {
+        super(items);
     }
 
     //================================================================================
@@ -274,9 +207,9 @@ public class MFXNavigationRail extends MFXControl {
             });
     }
 
-    /// @return the gap set on the given item with [#setGapBefore(MFXNavigationRailItem, Double)], or `null` if there is
+    /// @return the gap set on the given item with [#setGapBefore(MFXNavigationItem, Double)], or `null` if there is
     /// none
-    public static Double getGapBefore(MFXNavigationRailItem item) {
+    public static Double getGapBefore(MFXNavigationItem item) {
         return item.hasProperties() ? (Double) item.getProperties().get(ITEM_GAP_KEY) : null;
     }
 
@@ -285,7 +218,7 @@ public class MFXNavigationRail extends MFXControl {
     /// [#spacingProperty()]. If several items do this, they split the free height equally. `null` removes the override.
     ///
     /// It has no effect on the first item.
-    public static void setGapBefore(MFXNavigationRailItem item, Double spacing) {
+    public static void setGapBefore(MFXNavigationItem item, Double spacing) {
         Double curr = getGapBefore(item);
         if (Objects.equals(curr, spacing)) return;
         item.getProperties().put(ITEM_GAP_KEY, spacing);
@@ -302,8 +235,9 @@ public class MFXNavigationRail extends MFXControl {
     }
 
     @Override
-    public Supplier<MFXBehavior<? extends Node>> defaultBehaviorFactory() {
-        return () -> new MFXBehavior<>(this) {};
+    public MFXNavigationRail addItem(String text, String iconName, Runnable action) {
+        super.addItem(text, iconName, action);
+        return this;
     }
 
     @Override
@@ -351,7 +285,7 @@ public class MFXNavigationRail extends MFXControl {
     /// [VPos#BOTTOM]. With [VPos#CENTER] the items are centered on the whole height of the rail, header included, as long
     /// as they don't overlap it.
     ///
-    /// When an item's gap takes the free height, see [#setGapBefore(MFXNavigationRailItem, Double)], no height is left
+    /// When an item's gap takes the free height, see [#setGapBefore(MFXNavigationItem, Double)], no height is left
     /// for the alignment and this has no effect.
     ///
     /// Can be set from CSS via the property: '-mfx-items-align'.
@@ -477,128 +411,5 @@ public class MFXNavigationRail extends MFXControl {
 
     public void setHeader(Node header) {
         this.header.set(header);
-    }
-
-    /// @return the list of items in this rail, see the class docs for how they relate to the selection
-    public ObservableList<MFXNavigationRailItem> getItems() {
-        return items;
-    }
-
-    /// Convenience method to add an item with the given text and [MFXFontIcon] name. The action, if not `null`, runs every
-    /// time the item becomes selected.
-    public MFXNavigationRail addItem(String text, String iconName, Runnable action) {
-        MFXNavigationRailItem item = new MFXNavigationRailItem(text);
-        ofNullable(iconName).ifPresent(item::setIcon);
-        ofNullable(action).ifPresent(item::onSelected);
-        items.add(item);
-        return this;
-    }
-
-    /// Removes every item whose text is equal to the given one.
-    public void removeItem(String text) {
-        items.removeIf(item -> item.getText().equals(text));
-    }
-
-    /// Specifies the index of the selected item in [#getItems()], or `-1` if the rail is empty.
-    public final ObservableValue<Integer> selectedIndexProperty() {
-        return selectedIndex;
-    }
-
-    /// Specifies the currently selected item, or `null` if the rail is empty.
-    public final ObservableValue<MFXNavigationRailItem> selectedItemProperty() {
-        return selectedItem;
-    }
-
-    public boolean isExpanded() {
-        return expanded.get();
-    }
-
-    /// Specifies whether the rail is expanded, see the class docs. This also de-/activates the ':expanded' pseudo state.
-    public BooleanProperty expandedProperty() {
-        return expanded;
-    }
-
-    public void setExpanded(boolean expanded) {
-        this.expanded.set(expanded);
-    }
-
-    //================================================================================
-    // Inner Classes
-    //================================================================================
-
-    /// A destination of [MFXNavigationRail]. Extends [MFXToggle], uses [MFXNavigationRailItemSkin] as its default skin.
-    /// The default CSS style class is `.mfx-nav-rail-item`.
-    ///
-    /// An item shows an icon and a text. The selection indicator and the interaction states are drawn
-    /// behind the icon only (behind the icon and the text when expanded), not on the whole item. The layout depends on
-    /// [#expandedProperty()], which the rail manages for the items it holds.
-    public static class MFXNavigationRailItem extends MFXToggle {
-
-        private final BooleanProperty expanded = new SimpleBooleanProperty(false) {
-            @Override
-            protected void invalidated() {
-                PseudoClasses.setOn(MFXNavigationRailItem.this, "expanded", get());
-            }
-        };
-        private final ObjectProperty<MFXBadge> badge = new SimpleObjectProperty<>();
-
-        public MFXNavigationRailItem() {}
-
-        public MFXNavigationRailItem(String text) {
-            super(text);
-        }
-
-        /// Creates an item with the given text and icon. Any node is accepted as icon, see [#setIcon(String)] for font
-        /// icons.
-        public MFXNavigationRailItem(String text, Node icon) {
-            super(text, icon);
-        }
-
-        @Override
-        public Supplier<MFXSkinBase<? extends Node>> defaultSkinFactory() {
-            return () -> new MFXNavigationRailSkin.MFXNavigationRailItemSkin(this);
-        }
-
-        @Override
-        public List<String> defaultStyleClasses() {
-            return styleClasses("mfx-nav-rail-item");
-        }
-
-        public boolean isExpanded() {
-            return expanded.get();
-        }
-
-        /// Specifies whether the item uses the expanded layout. This also de-/activates the ':expanded' pseudo state.
-        ///
-        /// It is bound to [MFXNavigationRail#expandedProperty()] while the item belongs to a rail, so it should not be
-        /// set directly.
-        public BooleanProperty expandedProperty() {
-            return expanded;
-        }
-
-        public void setExpanded(boolean expanded) {
-            this.expanded.set(expanded);
-        }
-
-        public MFXBadge getBadge() {
-            return badge.get();
-        }
-
-        /// Specifies the badge shown on the item: [MFXBadge#SMALL] for a dot, [MFXBadge#badge(String)] for a short
-        /// label, `null` or [MFXBadge#NONE] for none. M3 limits the label to four characters, so counts above 999
-        /// should be shown as `999+`. Where the badge goes depends on the layout, see [MFXNavigationRailItemSkin].
-        public ObjectProperty<MFXBadge> badgeProperty() {
-            return badge;
-        }
-
-        public void setBadge(MFXBadge badge) {
-            this.badge.set(badge);
-        }
-
-        /// Convenience method to set a [MFXFontIcon] with the given name as the icon.
-        public MFXNavigationRailItem setIcon(String name) {
-            setGraphic(new MFXFontIcon(name));
-            return this;
-        }
     }
 }

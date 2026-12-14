@@ -18,12 +18,11 @@
 
 package io.github.palexdev.mfxcomponents.controls;
 
-import io.github.palexdev.mfxcomponents.controls.MFXNavigationRail.MFXNavigationRailItem;
 import io.github.palexdev.mfxcomponents.controls.MFXTabBar.MFXTab;
 import javafx.scene.control.Label;
 
 /// The data of an M3 badge, the indicator a component shows on its icon, or after its text, to signal notifications or
-/// new content. [MFXNavigationRailItem] and [MFXTab] support it.
+/// new content. [MFXNavigationItem] and [MFXTab] support it.
 ///
 /// The record carries only the text. The node belongs to the skin of the component that shows the badge: the skin
 /// builds it with [#buildNode()], updates it when the badge changes, and removes it when there is none. The text

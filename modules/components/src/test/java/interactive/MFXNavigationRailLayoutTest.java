@@ -20,8 +20,8 @@ package interactive;
 
 import java.util.List;
 
+import io.github.palexdev.mfxcomponents.controls.MFXNavigationItem;
 import io.github.palexdev.mfxcomponents.controls.MFXNavigationRail;
-import io.github.palexdev.mfxcomponents.controls.MFXNavigationRail.MFXNavigationRailItem;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.VPos;
@@ -44,7 +44,7 @@ class MFXNavigationRailLayoutTest {
     private static final double RAIL_WIDTH = 96.0;
 
     private MFXNavigationRail rail;
-    private List<MFXNavigationRailItem> items;
+    private List<MFXNavigationItem> items;
 
     @BeforeEach
     void setUp() {
@@ -156,15 +156,15 @@ class MFXNavigationRailLayoutTest {
         MFXNavigationRail.setGapBefore(items.get(2), FILL_SPACE);
         MFXNavigationRail.setGapBefore(items.get(3), FILL_SPACE);
         layout(331.0);
-        for (MFXNavigationRailItem item : items) {
+        for (MFXNavigationItem item : items) {
             assertEquals(Math.rint(item.getLayoutY()), item.getLayoutY());
         }
-        MFXNavigationRailItem last = items.getLast();
+        MFXNavigationItem last = items.getLast();
         assertEquals(331.0, last.getLayoutY() + last.getHeight(), 0.5);
     }
 
-    private static MFXNavigationRailItem item(String text) {
-        MFXNavigationRailItem item = new MFXNavigationRailItem(text);
+    private static MFXNavigationItem item(String text) {
+        MFXNavigationItem item = new MFXNavigationItem(text);
         item.setPrefHeight(ITEM_HEIGHT);
         return item;
     }
@@ -176,7 +176,7 @@ class MFXNavigationRailLayoutTest {
     }
 
     private void assertYs(double... expected) {
-        double[] actual = items.stream().mapToDouble(MFXNavigationRailItem::getLayoutY).toArray();
+        double[] actual = items.stream().mapToDouble(MFXNavigationItem::getLayoutY).toArray();
         assertArrayEquals(expected, actual);
     }
 }
